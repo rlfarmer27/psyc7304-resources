@@ -3,3 +3,13 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Quarto / knitr intermediates (never commit)
+/.quarto/
+*_cache/
+book/chapters/*_files/
+*.aux
+*.log
+*.toc
+*.tex
+book/index.pdf

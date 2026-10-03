@@ -17,27 +17,27 @@ book:
     - index.qmd
     - part: "Foundations"
       chapters:
-        - chapters/01_philosophy.qmd
-        - chapters/02_ethics_data.qmd
+        - chapters/chapter_philosophy.qmd
+        - chapters/chapter_ethics_data.qmd
     - part: "Classical Measurement Theory"
       chapters:
-        - chapters/03_ctt_latent_variables.qmd
-        - chapters/04_validity.qmd
-        - chapters/05_reliability.qmd
+        - chapters/chapter_ctt_latent_variables.qmd
+        - chapters/chapter_validity.qmd
+        - chapters/chapter_reliability.qmd
     - part: "Factor Analytic Methods"
       chapters:
-        - chapters/06_efa.qmd
-        - chapters/07_cfa_part1.qmd
-        - chapters/08_cfa_part2.qmd
+        - chapters/chapter_efa.qmd
+        - chapters/chapter_cfa_part1.qmd
+        - chapters/chapter_cfa_part2.qmd
     - part: "Applied Measurement Topics"
       chapters:
         - chapters/chapter_bias_fairness.qmd
-        - chapters/10_diagnostic_accuracy.qmd
-        - chapters/11_scale_development.qmd
+        - chapters/chapter_diagnostic_accuracy.qmd
+        - chapters/chapter_scale_development.qmd
     - part: "Evaluation and Integration"
       chapters:
-        - chapters/12_questionable_practices.qmd
-        - chapters/13_integration.qmd
+        - chapters/chapter_qmp_test_evaluation.qmd
+        - chapters/chapter_integration.qmd
     - references.qmd
 
   page-footer:

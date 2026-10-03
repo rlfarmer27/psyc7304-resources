@@ -4,7 +4,7 @@ Supplementary slides, simulated datasets, and reference guides organized by cour
 
 ## Contents
 
-Materials are organized by module under `/modules`. Each folder contains rendered lecture slides, simulated datasets with codebooks, and supplementary guides where relevant.
+Materials are organized in numbered module folders at the repository root (e.g., `09_bias-fairness-dif/`), matching the module numbers on the landing page. The companion book lives in `book/`. Each module folder contains rendered lecture slides, simulated datasets with codebooks, and supplementary guides where relevant.
 
 ## Usage
 
