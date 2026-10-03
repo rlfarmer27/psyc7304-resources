@@ -1,6 +1,6 @@
 # Preface {.unnumbered}
 
-This book is a supplementary resource for PSYC 7304/8304: Measurement Theory and Psychometrics at the University of Memphis. It is not a replacement for the primary readings from the peer-reviewed literature assigned in the course — it is a conceptual guide and practical companion to those readings.
+This book is a supplementary resource for PSYC 7304/8304: Measurement Theory and Psychometrics at the University of Memphis. It is not a replacement for the primary readings from the peer-reviewed literature assigned in the course. It is a conceptual guide and practical companion to those readings.
 
 ## What This Book Is
 
@@ -16,9 +16,9 @@ Some material in this book was developed with the assistance of AI tools, includ
 
 ## How to Use This Book
 
-Read chapters in order if you are following the course — the sequencing is deliberate. Each chapter builds on concepts introduced earlier. If you are using the book as a reference after the fact, the chapter summaries and key concept callouts are designed to be readable on their own.
+Read chapters in order if you are following the course; the sequencing is deliberate. Each chapter builds on concepts introduced earlier. If you are using the book as a reference after the fact, the chapter summaries and key concept callouts are designed to be readable on their own.
 
-Code blocks are collapsed by default. Click to expand them if you want to see the full R code behind a figure or table.
+R code examples are shown in full and can be collapsed with the Code toggle above each block. To see the code behind a figure or table, use the Code menu at the top of the chapter to view the chapter source.
 
 ## License
 

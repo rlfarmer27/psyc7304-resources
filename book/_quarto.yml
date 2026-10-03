@@ -60,7 +60,7 @@ format:
   html:
     theme:
       light: [flatly, custom.scss]
-    code-fold: true
+    code-fold: show
     code-tools: true
     toc: true
     toc-depth: 3
@@ -73,10 +73,9 @@ format:
     df-print: kable
     html-math-method: mathjax
     embed-resources: false
-    plotly: true
 
 execute:
   echo: false
   warning: false
   message: false
-  cache: true
+  freeze: auto

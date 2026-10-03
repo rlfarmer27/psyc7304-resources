@@ -1,10 +1,8 @@
-# Do Scores Mean the Same for Everyone? {#bias-fairness}
+# Do Scores Mean the Same for Everyone? {#sec-bias-fairness}
 
-## Bias, Fairness, and Measurement Equivalence
+## Bias, Fairness, and Measurement Equivalence {.unnumbered .unlisted}
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE,
-                      fig.align = "center", out.width = "85%")
 library(tidyverse)
 library(knitr)
 library(kableExtra)
@@ -19,7 +17,7 @@ total <- rowSums(items)
 
 ## Why This Matters
 
-A psychological test produces a number. That number is supposed to mean something: a level of ability, a degree of symptom severity, a likelihood of success. The validity framework we covered in Chapter 4 is about whether that meaning holds up under scrutiny. This chapter is about a specific and consequential question within that framework: does the number mean the same thing for everyone who takes the test?
+A psychological test produces a number. That number is supposed to mean something: a level of ability, a degree of symptom severity, a likelihood of success. The validity framework covered in @sec-validity is about whether that meaning holds up under scrutiny. This chapter is about a specific and consequential question within that framework: does the number mean the same thing for everyone who takes the test?
 
 The answer is not always yes, and the consequences of getting it wrong are not abstract.
 
@@ -47,13 +45,13 @@ The word *bias* is used loosely in everyday language to mean unfairness or preju
 
 Three words carry the weight of this definition. *Systematic* means the effect is consistent and directional, not random. *Construct-irrelevant* means the variance is not part of what the test intends to measure; it is extra, unwanted signal. *Differentially* means the effect is not the same for all groups. Some groups are affected more than others.
 
-Bias, under this definition, is a property of the measurement instrument and the process surrounding it. It is not a property of the test takers or of the world. A test can be biased even if the groups using it genuinely differ on the construct being measured. Bias is about the measurement process, not about the distribution of the trait.
+Bias, under this definition, is a property of the measurement instrument and the process surrounding it. It is not a property of the test takers or of the world. A test can be biased even if the groups using it differ on the construct being measured. Bias is about the measurement process, not about the distribution of the trait.
 
 ### Bias Is Not the Same as Impact
 
 This is the most important distinction in the chapter, and students who understand it will be able to evaluate fairness claims in published research and test manuals far more critically than most practitioners.
 
-**Impact** refers to observed group differences in scores that reflect genuine differences in the measured construct. If two groups differ on a measure of reading comprehension because they genuinely differ in reading comprehension, that is impact. The test is doing its job.
+**Impact** refers to observed group differences in scores that reflect genuine differences in the measured construct. If two groups differ on a measure of reading comprehension because they differ in reading comprehension, that is impact. The test is doing its job.
 
 **Bias** refers to observed group differences that are at least partly attributable to construct-irrelevant factors: features of the test or the testing situation that systematically affect one group more than another, independently of their standing on the construct.
 
@@ -161,11 +159,11 @@ One point worth stating explicitly: DIF in either direction is a concern. An ite
 
 This is a conceptual point that is frequently misunderstood, including in published research.
 
-**DIF can exist without bias.** If an item functions differently across groups because the groups genuinely differ on a secondary dimension that is legitimately part of the construct, the DIF reflects real performance differences, not measurement malfunction. Consider a reading comprehension test that includes a passage about a scientific concept. If students with more science background perform better on items related to that passage, even after matching on overall reading level, the DIF may reflect real differences in background knowledge that are arguably part of what reading comprehension requires. Whether this is bias or impact depends on the construct definition.
+**DIF can exist without bias.** If an item functions differently across groups because the groups differ on a secondary dimension that is legitimately part of the construct, the DIF reflects real performance differences, not measurement malfunction. Consider a reading comprehension test that includes a passage about a scientific concept. If students with more science background perform better on items related to that passage, even after matching on overall reading level, the DIF may reflect real differences in background knowledge that are arguably part of what reading comprehension requires. Whether this is bias or impact depends on the construct definition.
 
 A simpler example comes from a physical measurement. A bathroom scale measures weight. Men weigh more than women on average, so the raw scores differ by sex. That difference is impact, not bias. When you compare men and women who have the same actual weight, the scale gives them the same reading. There is no differential functioning once you condition on the construct.
 
-This works cleanly only because the construct—weight—is clearly defined and biologically grounded. For psychological constructs, where group differences may reflect cultural expression or measurement artifacts, the same logic may hold, but *does not* automatically, apply.
+This works cleanly only because the construct (weight) is clearly defined and biologically grounded. For psychological constructs, where group differences may reflect cultural expression or measurement artifacts, the same logic may hold, but *does not* automatically, apply.
 
 **Bias can exist without DIF.** Bias can operate at the test level without any individual item flagging. Predictive bias (the systematic over- or under-prediction of outcomes for a group) can exist even when every item functions identically across groups. Construct bias, where the construct itself is defined or experienced differently across cultures, may not produce item-level DIF at all, because no single item is responsible for the discrepancy. The whole instrument is misaligned.
 
@@ -215,13 +213,14 @@ Two classical (non-IRT) methods dominate applied DIF analysis: the Mantel–Haen
 
 ### The Mantel–Haenszel Procedure
 
-The Mantel–Haenszel (MH) procedure [@hollandthayer1986] was developed at Educational Testing Service and became the dominant method for large-scale DIF detection . Its prevalence in applied testing reflects historical adoption and practical interpretability more than statistical superiority, a point we return to below.
+The Mantel–Haenszel (MH) procedure [@hollandthayer1986] was developed at Educational Testing Service and became the dominant method for large-scale DIF detection. Its prevalence in applied testing reflects historical adoption and practical interpretability more than statistical superiority, a point we return to below.
 
-**Logic.** MH stratifies examinees by their total test score. Within each score stratum, it constructs a 2×2 table: group membership (reference vs. focal) × item response (correct vs. incorrect). It then combine{s these stratum-specific tables into a summary statistic that tests whether the odds of correct response differ by group after conditioning on ability.
+**Logic.** MH stratifies examinees by their total test score. Within each score stratum, it constructs a 2×2 table: group membership (reference vs. focal) × item response (correct vs. incorrect). It then combines these stratum-specific tables into a summary statistic that tests whether the odds of correct response differ by group after conditioning on ability.
 
 Within a single stratum, the comparison looks like @tbl-mh-stratum:
 
 ```{r tbl-mh-stratum, echo=FALSE}
+#| tbl-cap: "Item responses by group within a single total-score stratum."
 mh_ex <- tribble(
   ~Group,       ~Correct, ~Incorrect, ~`P(correct)`,
   "Reference",  28,       12,         ".70",
@@ -330,9 +329,9 @@ Three nested models are estimated for each item and provided in @tbl-lr-models:
 
 lr_models <- tribble(
   ~Model,    ~Predictors,                             ~`What it tests`,
-  "Model 1", "Total score",                           "Baseline — ability predicts item response",
-  "Model 2", "Total score + group",                   "Uniform DIF — group predicts response after controlling for ability",
-  "Model 3", "Total score + group + group × score",   "Non-uniform DIF — group effect varies by ability level"
+  "Model 1", "Total score",                           "Baseline: ability predicts item response",
+  "Model 2", "Total score + group",                   "Uniform DIF: group predicts response after controlling for ability",
+  "Model 3", "Total score + group + group × score",   "Non-uniform DIF: group effect varies by ability level"
 )
 kable(lr_models) |>
   kable_styling(bootstrap_options = c("striped", "hover"), full_width = TRUE) |>
@@ -394,7 +393,7 @@ The `type = "both"` argument tests for both uniform and non-uniform DIF simultan
 
 The `criterion = "LRT"` argument uses the likelihood ratio test to compare nested models. The alternative is `"Wald"`, which uses Wald chi-square tests. LRT is generally preferred.
 
-As with `difMH()`, setting `purify = TRUE` runs the iterative purification procedure. Output includes the likelihood ratio statistic, degrees of freedom, p-value, and R² change for each item. Items flagged by `difLogistic()` but not by `difMH()` are candidates for non-uniform DIF — the interaction term is doing work that MH cannot do.
+As with `difMH()`, setting `purify = TRUE` runs the iterative purification procedure. Output includes the likelihood ratio statistic, degrees of freedom, p-value, and R² change for each item. Items flagged by `difLogistic()` but not by `difMH()` are candidates for non-uniform DIF: the interaction term is doing work that MH cannot do.
 
 ### The Purification Problem
 
@@ -421,7 +420,7 @@ Resolving the ambiguity requires substantive expert review: people with knowledg
 
 Not necessarily. ELL students may perform worse on this item because academic vocabulary legitimately differs between groups, and if vocabulary knowledge is part of what this reading comprehension test is intended to measure, then the DIF reflects impact, not bias. The item is functioning as designed.
 
-But if the same item appears on a test of scientific reasoning, where vocabulary breadth is not part of the construct, then the linguistic demand is construct‑irrelevant. In that context, the DIF would indicate bias. The statistics cannot distinguish these explanations. Only substantive review—by a reading specialist and an ELL education expert—can determine whether the vocabulary demand aligns with the construct the test claims to measure.
+But if the same item appears on a test of scientific reasoning, where vocabulary breadth is not part of the construct, then the linguistic demand is construct‑irrelevant. In that context, the DIF would indicate bias. The statistics cannot distinguish these explanations. Only substantive review by a reading specialist and an ELL education expert can determine whether the vocabulary demand aligns with the construct the test claims to measure.
 
 ------------------------------------------------------------------------
 
@@ -463,7 +462,7 @@ The practical implication: a finding of partial scalar invariance should prompt 
 
 Measurement invariance testing uses the `lavaan` package, which was introduced in Chapters 7 and 8. The abbreviated workflow is:
 
-```{r invariance-demo, eval=FALSE}
+```{r invariance-demo, eval=FALSE, echo=TRUE}
 library(lavaan)
 
 # Specify the model (example: single factor, 5 items)
@@ -547,7 +546,7 @@ annotate("text", x = 59, y = (1.20 + 0.028*60 + 1.58 + 0.028*60)/2 - 0.55,
         panel.grid.minor = element_blank())
 ```
 
-In @fig-pred-bias, group B students earn lower average test scores—about `r mean_b` in this simulation, compared with `r mean_a` for Group A. Yet at any given score, Group B students typically achieve higher GPAs than Group A students with the same score. The separation between the two regression lines illustrates this pattern clearly.
+In @fig-pred-bias, group B students earn lower average test scores, about `r mean_b` in this simulation, compared with `r mean_a` for Group A. Yet at any given score, Group B students typically achieve higher GPAs than Group A students with the same score. The separation between the two regression lines illustrates this pattern clearly.
 
 Because the admissions office relies on a single prediction equation for all applicants, a Group B student with a score of 55 receives a predicted GPA that is too low. In reality, students from Group B who score 55 tend to perform better than the model suggests.
 
@@ -564,6 +563,8 @@ The scatter plot above shows the intercept difference pattern statically. The tw
 @fig-pred-bias-interactive1 shows the prediction error for each student. When an admissions office applies a single combined regression equation to both groups, Group B students are systematically underpredicted. Hover over any point to see the actual GPA, the predicted GPA from the combined model, and the prediction error.
 
 ```{r fig-pred-bias-interactive1, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-cap: "Prediction error for each student when a single combined regression equation is applied to both groups. Hover over a point to see actual GPA, predicted GPA, and prediction error."
+#| fig-alt: "Interactive scatterplot of first-year GPA against test score for Group A and Group B, with separate group regression lines and a dashed combined-model line. Group B points sit mostly above the combined line, showing that the combined model underpredicts Group B."
 library(plotly)
 
 # ── Generate base data once ───────────────────────────────────────────────────
@@ -658,7 +659,7 @@ p1 <- plot_ly() |>
             line = list(color = col_c, width = 1.5, dash = "dash"),
             name = "Combined model", hoverinfo = "skip") |>
 
-  layout(
+  plotly::layout(
     title = list(
       text = "Hover over any point to see actual GPA, predicted GPA, and prediction error",
       font = list(size = 12, color = "#555")
@@ -675,7 +676,7 @@ p1 <- plot_ly() |>
 p1
 ```
 
-Notice that Group B students with higher test scores tend to have positive prediction errors — their actual GPA exceeds what the combined model predicts. The combined model treats all students as if they follow Group A's regression line. Since Group B's true intercept is higher, the combined model systematically undersells their expected performance.
+Notice that Group B students with higher test scores tend to have positive prediction errors: their actual GPA exceeds what the combined model predicts. The combined model treats all students as if they follow Group A's regression line. Since Group B's true intercept is higher, the combined model systematically undersells their expected performance.
 
 ------------------------------------------------------------------------
 
@@ -686,7 +687,7 @@ library(knitr)
 library(kableExtra)
 
 pred_df <- data.frame(
-  Score      = c(50, 55, 58, 60, 65),
+  Score      = c("50", "55", "58 (cutoff)", "60", "65"),
   Group_A    = c(2.60, 2.74, 2.82, 2.88, 3.02),
   Group_B    = c(2.98, 3.12, 3.20, 3.26, 3.40),
   Difference = c(0.38, 0.38, 0.38, 0.38, 0.38)
@@ -703,11 +704,13 @@ kable(pred_df,
   row_spec(3, background = "#FFF2CC")  # highlight cutoff row
 ```
 
-At any given test score in @tbl-pred-gpa, Group B applicants actually tend to earn 0.38 GPA points more than Group A applicants with the same score — but the combined model, anchored to Group A's intercept, does not capture this. Figure 4 traces what this means for admission decisions when a cutoff is applied.
+At any given test score in @tbl-pred-gpa, Group B applicants actually tend to earn 0.38 GPA points more than Group A applicants with the same score, but the combined model, anchored to Group A's intercept, does not capture this. @fig-pred-bias-slider traces what this means for admission decisions when a cutoff is applied.
 
 @fig-pred-bias-slider shows the decision consequences at a fixed admissions cutoff (dashed vertical line, score = 58). Use the slider to increase the intercept gap between the two groups. An incorrectly rejected applicant (X mark) scored below the cutoff but would have achieved a GPA at or above 2.5 if admitted. Watch what happens to Group B's X marks as the gap grows.
 
-```{r fig-pred-bias-slider, echo=FALSE, message=TRUE, warning=TRUE}
+```{r fig-pred-bias-slider, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-cap: "Admission decisions at a fixed cutoff (score = 58) as the intercept gap between groups increases. X marks show rejected applicants who would have reached a GPA of 2.5 or higher."
+#| fig-alt: "Interactive scatterplot of GPA against test score with a vertical cutoff line at 58 and a slider for the intercept gap between groups. Points are marked as admitted, rejected, or rejected but would have succeeded. As the slider increases the gap, more Group B points become rejected-but-would-have-succeeded marks while Group A stays roughly stable."
 library(plotly)
 # Variables carried from the interactive chunk above
 # Re-declared here for chunk isolation safety
@@ -774,7 +777,7 @@ p2 <- plot_ly(height = 550) |>
   add_trace(x = init$xa_adm, y = init$ya_adm,
             type = "scatter", mode = "markers",
             marker = list(color = col_a, opacity = 0.22, size = 5),
-            name = "Group A — admitted",
+            name = "Group A: admitted",
             hovertemplate = "Group A | Admitted<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
 
   # Trace 1: Group A — would succeed (X)
@@ -782,21 +785,21 @@ p2 <- plot_ly(height = 550) |>
             type = "scatter", mode = "markers",
             marker = list(color = col_a, opacity = 0.75, size = 6,
                           symbol = "x-thin", line = list(color = col_a, width = 1.5)),
-            name = "Group A — rejected, would have succeeded",
-            hovertemplate = "Group A | Rejected — would have succeeded<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
+            name = "Group A: rejected, would have succeeded",
+            hovertemplate = "Group A | Rejected, would have succeeded<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
 
   # Trace 2: Group A — would not succeed
   add_trace(x = init$xa_no, y = init$ya_no,
             type = "scatter", mode = "markers",
             marker = list(color = col_a, opacity = 0.10, size = 4),
-            name = "Group A — rejected",
+            name = "Group A: rejected",
             hovertemplate = "Group A | Rejected<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
 
   # Trace 3: Group B admitted
   add_trace(x = init$xb_adm, y = init$yb_adm,
             type = "scatter", mode = "markers",
             marker = list(color = col_b, opacity = 0.22, size = 5),
-            name = "Group B — admitted",
+            name = "Group B: admitted",
             hovertemplate = "Group B | Admitted<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
 
   # Trace 4: Group B — would succeed (X) — the key trace
@@ -804,14 +807,14 @@ p2 <- plot_ly(height = 550) |>
             type = "scatter", mode = "markers",
             marker = list(color = col_b, opacity = 0.85, size = 7,
                           symbol = "x-thin", line = list(color = col_b, width = 1.5)),
-            name = "Group B — rejected, would have succeeded",
-            hovertemplate = "Group B | Rejected — would have succeeded<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
+            name = "Group B: rejected, would have succeeded",
+            hovertemplate = "Group B | Rejected, would have succeeded<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
 
   # Trace 5: Group B — would not succeed
   add_trace(x = init$xb_no, y = init$yb_no,
             type = "scatter", mode = "markers",
             marker = list(color = col_b, opacity = 0.10, size = 4),
-            name = "Group B — rejected",
+            name = "Group B: rejected",
             hovertemplate = "Group B | Rejected<br>Score: %{x:.1f} | GPA: %{y:.2f}<extra></extra>") |>
 
   # Trace 6: cutoff line (fixed — not touched by slider)
@@ -879,11 +882,11 @@ add_trace(x = c(28, 88), y = c(gpa_min, gpa_min),
 p2
 ```
 
-The X marks identify students rejected by the cutoff whose actual GPA meets the success threshold — a false negative produced by the cutoff. At gap = 0, the test predicts equally well for both groups, so false negatives arise from the position of the cutoff relative to each group's score distribution, not from prediction error. As the gap increases, Group B accumulates more X marks while Group A's count stays roughly stable. That shift is the signature of predictive bias: the same test score carries different predictive meaning depending on which group's regression line applies, and the cutoff does not account for it.
+The X marks identify students rejected by the cutoff whose actual GPA meets the success threshold. Each is a false negative produced by the cutoff. At gap = 0, the test predicts equally well for both groups, so false negatives arise from the position of the cutoff relative to each group's score distribution, not from prediction error. As the gap increases, Group B accumulates more X marks while Group A's count stays roughly stable. That shift is the signature of predictive bias: the same test score carries different predictive meaning depending on which group's regression line applies, and the cutoff does not account for it.
 
-At gap = 0.38 (the scenario shown in Figure 2 and 3) a meaningful number of Group B applicants who would have achieved the success threshold are rejected because the combined model systematically underestimates their expected performance at that score. The cutoff acts on the score, but the score’s meaning is distorted by the biased prediction model.
+At gap = 0.38 (the scenario shown in @fig-pred-bias and @fig-pred-bias-interactive1) a meaningful number of Group B applicants who would have achieved the success threshold are rejected because the combined model systematically underestimates their expected performance at that score. The cutoff acts on the score, but the score’s meaning is distorted by the biased prediction model.
 
-This kind of analysis - relating a cutoff to classification errors across groups — is taken up more formally in the chapter on diagnostic accuracy.
+This kind of analysis, relating a cutoff to classification errors across groups, is taken up more formally in @sec-diagnostic-accuracy.
 
 ------------------------------------------------------------------------
 
@@ -931,7 +934,7 @@ Item Response Theory (IRT) offers a more principled approach. IRT models the rel
 
 The conceptual question is identical: do examinees from different groups who have the same latent trait level respond differently to this item? What changes is the precision and cleanliness of the ability estimate used to answer it.
 
-IRT-based DIF is not covered in this chapter because it requires a foundation in IRT that has not yet been established. Chapter 13 introduces IRT as a measurement framework and revisits DIF from an IRT perspective, including a discussion of when IRT-based methods are worth the additional complexity and when classical methods are adequate.
+IRT-based DIF is not covered in this chapter because it requires a foundation in IRT that has not yet been established. @sec-irt introduces IRT as a measurement framework and revisits DIF from an IRT perspective, including a discussion of when IRT-based methods are worth the additional complexity and when classical methods are adequate.
 
 ------------------------------------------------------------------------
 

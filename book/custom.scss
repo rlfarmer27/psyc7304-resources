@@ -13,27 +13,22 @@ $font-size-root: 16px;
 $headings-color: #2E4057;
 $link-color:     #2E4057;
 
+// Callout accent colors (border, icon, header tint). Set here so Quarto's
+// own callout rules pick them up; plain .callout-* selectors lose on specificity.
+$callout-color-note:      #2E4057;
+$callout-color-tip:       #3A7D44;
+$callout-color-important: #C0392B;
+$callout-color-warning:   #C7A020;
+
 /*-- scss:rules --*/
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=Source+Code+Pro&display=swap');
 
-// Callout styling consistent with slide deck
-.callout-note {
-  border-left-color: $primary;
-  background-color: #EEF2F7;
-}
-.callout-important {
-  border-left-color: #C0392B;
-  background-color: #FCE4D6;
-}
-.callout-tip {
-  border-left-color: $success;
-  background-color: #E2EFDA;
-}
-.callout-warning {
-  border-left-color: #C7A020;
-  background-color: #FFF8E1;
-}
+// Callout body tints, consistent with slide deck
+.callout.callout-note      { background-color: #EEF2F7; }
+.callout.callout-important { background-color: #FCE4D6; }
+.callout.callout-tip       { background-color: #E2EFDA; }
+.callout.callout-warning   { background-color: #FFF8E1; }
 
 // Table header color
 thead {
