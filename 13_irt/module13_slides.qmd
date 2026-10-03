@@ -4,7 +4,7 @@ subtitle: "PSYC 7304/8304 · Week 13"
 author: "Ryan Farmer, PhD"
 format:
   revealjs:
-    theme: [default, module11_custom.scss]
+    theme: [default, module13_custom.scss]
     slide-number: true
     progress: true
     history: false
