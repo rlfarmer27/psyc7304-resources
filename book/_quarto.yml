@@ -22,8 +22,8 @@ book:
     - part: "Classical Measurement Theory"
       chapters:
         - chapters/chapter_ctt_latent_variables.qmd
-        - chapters/chapter_validity.qmd
         - chapters/chapter_reliability.qmd
+        - chapters/chapter_validity.qmd
     - part: "Factor Analytic Methods"
       chapters:
         - chapters/chapter_efa.qmd
@@ -37,6 +37,7 @@ book:
     - part: "Evaluation and Integration"
       chapters:
         - chapters/chapter_qmp_test_evaluation.qmd
+        - chapters/chapter_irt.qmd
         - chapters/chapter_integration.qmd
     - references.qmd
 
