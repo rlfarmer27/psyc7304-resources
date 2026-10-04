@@ -32,7 +32,7 @@ After this chapter you should be able to:
 2. Explain how the classical, operational, and representational theories each answer the question "what is measurement?", and what each gets wrong for psychology.
 3. Explain the quantity objection, and why "is this scale interval?" is an empirical question about a particular instrument used for a particular purpose.
 4. Recognize that strong reliability and factor analytic results do not by themselves establish that anything is being measured.
-5. Interpret z-scores, standard scores, covariance, correlation, and a correlation matrix, and produce them in R.
+5. Interpret z-scores, standard scores, covariance, correlation, standard errors, confidence intervals, and a correlation matrix, and produce them in R.
 :::
 
 ## Why This Matters
@@ -48,6 +48,14 @@ A school district rates teachers on a rubric with five levels, from 1 (Unsatisfa
 An organization runs an engagement survey before and after a leadership program. The mean on a 1 to 5 agreement scale rises from 3.6 to 3.8, and the program is renewed. If most employees were already near the top of the scale, the small change in the mean could understate a real change, or a change in a few people's willingness to choose "Strongly agree" could produce it without any change in engagement.
 
 None of these professionals did anything unusual. Each took a number produced by a measurement procedure and treated it as if it had properties that were never established. The rest of this chapter is about what measurement is, what it licenses, and how we decide.
+
+### Why spend a chapter on philosophy?
+
+Some psychometricians would skip this chapter. Measurement theory, the argument goes, is for philosophers; practitioners need methods that work. That position deserves a direct answer, because the methods in this book do work, often very well.
+
+The answer is that every method carries a philosophy whether or not you examine it. Averaging rating-scale items assumes the response categories are evenly spaced with respect to something. Reporting a reliability coefficient as evidence that a test measures anxiety assumes that consistency implies content. Treating an operational definition as the construct assumes the procedure exhausts the concept. When these assumptions hold, nothing is lost by leaving them unexamined. When they fail, the methods keep producing numbers, and nothing in the output warns you.
+
+The chapter has three practical payoffs. You will be able to say what a score licenses you to conclude, which is the question behind every interpretation you write. You will understand why "is this scale interval?" is answered by evidence about an instrument and its use, not by its response format. And you will see why reliability and factor structure, necessary as they are, cannot by themselves show that a test measures what it claims to. Each of these returns in a later chapter as a concrete analytic decision.
 
 ## What Do You Think Measurement Is?
 
@@ -66,7 +74,7 @@ timeline <- tribble(
   "1928",       "Thurstone argues that attitudes can be measured.",
   "1940",       "A British committee fails to agree on whether sensations can be measured.",
   "1946",       "Stevens proposes nominal, ordinal, interval, and ratio scales.",
-  "1951",       "Cronbach names and popularizes coefficient alpha, generalizing earlier formulas by Kuder and Richardson (1937) and Guttman (1945).",
+  "1951",       "Cronbach publishes coefficient alpha, generalizing formulas by Kuder and Richardson (1937) and Guttman (1945). Others later attach his name to it.",
   "1955",       "Cronbach and Meehl introduce construct validity.",
   "1960",       "Rasch publishes his probabilistic measurement model.",
   "1964",       "Luce and Tukey publish the theory of conjoint measurement.",
@@ -78,6 +86,22 @@ timeline <- tribble(
 kable(timeline) |>
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
 ```
+
+::: {.callout-warning}
+## The history behind the timeline
+
+@tbl-timeline is a history of methods. It is not a neutral one. Several of the people and programs in it were tied to eugenics and racial hierarchy, and their methods were used to justify harm.
+
+Galton, who developed the statistics behind correlation, also coined the word *eugenics* and promoted the selective breeding of human beings. In the early twentieth century, American psychologists adapted Binet's scales, which Binet intended for identifying children who needed educational support, into tools for ranking people and groups by a supposedly fixed, inherited intelligence. Henry Goddard used them to label immigrants arriving at Ellis Island as "feeble-minded." During the First World War, nearly two million soldiers took the Army Alpha and Beta tests. Carl Brigham's analysis of those results argued that recent immigrants from southern and eastern Europe were less intelligent than native-born Americans [@brighamStudyAmericanIntelligence1923], and claims like his helped build support for the restrictive Immigration Act of 1924. In the same period, intelligence testing was used to support compulsory sterilization laws, which the U.S. Supreme Court upheld in *Buck v. Bell* (1927).
+
+These were measurement failures as well as moral ones. Tests given in English to people who did not speak English, and interpreted against people unlike those being tested, could not support the conclusions drawn from them. Brigham himself later conceded that his analysis had ignored language and schooling, writing that "that study with its entire hypothetical superstructure of racial differences collapses completely" [@brighamIntelligenceTestsImmigrant1930].
+<!-- VERIFY: page number of the Brigham (1930) quotation. -->
+
+The harms did not end in the 1920s. In *Larry P. v. Riles* (1979), a federal court found that California's use of IQ tests to place Black children in classes for students with intellectual disabilities was discriminatory. In 2021 the American Psychological Association formally apologized for psychology's role in promoting racism and human hierarchy, including through psychological testing [@apaApologyPeopleColor2021].
+<!-- VERIFY: Larry P. v. Riles details and citation; APA (2021) wording on testing. -->
+
+The pragmatic definition developed later in this chapter gives a way to name what went wrong. Measurement serves a goal, and when the goal is to rank human worth, the measurement serves that goal. Ethics and fairness are part of measurement, not additions to it. @sec-ethics-data and @sec-bias-fairness return to these questions.
+:::
 
 The four answers we take up are the classical theory, operationism, representationalism, and a pragmatic theory. The order is roughly historical, and each was a response to problems with the one before it. This chapter draws heavily on @torresirribarraPragmaticPerspectiveMeasurement2021 and @briggsHistoricalConceptualFoundations2021, both of which are worth reading in full.
 
@@ -384,7 +408,9 @@ The three theories so far each capture something important and each leaves psych
 4. in service of a larger goal.
 <!-- VERIFY: page number for Torres Irribarra's definition before quoting it directly. -->
 
-This book adopts that definition as its working position. The rest of this section takes each component in turn.
+"Pragmatic" here does not mean "practical" or "whatever works." It refers to the philosophical tradition of pragmatism founded by Charles Sanders Peirce, William James, and John Dewey. Its central idea is Peirce's pragmatic maxim: "Consider what effects, that might conceivably have practical bearings, we conceive the object of our conception to have. Then, our conception of these effects is the whole of our conception of the object" [@peirceHowMakeOur1878, p. 293]. Applied to measurement, the maxim says that the meaning of a claim such as "this score reflects depression severity" lies in what we should expect to observe, and what we would do differently, if the claim is true.
+
+This book adopts Torres Irribarra's definition as its working position. The rest of this section takes each component in turn.
 
 ### An activity of classification, ordination, or quantification
 
@@ -406,6 +432,16 @@ Many of the attributes psychologists care about are not natural kinds in the way
 
 This frees us from having to show that every construct carves nature at its joints. It does not free us from showing that the construct is coherent and that our instrument tracks it.
 
+::: {.callout-note}
+## Constructs and latent variables
+
+A **construct** is the attribute a test is meant to tell you about. @cronbachConstructValidityPsychological1955 defined it as "some postulated attribute of people, assumed to be reflected in test performance" (p. 283). One useful way to hold the idea is that a construct is something outside your dataset. Your data are responses to items. The construct is what you hope those responses tell you about. Scores are evidence about a construct, not the construct itself.
+
+That phrasing leans realist, so it is worth saying how far it commits you. A realist reading takes the construct to be a real attribute that produces the responses, which is how the latent variable models in this course are usually written [@borsboomTheoreticalStatusLatent2003]. A pragmatic reading treats the construct as a theoretical claim whose meaning lies in what it predicts. Both readings agree on the practical point: the construct is not the score, and the gap between them is what validity evidence has to bridge.
+
+Constructs also differ in how they relate to their indicators. For **reflective** constructs such as anxiety, the attribute is thought to produce the responses, so the items should correlate with one another. For **formative** constructs such as socioeconomic status, the indicators (income, education, occupation) combine to define the construct, and there is no reason they must correlate [@bollenConventionalWisdomMeasurement1991]. Most of the models in this course assume a reflective structure. @sec-validity takes up constructs in detail.
+:::
+
 ### In service of a larger goal
 
 The last component is the one that does the most work. Measurement is done for a reason, and the reason does two things. It limits the scope of the inferences we should draw, and it sets the standard by which the measurement should be judged.
@@ -423,6 +459,18 @@ Suppose a university wants to measure college readiness. Consider three possible
 Each goal suggests a different model of the attribute. For selection, readiness behaves like a category with a cutoff. For support, it is several distinct skills, each of which a student may or may not have. For filling seats, it is a single continuum where only rank order matters.
 
 The goals do not change anyone's actual preparation for college. They change what we need to know, and so what kind of measurement will serve. Which model fits the data is still an empirical question.
+
+### Does the pragmatic definition let anything count?
+
+The pragmatic definition invites an obvious objection. Earlier sections criticized operationism and Stevens' popular definition for letting almost anything count as measurement. A definition built around usefulness for a goal might seem to do the same. It does not, for three reasons.
+
+First, the model component is a claim that can fail. Operationism has no model: the procedure is the concept, so there is nothing for the procedure to get wrong. Measurement by fiat has rules but makes no claim about the structure of the attribute. The pragmatic definition requires a substantive theory of what structure the attribute has and how it shows up in responses. That theory makes predictions about how items behave, how scores relate to other variables, and how groups differ, and data can contradict those predictions. Most of the methods in this book are ways of checking them.
+
+Second, the goal sets a standard outside the measure. A screener used to decide who receives a full evaluation is judged by how well it separates people who need the evaluation from people who do not. In any given setting that question has a right and a wrong answer, and @sec-diagnostic-accuracy shows how to find it. Under operationism a test cannot fail to measure what it defines. Under the pragmatic definition a test can fail its purpose, and we can find out that it has.
+
+Third, the definition does not grant quantitative claims for free. It counts classification and ordination as measurement, but the claim that a score reflects an amount of something is still a claim about quantitative structure. The pragmatic maxim turns that claim into a testable one, because it implies the orderly patterns described in @sec-quantity-objection.
+
+The strongest remaining objection comes from the realist side. Michell would say that the pragmatic view settles for usefulness where science should demand truth. The pragmatist reply, in Peirce's tradition, is that truth and consequences are not two things to be traded against each other: a claim that made no difference to anything we could ever observe would not be a claim about the world at all. You do not have to accept that reply to use this book. You do have to accept that every measurement claim should be stated in a form that evidence could contradict.
 
 ::: {.callout-important}
 ## The working definition used in this book
@@ -639,6 +687,52 @@ Each person's **residual** is the difference between their actual and predicted 
 
 Regression returns in @sec-bias-fairness, where the question is whether a single regression line predicts equally well for different groups.
 
+## Sampling Error, Standard Errors, and Confidence Intervals
+
+Every statistic in this chapter was computed from one sample. A different sample of 300 adults would give a slightly different mean, a different correlation, and a different regression slope. **Sampling error** is this variation from sample to sample. It is not a mistake. It is what happens whenever a sample stands in for a population.
+
+The **standard error** of a statistic is the standard deviation of that statistic across repeated samples. You rarely draw repeated samples, so the standard error is estimated from the one sample you have. For a mean, it is the standard deviation divided by the square root of the sample size, which is why larger samples give more stable estimates.
+
+```{r sampling-sim}
+pop_mean <- 50
+pop_sd   <- 10
+
+samp_means <- map_dfr(c(25, 100), function(n) {
+  tibble(n = n, mean = replicate(1000, mean(rnorm(n, pop_mean, pop_sd))))
+}) |>
+  mutate(size = factor(paste("Samples of n =", n),
+                       levels = c("Samples of n = 25", "Samples of n = 100")))
+
+se_25  <- sd(samp_means$mean[samp_means$n == 25])
+se_100 <- sd(samp_means$mean[samp_means$n == 100])
+```
+
+@fig-sampling-distribution shows the idea. It draws 1,000 samples from a population of T-scores (mean 50, SD 10) and plots the mean of each sample.
+
+```{r fig-sampling-distribution}
+#| fig-cap: "Sampling distributions of the mean for 1,000 samples of 25 and 1,000 samples of 100 drawn from a population with mean 50 and SD 10. The spread of each distribution is the standard error."
+#| fig-alt: "Two stacked histograms of sample means. Both are centered on 50, marked by a dashed line. The top histogram, for samples of 25, spreads from about 44 to 56. The bottom histogram, for samples of 100, is about half as wide, spreading from about 47 to 53."
+#| fig-height: 4.5
+ggplot(samp_means, aes(mean)) +
+  geom_histogram(binwidth = 0.5, fill = col_primary, color = "white") +
+  geom_vline(xintercept = pop_mean, linetype = "dashed") +
+  facet_wrap(~ size, ncol = 1) +
+  labs(x = "Sample mean", y = "Number of samples") +
+  theme_minimal(base_size = 12)
+```
+
+Both distributions center on the population mean. With samples of 25, the sample means have a standard deviation of `r sprintf("%.2f", se_25)`, close to the formula's value of 10 / √25 = 2. With samples of 100, it falls to `r sprintf("%.2f", se_100)`, close to 10 / √100 = 1. Quadrupling the sample size halves the standard error.
+
+A **confidence interval** uses the standard error to put a range around an estimate. A 95% confidence interval comes from a procedure that captures the population value in 95% of samples. It does not mean there is a 95% probability that this particular interval contains the true value; any given interval either does or does not. In practice, a wide interval tells you an estimate is imprecise, and a narrow one tells you it is stable.
+
+Confidence intervals matter throughout this course. A reliability coefficient, a factor loading, a correlation, or a sensitivity estimate from a validation study is a sample statistic with a standard error. A sensitivity of .90 estimated from 20 cases is far less informative than the same value estimated from 500, and @sec-diagnostic-accuracy shows how to tell the difference.
+
+### Sampling error is not measurement error
+
+Sampling error concerns which people ended up in your sample. **Measurement error** concerns how accurately each person's score reflects their standing on the attribute. The two are easy to confuse, because both are described with standard errors.
+
+A larger sample shrinks the sampling error in your estimate of a group mean. It does nothing to make any individual's score more accurate. A screener with a lot of measurement error will give an imprecise score for each client whether it was normed on 200 people or 20,000. @sec-reliability introduces the standard error of measurement, which describes that person-level imprecision and puts a range around an individual score.
+
 ## Reading a Correlation Matrix
 
 Most of the models in this course work with a **correlation matrix** or **covariance matrix** rather than with raw scores. @tbl-cor-matrix shows the correlations among the six screener items.
@@ -655,7 +749,7 @@ kable(cor_tbl) |>
 
 Reading a correlation matrix is a skill you will use constantly. All of the correlations here are positive and moderate, which is what you would expect if one attribute influences all six items. Items with stronger correlations (anx1 with anx2, for example) are the ones most closely tied to that attribute.
 
-Behind most of the models in this course sits **matrix algebra**: a set of rules for adding, multiplying, and inverting whole tables of numbers at once. A factor model, for example, claims that a large correlation matrix can be reproduced from a much smaller set of numbers, and that claim is written as a matrix equation. This course does not require you to do matrix algebra. Software does the computation, and the chapters on factor analysis (@sec-efa, @sec-cfa-part1) explain the models in words and diagrams. You will still see matrix notation in the readings and in software documentation, and the structural equation modeling course that follows this one uses it more heavily. The mathematical background reading at the end of this chapter is a good place to start if you want to learn it.
+Behind most of the models in this course sits **matrix algebra**: a set of rules for adding, multiplying, and inverting whole tables of numbers at once. A factor model, for example, claims that a large correlation matrix can be reproduced from a much smaller set of numbers, and that claim is written as a matrix equation. This course does not require you to do matrix algebra. Software does the computation, and the chapters on factor analysis (@sec-efa, @sec-cfa-part1) explain the models in words and diagrams. You will still see matrix notation in the readings and in software documentation, and a full understanding of what is under the hood of factor analysis and structural equation modeling requires it. The mathematical background reading at the end of this chapter is a good place to start if you want to learn it.
 
 ## Getting Started in R
 
@@ -710,7 +804,7 @@ That question has not gone away. Conjoint measurement and the Rasch model offer 
 
 This book adopts a pragmatic definition: measurement is an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal. The goal component connects measurement to validity. Good reliability and factor results are necessary but not sufficient, because they cannot show what the scores are about.
 
-The statistical tools reviewed here (standard scores, correlation, regression, and correlation matrices) are the raw material of every model in the course. Each carries assumptions about the attribute, and each returns in a later chapter.
+The statistical tools reviewed here (standard scores, correlation, regression, standard errors and confidence intervals, and correlation matrices) are the raw material of every model in the course. Each carries assumptions about the attribute, and each returns in a later chapter.
 
 > ...measures of a quantity are not so much "true" or "false" as they are more or less informative about the phenomena which they are supposed to be indices of.
 >
@@ -722,14 +816,23 @@ The statistical tools reviewed here (standard scores, correlation, regression, a
 Classical theory of measurement
 : Measurement as the discovery of ratios between magnitudes of quantitative attributes that exist independently of observation.
 
+Confidence interval
+: A range around an estimate, produced by a procedure that captures the population value in a stated percentage of samples.
+
 Conjoint measurement
 : A method for testing whether an attribute is quantitative by examining how it depends jointly on two other factors, without requiring physical concatenation.
+
+Construct
+: The attribute a test is meant to tell you about. Scores are evidence about a construct, not the construct itself.
 
 Operational definition
 : The specification of a concept through the procedure used to measure it. Useful as a starting point for inquiry, misleading as a definition of the concept.
 
 Pragmatic definition of measurement
 : Measurement as an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal.
+
+Pragmatic maxim
+: Peirce's principle that the meaning of a concept lies in the conceivable practical consequences of its being true.
 
 Quantity objection
 : The argument that psychological attributes have order but not quantitative structure, and so cannot be measured in the classical sense.
@@ -739,6 +842,12 @@ Representational theory of measurement
 
 Restriction of range
 : The reduction of a correlation that occurs when a sample has less variability than the population of interest.
+
+Sampling error
+: Variation in a statistic from one sample to another, arising because a sample stands in for a population.
+
+Standard error
+: The standard deviation of a statistic across repeated samples; an index of how precisely a sample estimates a population value.
 
 ## Further Reading
 
@@ -766,5 +875,5 @@ Velleman, P. F., & Wilkinson, L. (1993). Nominal, ordinal, interval, and ratio t
 
 **Mathematical background**
 
-Fox, J. (2009). *A mathematical primer for social statistics*. Sage.
-<!-- VERIFY: Fox (2009), Sage Quantitative Applications in the Social Sciences no. 159; a 2nd edition (2021) may be preferable. -->
+Fox, J. (2020). *A mathematical primer for social statistics* (2nd ed.). Sage.
+<!-- VERIFY: Sage lists the 2nd edition as 2020; some catalogs give 2021 (ISBN 9781071833209). Quantitative Applications in the Social Sciences series. -->
