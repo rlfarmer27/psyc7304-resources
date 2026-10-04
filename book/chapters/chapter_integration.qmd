@@ -1,3 +1,3 @@
-# Course Integration and Review
+# Course Integration and Review {#sec-integration}
 
 This chapter is in development.
