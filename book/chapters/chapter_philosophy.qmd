@@ -66,7 +66,7 @@ timeline <- tribble(
   "1928",       "Thurstone argues that attitudes can be measured.",
   "1940",       "A British committee fails to agree on whether sensations can be measured.",
   "1946",       "Stevens proposes nominal, ordinal, interval, and ratio scales.",
-  "1951",       "Cronbach introduces coefficient alpha.",
+  "1951",       "Cronbach names and popularizes coefficient alpha, generalizing earlier formulas by Kuder and Richardson (1937) and Guttman (1945).",
   "1955",       "Cronbach and Meehl introduce construct validity.",
   "1960",       "Rasch publishes his probabilistic measurement model.",
   "1964",       "Luce and Tukey publish the theory of conjoint measurement.",
@@ -616,6 +616,21 @@ ggplot(selection, aes(test, performance, color = hired, shape = hired)) +
 
 Among all applicants, r = `r sprintf("%.2f", r_full)`. Among those hired, r = `r sprintf("%.2f", r_restricted)`. The test has not become less useful. The sample has become less varied. Validity studies conducted only on selected employees, admitted students, or referred clients routinely underestimate how well a measure works in the full population. A related problem, **attenuation**, arises because measurement error also lowers correlations. You will see how to estimate its effect in @sec-reliability.
 
+### What correlation cannot tell you
+
+There is an old quip among psychometricians, of uncertain origin, that the greatest trick the field ever played was convincing psychology that correlation is all that matters. It exaggerates, but it points at something real. Reliability coefficients, validity coefficients, and factor loadings are all built from correlations, and for much of the twentieth century a test's quality was summarized almost entirely by them.
+
+Correlation answers one question: do two sets of scores rise and fall together? Many of the questions that matter in practice are different. You have already seen two examples. The raters in @fig-agreement correlate highly but disagree, because correlation ignores differences in level. The selection test in @fig-range-restriction has a correlation that depends on who was sampled, not only on how good the test is.
+
+Several later chapters are built around questions that correlation cannot answer.
+
+- **Diagnostic accuracy** (@sec-diagnostic-accuracy) asks how often a decision based on a score is right for the people it is applied to. The answer depends on the cutoff and on the base rate of the condition in the setting. The same test can perform well in a specialty clinic and produce mostly false positives in community screening, without any change in its correlation with the diagnosis.
+- **Agreement** (@sec-reliability) asks whether two raters or two occasions give the same score, not merely scores in the same order.
+- **Predictive bias** (@sec-bias-fairness) asks whether the same score predicts the same outcome for different groups. Two groups can show identical correlations between a test and a criterion while one group is systematically underpredicted.
+- **Item response theory** (@sec-irt) asks how precisely a test measures at each level of the trait, which a single correlation-based coefficient averages away.
+
+Correlation remains indispensable, and you will use it in nearly every chapter. The point is to know which question it answers, and to reach for a different tool when your question is about decisions, agreement, or individual scores.
+
 ## Regression as Prediction
 
 Regression uses one variable to predict another. In the full applicant sample, the regression of performance on the selection test has an intercept of `r sprintf("%.2f", coef(lm(performance ~ test, data = selection))[1])` and a slope of `r sprintf("%.2f", coef(lm(performance ~ test, data = selection))[2])`: each standard deviation increase in test score predicts about half a standard deviation increase in performance.
@@ -624,7 +639,7 @@ Each person's **residual** is the difference between their actual and predicted 
 
 Regression returns in @sec-bias-fairness, where the question is whether a single regression line predicts equally well for different groups.
 
-## Matrices Without Fear
+## Reading a Correlation Matrix
 
 Most of the models in this course work with a **correlation matrix** or **covariance matrix** rather than with raw scores. @tbl-cor-matrix shows the correlations among the six screener items.
 
@@ -640,17 +655,7 @@ kable(cor_tbl) |>
 
 Reading a correlation matrix is a skill you will use constantly. All of the correlations here are positive and moderate, which is what you would expect if one attribute influences all six items. Items with stronger correlations (anx1 with anx2, for example) are the ones most closely tied to that attribute.
 
-A few terms are enough for now:
-
-- A **vector** is a single column or row of numbers, such as one person's six item scores.
-- A **matrix** is a rectangular array of numbers. A correlation matrix for six items is 6 × 6.
-- The **transpose** of a matrix, written with a prime ($\Lambda'$), swaps its rows and columns.
-
-Factor models summarize a correlation or covariance matrix with a much smaller set of numbers. In a one-factor model, each item gets a **loading** that describes how strongly it relates to the factor, and the model reproduces the covariance matrix as
-
-$$\Sigma = \Lambda \Lambda' + \Theta$$
-
-where $\Lambda$ is the column of loadings and $\Theta$ holds what is left over for each item. You do not need to work with this equation yet. Its point is that a factor model is a claim about why the items correlate, the "according to a model" component of the pragmatic definition, written in a form that can be checked against data. @sec-efa and @sec-cfa-part1 develop it.
+Behind most of the models in this course sits **matrix algebra**: a set of rules for adding, multiplying, and inverting whole tables of numbers at once. A factor model, for example, claims that a large correlation matrix can be reproduced from a much smaller set of numbers, and that claim is written as a matrix equation. This course does not require you to do matrix algebra. Software does the computation, and the chapters on factor analysis (@sec-efa, @sec-cfa-part1) explain the models in words and diagrams. You will still see matrix notation in the readings and in software documentation, and the structural equation modeling course that follows this one uses it more heavily. The mathematical background reading at the end of this chapter is a good place to start if you want to learn it.
 
 ## Getting Started in R
 
@@ -717,36 +722,49 @@ The statistical tools reviewed here (standard scores, correlation, regression, a
 Classical theory of measurement
 : Measurement as the discovery of ratios between magnitudes of quantitative attributes that exist independently of observation.
 
-Quantity objection
-: The argument that psychological attributes have order but not quantitative structure, and so cannot be measured in the classical sense.
+Conjoint measurement
+: A method for testing whether an attribute is quantitative by examining how it depends jointly on two other factors, without requiring physical concatenation.
 
 Operational definition
 : The specification of a concept through the procedure used to measure it. Useful as a starting point for inquiry, misleading as a definition of the concept.
 
-Representational theory of measurement
-: Measurement as the assignment of numbers to objects so that relations among the numbers represent relations among the objects.
-
-Conjoint measurement
-: A method for testing whether an attribute is quantitative by examining how it depends jointly on two other factors, without requiring physical concatenation.
-
 Pragmatic definition of measurement
 : Measurement as an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal.
+
+Quantity objection
+: The argument that psychological attributes have order but not quantitative structure, and so cannot be measured in the classical sense.
+
+Representational theory of measurement
+: Measurement as the assignment of numbers to objects so that relations among the numbers represent relations among the objects.
 
 Restriction of range
 : The reduction of a correlation that occurs when a sample has less variability than the population of interest.
 
 ## Further Reading
 
-Borsboom, D., & Mellenbergh, G. J. (2004). Why psychometrics is not pathological: A comment on Michell. *Theory & Psychology*, *14*(1), 105–120. https://doi.org/10.1177/0959354304040200
+**History and philosophy of measurement**
 
 Briggs, D. C. (2021). *Historical and conceptual foundations of measurement in the human sciences: Credos and controversies*. Routledge.
 
-Chang, H. (2004). *Inventing temperature: Measurement and scientific progress*. Oxford University Press. https://doi.org/10.1093/0195171276.001.0001
-
-Liddell, T. M., & Kruschke, J. K. (2018). Analyzing ordinal data with metric models: What could possibly go wrong? *Journal of Experimental Social Psychology*, *79*, 328–348. https://doi.org/10.1016/j.jesp.2018.08.009
-
 Mari, L., Wilson, M., & Maul, A. (2023). *Measurement across the sciences: Developing a shared concept system for measurement* (2nd ed.). Springer. https://doi.org/10.1007/978-3-031-22448-5
+
+Torres Irribarra, D. (2021). *A pragmatic perspective of measurement*. Springer. https://doi.org/10.1007/978-3-030-74025-2
+
+**The debate over whether psychological attributes are quantitative**
+
+Borsboom, D., & Mellenbergh, G. J. (2004). Why psychometrics is not pathological: A comment on Michell. *Theory & Psychology*, *14*(1), 105–120. https://doi.org/10.1177/0959354304040200
+
+Chang, H. (2004). *Inventing temperature: Measurement and scientific progress*. Oxford University Press. https://doi.org/10.1093/0195171276.001.0001
 
 Michell, J. (1997). Quantitative science and the definition of measurement in psychology. *British Journal of Psychology*, *88*(3), 355–383. https://doi.org/10.1111/j.2044-8295.1997.tb02641.x
 
-Torres Irribarra, D. (2021). *A pragmatic perspective of measurement*. Springer. https://doi.org/10.1007/978-3-030-74025-2
+**Consequences for how scores are analyzed**
+
+Liddell, T. M., & Kruschke, J. K. (2018). Analyzing ordinal data with metric models: What could possibly go wrong? *Journal of Experimental Social Psychology*, *79*, 328–348. https://doi.org/10.1016/j.jesp.2018.08.009
+
+Velleman, P. F., & Wilkinson, L. (1993). Nominal, ordinal, interval, and ratio typologies are misleading. *The American Statistician*, *47*(1), 65–72. https://doi.org/10.1080/00031305.1993.10475938
+
+**Mathematical background**
+
+Fox, J. (2009). *A mathematical primer for social statistics*. Sage.
+<!-- VERIFY: Fox (2009), Sage Quantitative Applications in the Social Sciences no. 159; a 2nd edition (2021) may be preferable. -->
