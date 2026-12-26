@@ -13,3 +13,8 @@ book/chapters/*_files/
 *.toc
 *.tex
 book/index.pdf
+
+# Source material and drafts (keep out of the public repo)
+ESite/
+og_slides/
+drafts_for_review/
