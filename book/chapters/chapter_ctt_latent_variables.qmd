@@ -1,3 +1,579 @@
-# Classical Test Theory and Latent Variables {#sec-ctt-latent-variables}
+# What Is Behind a Score? {#sec-ctt-latent-variables}
 
-This chapter is in development.
+## Classical Test Theory and Latent Variables {.unnumbered .unlisted}
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+
+# Palette shared with the rest of the book
+col_primary <- "#2E4057"
+col_accent  <- "#E07B39"
+col_success <- "#3A7D44"
+
+set.seed(7304)
+
+# Formatting helpers
+f1 <- function(x) sprintf("%.1f", x)
+f2 <- function(x) sprintf("%.2f", x)
+nz <- function(x, d = 2) sub("^(-?)0\\.", "\\1.", sprintf(paste0("%.", d, "f"), x))
+pc <- function(x) paste0(round(100 * x), "%")
+
+# Running example: an ability test with M = 100, SD = 15, reliability = .95
+M   <- 100
+SD  <- 15
+rel <- 0.95
+obs <- 72
+sem     <- SD * sqrt(1 - rel)               # standard error of measurement
+int_obs <- obs   + c(-1.96, 1.96) * sem
+```
+
+<!-- DRAFT 5, 2026-12-28. Ryan's edits, copyedited. The Wechsler interval and decision
+     sections moved to chapter_reliability.qmd. Philosophy of science topics
+     moved out, to be handled when chapter_philosophy.qmd is revised. Reliable change is
+     now in chapter_reliability.qmd. Comments marked VERIFY need a source check before
+     release. Worked examples avoid the Weekly 3 data on purpose. -->
+
+::: {.callout-note}
+## Learning goals
+
+After this chapter you should be able to:
+
+1. Define a true score, and explain why it is not, by definition, a person's standing on an attribute.
+2. Separate what classical test theory defines from what it assumes.
+3. Interpret a reliability coefficient as a share of score variance.
+4. Calculate a standard error of measurement, put an interval around a score, and say what the interval means and assumes.
+5. Explain what unreliability does to correlations, and when to correct for it.
+6. Distinguish a true score, a latent variable, and a construct.
+:::
+
+## Why This Matters
+
+A psychologist gives a student an ability test and gets a score of 72. The district offers a service to students who score 70 or below, so on paper the student does not qualify, by two points.
+
+Another psychologist gives a client the PHQ-9 and the MMPI-3. The client's scores suggest a risk of depression on one and not on the other. The psychologist has to decide whether the client meets criteria for depression.
+
+The first decision raises a question about precision. If we could repeat the measurement, how different might the number be? A two-point gap means something on a test whose scores barely move from one testing to the next, and very little on a test whose scores move by five. The second decision raises a question about meaning. Both scores may be precise. What are they about?
+
+Classical test theory, or CTT, gives a good answer to the first question. It is the oldest and most widely used account of error in test scores, and most of the reliability coefficients in test manuals come from it. It has much less to say about the second question. This chapter explains how to use CTT, where it stops, and what latent variables add.
+
+## A Simple Equation: Observed Score = True Score + Error
+
+Imagine that a student named Maya could take the same ability test thousands of times, with no memory of the earlier testings, no practice, and no fatigue. Her scores would not all be the same. She would guess well on one occasion and badly on another, misread a question, or get distracted by a noise in the hall. The scores would pile up around some central value.
+
+That central value is Maya's **true score**: the average, or *expected*, score a person would get over endless independent repetitions of a specified measurement procedure [@lordStatisticalTheoriesMental1968]. The difference between any one score and the true score is **error**:
+
+$$X = T + E$$
+
+Here *X* is the observed score, *T* is the true score, and *E* is error. @fig-one-person simulates the thought experiment. We have set Maya's true score at 75, which we could never know in practice, and generated 1,000 scores. The dashed line marks one of the scores she could have gotten, 72. In real life we get one score from this distribution, and we do not know whether it came from the middle or the edge.
+
+```{r one-person-sim}
+true_maya <- 75
+maya <- tibble(score = rnorm(1000, true_maya, sem))
+```
+
+```{r fig-one-person}
+#| fig-cap: "One person's scores over 1,000 imagined testings. The solid line marks her true score of 75. The dashed line marks the one score we happened to get, 72."
+#| fig-alt: "A bell-shaped histogram of 1,000 simulated test scores for one person. The scores center on 75, marked by a solid line labeled true score, and range from about 64 to 86. A dashed line at 72, labeled observed score, sits a little to the left of center."
+#| fig-height: 4
+ggplot(maya, aes(score)) +
+  geom_histogram(binwidth = 1, boundary = 0, fill = col_primary, color = "white", alpha = 0.85) +
+  geom_vline(xintercept = true_maya, linewidth = 1.1, color = col_success) +
+  geom_vline(xintercept = obs, linewidth = 1.1, linetype = "dashed", color = col_accent) +
+  annotate("label", x = true_maya + 0.4, y = 138, label = "True score (75)", hjust = 0, size = 3.7) +
+  annotate("label", x = obs - 0.4, y = 138, label = "Observed score (72)", hjust = 1, size = 3.7) +
+  coord_cartesian(ylim = c(0, 148)) +
+  labs(x = "Score on each imagined testing", y = "Number of testings") +
+  theme_minimal(base_size = 12)
+```
+
+### What is defined, and what is assumed
+
+Some parts of CTT are true by definition, and others could be false [@novickAxiomsPrincipalResults1966]. @tbl-ctt-claims sorts them.
+
+<!-- VERIFY: Novick (1966) has not been read directly. Outside reviews say its abstract supports this distinction. Read the article before formal publication. -->
+
+```{r tbl-ctt-claims}
+#| tbl-cap: "What classical test theory defines, what follows from the definition, and what it assumes."
+ctt_claims <- tribble(
+  ~Statement,                                                    ~Status,                         ~`What it means for you`,
+  "An observed score is a true score plus error",                "Definition",                    "Error is whatever is left after the true score is taken away",
+  "The true score is the person's average score on this test",   "Definition",                    "Each test has its own true score, which may or may not match another test's",
+  "Error averages zero for each person",                         "Follows from the definition",   "Errors above and below the true score balance out in the long run",
+  "Error is uncorrelated with true scores across people",        "Follows from the definition",   "High scorers do not, on average, get errors in one direction",
+  "Errors on two testings are unrelated to each other",          "Assumption",                    "Can fail, for example when people remember their answers",
+  "Two forms of a test are parallel",                            "Assumption that can be tested", "Can fail, for example when one form is harder",
+  "The true score is the attribute we care about",               "Not part of the theory",        "Has to be argued for separately, as a matter of validity"
+)
+kable(ctt_claims) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
+```
+
+The first two rows show how narrow the claim is. CTT does claim something: a score has a stable part, the long-run average, and a part that varies around it. That commits us to treating any single score as one draw from many possible ones. But the equation alone cannot turn out to be wrong, because error is defined as whatever the true score leaves over.
+
+CTT makes claims that data can contradict only when we add assumptions. Suppose we say that two forms of a test are **parallel**, meaning that each person has the same true score on both forms and the forms have equal error variances. Then the two forms should have the same mean and the same variance. If they do not, the assumption is wrong. If they do, it may still be wrong in ways that two forms cannot show.
+
+Notice that CTT does not claim that errors follow a normal curve, or that everyone's scores contain the same amount of error. CTT requires neither. Some of the ways we use it do, and the chapter will say so when they come up.
+
+### What counts as a repetition {#sec-replication}
+
+If Maya is tested again and again, what is allowed to change? We might keep the questions and let the day vary, or give a new set of questions each time. The answer decides what counts as error. If she always gets the same form, her luck with that form's questions is part of her true score. If the form changes each time, that luck is error. (Generalizability theory studies several sources of error at once. See Brennan, 1992, in Further Reading.)
+
+It also depends on what you want to measure. Suppose a client's answers to a depression questionnaire rise and fall from week to week. If you want to know how depressed she usually is, those swings are noise. If you want to know how she is doing this week, they are the thing you are measuring. This complicates how we think about testing, and especially progress monitoring (or routine outcome monitoring, ROM). Not every difference between two testings is error, so decide what is supposed to stay the same before you call the rest error.
+
+In Maya's case, suppose the ability we want to measure is her working memory. Over a few weeks we expect it to stay about the same, no matter which day she is tested or who gives the test. If her scores move around anyway, we treat the movement as error. An attribute we expect to be stable in this way is often called a **trait**. (Stable does not mean fixed. A child's working memory develops over years.)
+
+Now suppose we want to measure Maya's mood. It is no longer reasonable to expect her to be the same on every occasion. Most people's moods shift over hours, days, and weeks, so her scores should differ between occasions even if the test had no error at all. An attribute we expect to change in this way is called a **state**.
+
+#### You Can Never Step Into the Same Stream Twice
+
+The true score is defined by repetitions that never happen. In the thought experiment, Maya is the same every time and remembers nothing of the last testing. Real repeated measures are different, because the person has changed by the second testing. Three kinds of change get mixed together:
+
+- **Passing influences,** such as a bad night's sleep or a noisy room. If we are after something stable, these are error.
+- **Change in the attribute.** Her mood has shifted, her skills have grown, or an intervention is working. This is not error.
+- **Practice effects.** She remembers some items, or knows what to expect from the test. Scores usually go up, although the attribute has not changed. This is not random error either, because it tends to push everyone in the same direction.
+
+The scores alone cannot tell you which kind you are seeing. This matters most in progress monitoring, where we repeat a measure because we hope to see change. @sec-reliable-change shows how to judge whether a change is larger than error.
+
+Heraclitus is remembered for saying that no one can step into the same river twice. When we test a person twice, we are betting that he was only partly right. Much about Maya is different the second time, but we expect the attribute we care about to still be there to measure. Whether that is a good bet depends on which part of the river we are after. The water is different every moment, as Maya's mood can be. The sediment it carries changes with the weather. The soil at the bottom shifts more slowly, the way skills build with instruction. The course of the river looks much the same from one month to the next, as we expect of her working memory, although it too changes over the years. How far apart two testings can be, and what a difference between them means, depends on which of these we set out to measure.
+
+## What a True Score Is Not
+
+The name is unfortunate. "True score" sounds like the truth about the person. A true score could turn out to match a person's standing on some attribute, but nothing in the definition makes it match. Four distinctions follow.
+
+**It is not, by definition, the person's status.** Borsboom and Mellenbergh [-@borsboomTrueScoresLatent2002] use an example like this one. Suppose a procedure flags each person who has Alzheimer's disease with probability .80, and each person who does not with probability .30. Score a flag as 1 and no flag as 0. Over many testings, a person with the disease would average .80 and a person without it would average .30. Those are the true scores. But a person either has the disease or does not, and coded that way their status is 1 or 0. The true score differs from the status for everyone, and nothing has gone wrong with the theory. A true score describes how the procedure behaves over the long run. (Deciding whether a flagged person has the disease takes other tools, which @sec-diagnostic-accuracy covers.)
+
+**It is not, by definition, a construct or a shared latent variable.** It is easy to treat a true score as if it were the attribute itself, or the latent variable in a factor analysis. But a true score belongs to a procedure. Change the test, and you have a different true score. A construct such as depression is not tied to any one test, and neither is a latent variable that several tests share. If a client completes two depression questionnaires, she has two true scores, although both are meant to tell us about one depression. @sec-three-terms takes up these terms.
+
+**It includes anything the test gets wrong every time.** Suppose Ana is good at math and is still learning English. Her true score is 14 on a 40-item test of math word problems in English, and 27 on the same problems in her first language. Suppose we also have good evidence that the difference comes from the language and not from her math. Her English scores will contain some random error, as any scores do, and that error averages out. The effect of the language does not. It lowers her score on every testing, so it is part of her true score. A high reliability coefficient would not reveal the problem.
+
+**It is not accuracy.** A bathroom scale that reads five pounds heavy every morning is consistent and wrong. Reliability is about consistency. It cannot tell you how close scores are to what you wanted to know, a distinction @sec-philosophy draws between precision and accuracy.
+
+@tbl-error-types puts these together. In a study that tests people twice, only errors that change from one testing to the next show up as error.
+
+```{r tbl-error-types}
+#| tbl-cap: "Four kinds of error, and where each one goes in a study that tests people twice."
+error_types <- tribble(
+  ~`Who is affected`, ~`Does it repeat?`,          ~Example,                                                              ~`Where it goes`,
+  "Everyone",         "Every time",                "The scoring key has the wrong answer for one item",                   "Into the true score. Reliability cannot reveal it",
+  "Everyone",         "Only in one condition",     "One observer rates every classroom two points lower than the other",  "Missed by a correlation, but visible when the two means are compared",
+  "One person",       "Every time",                "An employee avoids the extreme response options on every survey",     "Into that person's true score",
+  "One person",       "Only on that occasion",     "A client fills out a questionnaire after a sleepless night",          "Into error"
+)
+kable(error_types) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
+```
+
+The first three rows are *systematic error*, and only the last is *random error*. The difference matters because reliability coefficients can miss systematic error entirely. Comparing means or plotting the scores will reveal the second row, where one observer rates lower than the other. The first and third rows leave no trace in the scores themselves. Finding them takes other evidence, such as checking the scoring key, examining how people respond to the items, or comparing the scores with a different kind of measure.
+
+## Reliability as a Share of Variance {#sec-reliability-variance}
+
+So far we have looked at one person. Reliability is a property of the scores of a group. People's observed scores differ for two reasons: they have different true scores, and each score contains some error. Because error is uncorrelated with true scores, the two sources add up:
+
+$$\sigma^2_X = \sigma^2_T + \sigma^2_E$$
+
+**Reliability** is the share of the observed variance that belongs to true scores:
+
+$$r_{XX'} = \frac{\sigma^2_T}{\sigma^2_X}$$
+
+A reliability of .80 means that 80% of the variance in observed scores is variance in true scores, and 20% is error. Do not square it. Squaring turns a correlation into a proportion of variance, and a reliability coefficient already is one. @fig-variance-share shows two groups with the same spread of observed scores and different shares of error.
+
+```{r variance-share-sim}
+share_sim <- map_dfr(c(0.60, 0.90), function(r) {
+  t <- rnorm(300, M, SD * sqrt(r))
+  tibble(true     = t,
+         observed = t + rnorm(300, 0, SD * sqrt(1 - r)),
+         panel    = paste0("Reliability = ", nz(r)))
+})
+```
+
+```{r fig-variance-share}
+#| fig-cap: "True and observed scores for 300 simulated people at two levels of reliability. The shaded column marks people with observed scores near 85. The diagonal line marks people whose observed score equals their true score. In practice only the horizontal axis can be seen."
+#| fig-alt: "Two scatterplots of true score against observed score, each with a diagonal line and a shaded vertical column at an observed score of 85. In the left panel, with reliability of .60, the highlighted points in the column spread over a wide range of true scores. In the right panel, with reliability of .90, the highlighted points stay in a much narrower range close to the line."
+#| fig-height: 4
+share_plot <- share_sim |>
+  mutate(near_85 = abs(observed - 85) <= 2.5)
+
+ggplot(share_plot, aes(observed, true)) +
+  annotate("rect", xmin = 82.5, xmax = 87.5, ymin = -Inf, ymax = Inf,
+           fill = col_accent, alpha = 0.18) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey40") +
+  geom_point(aes(color = near_85, alpha = near_85, size = near_85)) +
+  scale_color_manual(values = c(`FALSE` = col_primary, `TRUE` = col_accent), guide = "none") +
+  scale_alpha_manual(values = c(`FALSE` = 0.3, `TRUE` = 0.95), guide = "none") +
+  scale_size_manual(values = c(`FALSE` = 1.4, `TRUE` = 2), guide = "none") +
+  scale_x_continuous(breaks = seq(55, 145, 15)) +
+  scale_y_continuous(breaks = seq(55, 145, 15)) +
+  facet_wrap(~ panel) +
+  coord_equal(xlim = c(50, 150), ylim = c(50, 150)) +
+  labs(x = "Observed score", y = "True score") +
+  theme_minimal(base_size = 12)
+```
+
+Look at the shaded column, which marks people with observed scores near 85. In the left panel, their true scores are spread over a wide range. In the right panel the range is much narrower.
+
+### Estimating something we cannot see
+
+We never observe true scores, so we have to estimate this share. One way is to measure people twice. If the two sets of scores are parallel and their errors are unrelated, the correlation between them equals the reliability. What counts as "twice" is the question from @sec-replication. We might give the same form on two occasions, or give two alternate forms. Other approaches need only one administration, including split-half correlations, Cronbach's alpha, and McDonald's omega. These approaches make different assumptions and count different things as error. Alpha from a single testing, for example, cannot pick up changes from one week to the next. A coefficient of .85 from one approach is therefore not interchangeable with .85 from another. @sec-reliability takes up these differences.
+
+The assumptions these different approaches make are critical. If everyone scores exactly 10 points higher the second time, the correlation between the two testings is 1.00, although no one got the same score twice. The testings were not parallel, and the correlation cannot tell you that, because it ignores a shift that is the same for everyone. Compare the means as well, and plot the scores. Side-by-side box plots or overlapping distributions (such as a ridgeline chart) will show whether the whole group moved. A scatterplot of the first scores against the second, with a diagonal line for equal scores, will also show whether individuals kept their places.
+
+Reliability also depends on how much people differ. Suppose a questionnaire has an error variance of 25 in two settings. In a specialty clinic, where everyone has serious symptoms, the total variance is 100, so reliability is `r nz(1 - 25/100)`. In a mixed community sample the total variance is 400, so reliability is `r nz(1 - 25/400)`. The scores contain the same amount of error in both places. The coefficient differs because it compares that error with the differences among people. "The test is reliable" therefore leaves out what you need to know: for which scores, in which group. This is why it's critical for us to understand how a test (and really, the score you obtain from the test) will be used.
+
+## Error in One Person's Score {#sec-sem}
+
+A reliability coefficient describes a group, and it does not tell you how precise one person's score is. For that we need error in score points. If reliability is the true-score share of the variance, the rest is error variance, and its square root is the **standard error of measurement**, or SEM:
+
+$$SEM = SD\sqrt{1 - r_{XX'}}$$
+
+Take an ability test with a mean of 100, a standard deviation of 15, and a reliability of .95. The SEM is 15 × √.05, or `r f1(sem)` points. If one person took the test many times without changing, the scores would typically vary by about that much around the person's true score. At a reliability of .80 the SEM would be `r f1(SD * sqrt(1 - .80))` points. The drop from .95 to .80 sounds small, but the error has doubled. We'll revisit this idea in @sec-decision-consistency and discuss its impact on diagnostic decisions.
+
+The coefficient you put into the formula decides what counts as error. One from a single testing leaves out day-to-day change, so its SEM will usually be too small if you want to know how the person might score next month. (@sec-reliable-change shows how to judge whether a difference between two scores is larger than error.)
+
+### An interval around the score {#sec-score-interval}
+
+Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70.
+
+::: {.callout-note}
+## Why do we assume that errors are normal?
+
+CTT does not require it. In CTT, errors average zero and are uncorrelated with true scores, and they could have any shape that fits those rules. We add the assumption of a normal curve because it makes calculation easier.
+
+It is often a reasonable assumption. The error in one score is usually the sum of many small, unrelated influences: a lucky guess here, a misread question there, a noise in the hall. Some push the score up and others push it down. When many small influences add together, the total tends to follow a normal curve.
+
+It is less reasonable when a test has only a few items, or when a score is near the lowest or highest possible. Someone who scores close to zero on a symptom checklist has little room to score lower, so the errors cannot be symmetrical.
+:::
+
+The 95% works the same way as in the confidence interval for a mean in @sec-philosophy. Suppose Maya could be tested over and over, and we built an interval around each score. About 95% of those intervals would contain her true score. @fig-repeated-intervals shows 40 of them.
+
+```{r repeated-intervals-sim}
+rep_int <- tibble(testing = 1:40, score = rnorm(40, true_maya, sem)) |>
+  mutate(low    = score - 1.96 * sem,
+         high   = score + 1.96 * sem,
+         result = factor(ifelse(low <= true_maya & high >= true_maya,
+                                "Contains the true score", "Misses the true score"),
+                         levels = c("Contains the true score", "Misses the true score")))
+n_miss <- sum(rep_int$result == "Misses the true score")
+```
+
+```{r fig-repeated-intervals}
+#| fig-cap: "Intervals of plus and minus 1.96 SEM around 40 scores from the same person. The vertical line marks her true score of 75. Over many testings, about 5% of intervals built this way miss it."
+#| fig-alt: "Forty horizontal line segments stacked vertically, each with a point in the middle showing one observed score. A vertical line marks the true score of 75. Nearly all of the segments cross the line. Any that do not are drawn in a different color with a triangle instead of a circle."
+#| fig-height: 5
+ggplot(rep_int, aes(y = testing, color = result, shape = result)) +
+  geom_vline(xintercept = true_maya, linewidth = 1, color = "grey30") +
+  geom_segment(aes(x = low, xend = high, yend = testing), linewidth = 0.7) +
+  geom_point(aes(x = score), size = 2) +
+  scale_color_manual(values = c("Contains the true score" = col_primary,
+                                "Misses the true score"   = col_accent), drop = FALSE) +
+  scale_shape_manual(values = c("Contains the true score" = 16,
+                                "Misses the true score"   = 17), drop = FALSE) +
+  labs(x = "Score", y = "Testing", color = NULL, shape = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+```
+
+In this run, `r n_miss` of the 40 intervals `r ifelse(n_miss == 1, "misses", "miss")` the true score. In practice you have one interval and no way to know which kind it is.
+
+::: {.callout-warning}
+## Two common misreadings of an SEM-based interval
+
+**"There is a 95% chance that the true score is in this interval."** The 95% describes the procedure over many testings. It is not the probability for this one interval.
+
+**"If she took the test again, there is a 95% chance her score would fall in this interval."** A second score contains its own error, so it misses more often than the true score does. If errors are normal, unrelated, and equally large on both testings, a retest score lands inside the first interval about `r pc(2 * pnorm(1.96 / sqrt(2)) - 1)` of the time, averaged over many pairs of testings.
+:::
+
+A good sentence for a report puts no probability on this one interval: "Scores on this test contain some error. Her score of 72 is consistent with a true score anywhere from about 65 to about 79."
+
+Some test reports, including those for the WISC-V, build the interval a different way. @sec-two-intervals compares the two.
+
+### Is error the same size for everyone? {#sec-conditional-error}
+
+You will often read that CTT assumes the amount of error is the same for everyone. It does not. The squared SEM is the average of people's error variances [@pfadtTutorialEstimatingPrecision2026]. The assumption enters when we take that average and apply it to every score.
+
+<!-- Source: Pfadt et al. (2026), Equation 4, confirmed in an outside review. -->
+
+The average can be a poor guide. Suppose two people could take the same test many times. One knows most of the material, and her scores vary around her true score with a standard deviation of 2 points. The other guesses on many items, and his vary with a standard deviation of 6. Averaging their error variances, 4 and 36, gives an SEM of about `r f1(sqrt((2^2 + 6^2) / 2))`. That is too large for her and too small for him.
+
+The *Standards for Educational and Psychological Testing* ask developers to report error at several score levels where that is feasible, and near any cutoff used for decisions [@aeraStandardsEducationalPsychological2014, Standard 2.14]. When you read a manual, look for the error at the scores where you make decisions. @sec-irt returns to this question.
+
+::: {.callout-note collapse="true"}
+## Running this in R
+
+Any program that gives you a standard deviation and a reliability coefficient is enough, and so is a calculator. In R:
+
+```{r sem-code, eval=FALSE, echo=TRUE}
+SD  <- 15
+rel <- 0.95
+x   <- 72
+
+sem <- SD * sqrt(1 - rel)
+sem
+x + c(-1.96, 1.96) * sem     # 95% interval around the observed score
+```
+:::
+
+## What Unreliability Does {#sec-unreliability}
+
+### Correlations move toward zero
+
+If two tests both contain random error, their scores will be less strongly related than their true scores are. This is **attenuation**, the problem that led Spearman to these ideas [@spearmanProofMeasurementAssociation1904]. In a population:
+
+$$r_{\text{observed}} = r_{\text{true}} \times \sqrt{r_{XX'} \, r_{YY'}}$$
+
+@tbl-attenuation shows what happens to a true-score correlation of .50.
+
+```{r tbl-attenuation}
+#| tbl-cap: "The observed correlation to expect when the true-score correlation is .50, by the reliability of each measure."
+atten <- tibble(rx = c(.90, .80, .70, .90), ry = c(.90, .80, .70, .60)) |>
+  mutate(ro = .50 * sqrt(rx * ry))
+atten |>
+  transmute(`Reliability of X`              = nz(rx),
+            `Reliability of Y`              = nz(ry),
+            `Expected observed correlation` = nz(ro)) |>
+  kable(align = "ccc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
+```
+
+In any one sample the observed correlation can land above or below the value the formula gives. The formula also assumes that the errors on one test are unrelated to the errors, and to the true scores, on the other. In applied work they often are related. Two questionnaires completed by the same tired parent on the same evening share a source of error, and shared error can push a correlation up instead of down [@nimonAssumptionReliableInstrument2012].
+
+### Correcting for it
+
+Turned around, the formula estimates what the correlation would be without random error:
+
+$$\hat{r}_{\text{true}} = \frac{r_{\text{observed}}}{\sqrt{r_{XX'} \, r_{YY'}}}$$
+
+Whether to use this **correction for attenuation** depends on your question. If you want to know how strongly two sets of true scores are related, or whether two studies disagree only because one used a less reliable measure, it helps. If you want to know how well a score will predict something for the applicant in front of you, it gives the wrong answer, because you will be deciding with the score you have, error included. A meta-analysis of intelligence and school grades found an average correlation of .44, which became .54 after correction for error in the intelligence tests and for restricted range [@rothIntelligenceSchoolGrades2015]. Rather than reporting only the attenuation-corrected correlation, it is better to report both and to make clear what was being adjusted by the calculation [@aeraStandardsEducationalPsychological2014, Standard 1.21].
+
+The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble: a small sample, a reliability estimate that is too low, or errors that were related after all.
+
+Unreliability also affects decisions about individuals. @sec-decision-consistency shows how often the same person would get a different decision on a second testing.
+
+## Beyond the True Score: Latent Variables {#sec-beyond-true-score}
+
+CTT answers the first question from the start of the chapter, about precision. The second was about meaning.
+
+### A question the true score cannot answer
+
+Keenan, Betjemann, and Olson [-@keenanReadingComprehensionTests2008] gave children and adolescents five measures of reading comprehension. All five claimed to measure the same thing. The correlations among them ranged from .31 to .70, and two of the five turned out to be tied more closely to decoding, the ability to read individual words, than to comprehension.
+
+<!-- Source: correlations from Table 3, p. 288; loadings from Table 4, p. 289, principal components with oblique rotation. -->
+
+Suppose a student does poorly on one of these tests and well enough on another. Does he struggle with comprehension, or with what one test asks him to do? The two problems call for different help. (The client at the start of the chapter, whose two depression measures disagree, raises the same question.) CTT gives him a true score on each test. We can even estimate how strongly the two sets of true scores are correlated. But CTT does not say why they are related, and it has no term for the reading comprehension that both tests were supposed to be about.
+
+If your question really is about a test, that is no loss. A university that wants to know how well its placement exam predicts first-year grades needs nothing more than scores on that exam. What does a theory of reading comprehension tell us? We might think that vocabulary is critical for comprehension, or that depression makes it hard to concentrate, which reduces comprehension. These are claims about people, and they are meant to hold regardless of the tests we choose. They require us to reach past the true score, which by definition is locked into a particular test.
+
+It has long been assumed that a test is a window into something broader. Rather than discuss at length how the ideas of hypothetical constructs and latent variables developed, we list landmark works and their contributions in @tbl-landmarks.
+
+| Source | Contribution |
+|:-------|:-------------|
+| @spearmanGeneralIntelligence1904 | Developed a theory of a common, underlying attribute as a causal influence on scores across related tests and subtests, and a statistical representation of that attribute. These are the foundations of factor analysis. |
+| @tolmanDeterminersBehaviorChoice1938 | Treated intervening variables as theoretical abstractions |
+| @hullPrinciplesBehaviorIntroduction1943 | Used hypothetical entities within formal psychological theories |
+| @maccorquodaleDistinctionHypotheticalConstructs1948 | Distinguished intervening variables from hypothetical constructs |
+| @cronbachConstructValidityPsychological1955 | Set out the idea of construct validity, and its validation through nomological networks |
+| @campbellConvergentDiscriminantValidation1959 | Evaluated construct interpretations empirically, across independent measurement methods, with the multitrait-multimethod matrix (MTMM) |
+
+: Landmark works in the development of constructs and latent variables. {#tbl-landmarks .striped tbl-colwidths="[30,70]"}
+
+A construct, then, is often considered to be something that exists beyond the dataset. It does not need to be measured to exist. Philosophers call this *mind-independent*, meaning that it does not depend on what anyone thinks or knows about it. Consider Maya's case. Regardless of whether we ever test her ability to comprehend what she reads, she has some degree of reading comprehension. Each of us has some degree of intelligence, depression, motivation, and so on. These things do not come into existence when we put a number on them. We think they already have an influence on the real world, and it is that influence that makes them worth measuring. Moving from construct to latent variable allows us to represent those constructs within statistical models, to test our theories about them, and to expand our knowledge through those representations.
+
+::: {.callout-note .more-to-know icon=false}
+## Are constructs real?
+
+That's complicated. Many researchers approach constructs and latent variables from a *realist* perspective, meaning that they assume the entity being studied exists in the real world. Whether it exists *in the way we're studying it* is another question. George Box famously wrote that "all models are wrong but some are useful" [@boxRobustnessStrategyScientific1979, p. 202]. In this way, we might say that depression as we study it doesn't exist, but that it represents something in the real world in a way that is useful for understanding and studying it.
+
+Take intelligence. It was originally thought of as a sort of all-encompassing influence on cognitively complex tasks. This approach allowed us to study it in novel ways, which led to the realization that there was more than one type of intelligence (e.g., crystallized intelligence and fluid reasoning) in addition to the original notion of a general intelligence. As the model expanded further, other cognitive abilities were identified, such as working memory, long-term retrieval, and processing speed. Some models still hold that general intelligence sits at the apex of this structure, while others argue that it is no longer necessary. Still others argue that the structure is not static, and that the abilities interact with one another as they develop [@vandermaasDynamicalModelGeneral2006]. This is an oversimplified history, but it makes the point. The model of intelligence was very likely incorrect when Spearman [-@spearmanGeneralIntelligence1904] proposed it, but his first steps were necessary for others to extend and refine it over the more than 120 years since. His model was wrong, but it was very useful, and it continues to pay dividends to researchers today.
+
+So, back to our original question. Are constructs real? Is intelligence real? To take the narrower question, probably not in the way that we think about it. But treating our models as real allows us to hypothesize about what else must be true if the construct exists in the way we believe. We can then test those hypotheses and adjust our theory, helping it to better match reality over time. (@sec-constructs takes up this question in more depth.)
+:::
+
+### Three things that are easy to confuse {#sec-three-terms}
+
+A **latent variable** is an unobserved variable in a statistical model. By some definitions a true score is one too, since nobody ever observes it [@bollenLatentVariablesPsychology2002]. In this book the term usually means a variable that several tests or items share. A **construct** is the attribute we want to know about, as some theory describes it. The latent variable is a piece of mathematics that we use to represent the construct, and it may do so well or poorly. @tbl-true-vs-latent sets the three side by side.
+
+```{r tbl-true-vs-latent}
+#| tbl-cap: "True scores, latent variables, and constructs compared."
+tv_l <- tribble(
+  ~Question,                         ~`True score`,                                     ~`Shared latent variable`,                                        ~Construct,
+  "What is it?",                     "A person's expected score on one test",            "An unobserved variable in a model of several tests or items",    "The attribute the scores are meant to tell us about, as some theory describes it",
+  "Is it tied to one test?",         "Yes, and to the conditions of testing",            "No. Different tests can depend on the same one",                 "No",
+  "Can the claim be wrong?",         "Not from X = T + E alone",                         "Yes. The model may not match the data",                         "Yes. The theory's expectations may fail",
+  "Does it say why scores go together?", "No",                                           "It says one variable can account for variance in other observations",      "Yes, if the theory describes how the attribute produces responses",
+  "What would justify using it?",    "A clear statement of what counts as a repetition", "Evidence that the model fits, compared with other models", "Evidence for the theory, including a validity argument for the scores"
+)
+kable(tv_l) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE) |>
+  column_spec(1, bold = TRUE)
+```
+
+### What the model claims
+
+@fig-true-vs-latent shows two pictures of the same pair of tests. The left side uses equations and no arrows, because CTT does not say that a true score produces an observed score.
+
+```{r fig-true-vs-latent}
+#| fig-cap: "Two ways to picture scores on two reading tests. Left: in classical test theory, each test has its own true score, and nothing says how the two are related. Right: a latent variable model relates both tests to one variable and allows more tests to be added."
+#| fig-alt: "Two diagrams side by side. On the left, two separate boxes. One is labeled Test A and holds the equation X sub A equals T sub A plus E sub A. The other is labeled Test B and holds the same equation with B. Nothing connects them, and a note between them asks what they share. On the right, a rounded box labeled comprehension, latent variable, has solid arrows to boxes for Test A and Test B and dashed arrows to faint boxes for Test C and Test D. Tests A and B also have a small arrow from a label reading everything else."
+#| fig-height: 4.6
+box <- function(x, y, lab, col = col_primary, lty = "solid") {
+  list(annotate("rect", xmin = x - 0.85, xmax = x + 0.85, ymin = y - 0.45, ymax = y + 0.45,
+                fill = "white", color = col, linetype = lty, linewidth = 0.8),
+       annotate("text", x = x, y = y, label = lab, size = 3.6, color = col))
+}
+arrow_to <- function(x, y, xend, yend, col = col_primary, lty = "solid") {
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, color = col, linetype = lty,
+           linewidth = 0.7, arrow = arrow(length = unit(0.18, "cm"), type = "closed"))
+}
+eqn <- function(y, test, lab) {
+  list(annotate("text", x = 3.5, y = y + 0.85, label = test, size = 3.6, color = col_primary),
+       annotate("rect", xmin = 1.2, xmax = 5.8, ymin = y - 0.5, ymax = y + 0.5,
+                fill = "white", color = col_primary, linewidth = 0.8),
+       annotate("text", x = 3.5, y = y, label = lab, parse = TRUE, size = 4.4, color = col_primary))
+}
+
+ggplot() +
+  # Left: two tests, two true scores
+  annotate("text", x = 3.5, y = 7.3, label = "Classical test theory", fontface = "bold", size = 4.2) +
+  eqn(5.2, "Test A", "X[A] == T[A] + E[A]") +
+  eqn(1.8, "Test B", "X[B] == T[B] + E[B]") +
+  annotate("text", x = 3.5, y = 3.7, label = "What do these share?", size = 3.6,
+           color = col_accent, fontface = "italic") +
+  # Divider
+  annotate("segment", x = 7.4, xend = 7.4, y = 0.8, yend = 7.5, color = "grey80") +
+  # Right: one latent variable behind both tests
+  annotate("text", x = 12.2, y = 7.3, label = "Latent variable model", fontface = "bold", size = 4.2) +
+  arrow_to(11.6, 5.0, 9.3, 3.55) + arrow_to(12.0, 4.9, 11.3, 3.55) +
+  arrow_to(12.5, 4.9, 13.2, 3.55, "grey55", "dashed") +
+  arrow_to(12.9, 5.0, 15.2, 3.55, "grey55", "dashed") +
+  annotate("label", x = 12.25, y = 5.5, label = "Comprehension\n(latent variable)", size = 3.6,
+           color = col_primary, label.padding = unit(0.45, "lines"),
+           label.r = unit(0.9, "lines"), label.size = 0.8) +
+  box(9.2, 3.05, "Test A") + box(11.2, 3.05, "Test B") +
+  box(13.3, 3.05, "Test C", "grey55", "dashed") + box(15.3, 3.05, "Test D", "grey55", "dashed") +
+  arrow_to(9.2, 1.75, 9.2, 2.5, "grey40") + arrow_to(11.2, 1.75, 11.2, 2.5, "grey40") +
+  annotate("text", x = c(9.2, 11.2), y = 1.25, label = "Everything\nelse", size = 3.2,
+           color = "grey30", lineheight = 0.9) +
+  coord_cartesian(xlim = c(0.3, 16.3), ylim = c(0.7, 7.6)) +
+  theme_void()
+```
+
+The model on the right says that one variable is enough to account for the relationships among the tests. The tests are related because they share comprehension. Among people with the same level of comprehension, that relationship should disappear: a score on one test should tell you nothing more about a score on another. This is **local independence**, and it can turn out to be false. Two tests may still be related because both depend on decoding, or because they use the same item format. In a standard factor model, the claim implies a pattern in the correlations that we can check once there are enough tests. Two are not enough. Three is the bare minimum for estimating the model, but it takes four or more to test whether it fits. That is why the figure leaves room for Tests C and D. @sec-cfa-part1 explains the counting.
+
+Be careful with the word *account*. The model says that one variable is enough to reproduce the correlations. It does not say what that variable is or how it leads to better scores. That takes a theory of comprehension: how vocabulary, background knowledge, and inference work together when someone reads.
+
+### How the two fit together
+
+CTT and latent variable models are compatible, with some added assumptions. Suppose the model on the right holds, and comprehension stays stable across the testings that define the true score. Then each test's true score has two parts: one it shares with the other tests, and one that belongs to that test alone. Add random error, and the variance in scores has three parts. @tbl-same-reliability shows two invented tests with the same reliability.
+
+```{r tbl-same-reliability}
+#| tbl-cap: "Two invented tests with the same reliability. The three parts are assumed to be uncorrelated."
+tribble(
+  ~`Share of score variance`,                          ~`Test A`, ~`Test B`,
+  "Common: comprehension, shared with other tests",    ".70",     ".40",
+  "Specific: consistent, but particular to this test", ".20",     ".50",
+  "Random error",                                      ".10",     ".10",
+  "Reliability (common + specific)",                   ".90",     ".90"
+) |>
+  kable(align = "lcc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE) |>
+  row_spec(4, bold = TRUE)
+```
+
+The two tests have the same share of random error, but that does not mean their errors are related. The .10 says how large the errors tend to be on each test. Whether a person's error on Test A goes along with their error on Test B is a separate question, and here we assume it does not. Two dice have the same spread, and one roll still tells you nothing about the other.
+
+CTT counts common and specific variance together, because both are consistent. That is why both tests have a reliability of .90. But only 40% of the variance on Test B has to do with comprehension as the other tests measure it. A reliable score can be mostly about something else, and the reliability coefficient will not tell you. With data from a single testing, a factor model usually cannot separate specific variance from random error either. It lumps them together, which is why the figure says "everything else" and not "error."
+
+### What a good fit does not show
+
+A model that fits has passed one test. Other models may fit as well. Fried [-@friedLackTheoryBuilding2020] simulated data from a network, in which variables influence one another and no shared variable sits behind them, and a factor model fit those data. (Borsboom, 2017, in Further Reading, introduces network models.) Evidence that is consistent with a model is weaker than evidence that favors it over the alternatives.
+
+Most of these models are also built from differences between people. Suppose students with larger vocabularies tend to comprehend better. That does not show that teaching one student more words will raise that student's comprehension. For that you have to study change within a person [@borsboomTheoreticalStatusLatent2003; @molenaarManifestoPsychologyIdiographic2004].
+
+Finally, latent variables in these models usually have no units of their own. The model has to be given a scale, often a mean of 0 and a standard deviation of 1. A label is supplied by the researcher too. Calling a factor *comprehension* does not make it comprehension. @sec-validity asks what would justify the name, and @sec-philosophy takes up what kind of thing a construct is. @sec-bias-fairness asks whether a test works the same way for different groups, such as students who are and are not still learning English.
+
+<!-- Source: Fried (2020, Figure 2, p. 274) for the simulation; Borsboom et al. (2003, pp. 211-214). VERIFY: Molenaar (2004) has not been read directly. An outside review found this use consistent with the article. -->
+
+::: {.callout-tip}
+## Try it yourself
+
+Two tests of reading comprehension each have a reliability of .90. Their scores correlate .72.
+
+1. Estimate the correlation between their true scores.
+2. Does your answer show that the two tests measure the same thing? Explain.
+3. Give two different explanations for why the scores are related: one about what readers can do, and one about how the tests are built or given.
+4. Describe a study that would help you choose between them.
+:::
+
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 3** goes with this chapter. It asks how much error is in one scale, and what that means for one person's score. Data: [curmudgeon_testretest.csv](../data/curmudgeon_testretest.csv). You can use any program. @sec-weekly-code has the R code.
+:::
+
+## Summary
+
+Classical test theory makes a narrow claim: an observed score is a true score plus error, and the true score is the average a person would get over endless repetitions of a specified procedure. Whatever the procedure gets wrong in the same way every time is part of the true score.
+
+The theory is most useful when the question is how much a score would vary. Reliability answers by comparing error with the differences among people. The standard error of measurement answers in score points, which is what you need when you interpret one person's score or work near a cutoff. It is still an average from a group, so ask whether it fits the person in front of you.
+
+When the question is what the scores are about, CTT is not enough. Theories need concepts that reach past any one test. Latent variables are one way to put such a concept into a model and test it. A model that fits shows that the relationships among the tests are consistent with one shared variable. Saying what that variable is takes a theory, and evidence that goes beyond the model.
+
+### Key terms
+
+Attenuation
+: The weakening of a correlation caused by random error in the measures.
+
+Construct
+: The attribute that scores are meant to tell us about, as some theory describes it. Reading comprehension is an example.
+
+Correction for attenuation
+: An estimate of the correlation between two sets of true scores, found by dividing the observed correlation by the square root of the product of the reliabilities.
+
+Error (in classical test theory)
+: The difference between an observed score and the true score. Includes only influences that vary across the repetitions being considered.
+
+Latent variable
+: An unobserved variable in a statistical model, known only through the variables we did observe. In this book, usually one that several tests or items share.
+
+Local independence
+: The claim that a latent variable accounts for everything a set of tests or items have in common, so that they are unrelated among people at the same level of it.
+
+Parallel tests
+: Two tests on which each person has the same true score and which have equal error variances.
+
+Practice effects
+: Changes in scores that come from having taken the test before, and not from a change in the attribute.
+
+Reliability
+: The proportion of observed-score variance that is true-score variance, in a particular group.
+
+Standard error of measurement (SEM)
+: The spread of observed scores around true scores, in score points. Its square is the average error variance across people.
+
+State
+: An attribute we expect to change from one occasion to the next, such as mood.
+
+Trait
+: An attribute we expect to stay about the same over the period we care about, such as working memory over a few weeks.
+
+True score
+: The expected (average) score a person would get over endless independent repetitions of a specified measurement procedure.
+
+## Further Reading
+
+**Error in scores**
+
+Brennan, R. L. (1992). Generalizability theory. *Educational Measurement: Issues and Practice*, *11*(4), 27–34. https://doi.org/10.1111/j.1745-3992.1992.tb00260.x
+
+Harvill, L. M. (1991). Standard error of measurement. *Educational Measurement: Issues and Practice*, *10*(2), 33–41. https://doi.org/10.1111/j.1745-3992.1991.tb00195.x
+
+Nimon, K., Zientek, L. R., & Henson, R. K. (2012). The assumption of a reliable instrument and other pitfalls to avoid when considering the reliability of data. *Frontiers in Psychology*, *3*, 102. https://doi.org/10.3389/fpsyg.2012.00102
+
+**True scores and latent variables**
+
+Bollen, K. A. (2002). Latent variables in psychology and the social sciences. *Annual Review of Psychology*, *53*, 605–634. https://doi.org/10.1146/annurev.psych.53.100901.135239
+
+Borsboom, D. (2017). A network theory of mental disorders. *World Psychiatry*, *16*(1), 5–13. https://doi.org/10.1002/wps.20375
+
+Borsboom, D., & Mellenbergh, G. J. (2002). True scores, latent variables, and constructs: A comment on Schmidt and Hunter. *Intelligence*, *30*, 505–514. https://doi.org/10.1016/S0160-2896(02)00082-X

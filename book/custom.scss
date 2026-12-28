@@ -30,6 +30,15 @@ $callout-color-warning:   #C7A020;
 .callout.callout-tip       { background-color: #E2EFDA; }
 .callout.callout-warning   { background-color: #FFF8E1; }
 
+// "More to know" boxes: ::: {.callout-note .more-to-know icon=false}
+.callout.callout-note.more-to-know {
+  background-color: #FDF6F1;
+  border-left-color: $secondary !important;
+}
+.callout.callout-note.more-to-know > .callout-header {
+  background-color: #FBEDE4 !important;
+}
+
 // Table header color
 thead {
   background-color: $primary;

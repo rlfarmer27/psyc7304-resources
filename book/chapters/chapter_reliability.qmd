@@ -1,3 +1,128 @@
 # Reliability {#sec-reliability}
 
-This chapter is in development.
+```{r setup, include=FALSE}
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+
+# Formatting helpers
+f1 <- function(x) sprintf("%.1f", x)
+f2 <- function(x) sprintf("%.2f", x)
+pc <- function(x) paste0(round(100 * x), "%")
+
+# Running example from the classical test theory chapter
+M   <- 100
+SD  <- 15
+rel <- 0.95
+obs <- 72
+sem     <- SD * sqrt(1 - rel)               # standard error of measurement
+int_obs <- obs   + c(-1.96, 1.96) * sem
+```
+
+This chapter is in development. So far it has three sections, on what to do with a reliability coefficient when you are working with one person. For the rest, read [Reliability](https://isaactpetersen.github.io/Principles-Psychological-Assessment/reliability.html) (second half) in Petersen's *Principles of Psychological Assessment*.
+
+## Two Ways to Build a Score Interval {#sec-two-intervals}
+
+In @sec-score-interval, a student scored 72 on a test with a mean of 100, a standard deviation of 15, and a reliability of .95, and the cutoff for a service was 70. We built an interval around her observed score. Some reports build the interval differently. The WISC-V [sample report](https://www.pearsonclinical.ca/content/dam/school/global/clinical/us/assets/wisc-v/wisc-v-score-report.pdf) uses the **standard error of estimation**, and its intervals are not centered on the observed score. That method starts from everyone who got the same score. More of the people who scored 72 have true scores above 72 than below it, because there are more people near the middle of a normal distribution than at its edges. The best straight-line estimate of the true score is therefore a little closer to the mean. @tbl-which-interval compares the two [see also @stanleyComedyMeasurementErrors2024].
+
+```{r tbl-which-interval}
+#| tbl-cap: "Two 95% intervals for an observed score of 72 (M = 100, SD = 15, reliability = .95). Values are calculated and assume normally distributed true scores and errors, with the same amount of error at every score."
+est_t   <- M + rel * (obs - M)          # estimated true score
+see     <- SD * sqrt(rel * (1 - rel))   # standard error of estimation
+int_est <- est_t + c(-1.96, 1.96) * see
+tribble(
+  ~`Built from`, ~`Centered on`, ~`95% interval`, ~`What the 95% means`,
+  paste0("Standard error of measurement (", f2(sem), ")"),
+    paste0("Observed score, ", f1(obs)),
+    paste(f1(int_obs[1]), "to", f1(int_obs[2])),
+    "Over many testings of this person, about 95% of intervals built this way contain the true score",
+  paste0("Standard error of estimation (", f2(see), ")"),
+    paste0("Estimated true score, ", f1(est_t)),
+    paste(f1(int_est[1]), "to", f1(int_est[2])),
+    "Of all the people in this population who get this score, about 95% have true scores in this range"
+) |>
+  kable() |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
+```
+
+Both are defensible, and here both include the cutoff. What you should not do is center the interval on one score and use the other's standard error.
+
+## Did This Person Change? {#sec-reliable-change}
+
+A clinician tracks a client with a symptom questionnaire. Last month the client scored 14. This month she scored 11. Is that a change, or error?
+
+Both scores contain error, so the difference between them contains error from two sources. If the errors on the two occasions are unrelated and both scores have the same standard error of measurement (@sec-sem), the **standard error of a difference** is:
+
+$$SE_{diff} = SEM\sqrt{2}$$
+
+Suppose the questionnaire has a standard deviation of 5 and a one-month test-retest reliability of .80. The SEM is 5 × √.20, or 2.24, and the standard error of a difference is 3.16. The usual rule calls a change **reliable** if it is at least 1.96 times that value, in either direction. Here that takes about 6.2 points, and the client moved 3.
+
+So the evidence does not show that she changed. It also does not show that she stayed the same, because a modest improvement measured with a noisy instrument would look like this too. The right word is *indeterminate* [@blampiedReliableChangeReliable2022]. The useful response is to collect more information: another administration, another source, or a questionnaire with less error.
+
+Passing the rule answers one question only, which is whether the score moved by more than error would ordinarily explain. It does not say that the change matters in the client's life, or that treatment caused it. People often start treatment when their symptoms are at their worst, and extreme scores tend to be followed by less extreme ones whether or not anything was done.
+
+The choice of coefficient matters as well. A test-retest correlation ignores any shift that is the same for everyone, so check whether the means changed. There are several ways to calculate reliable change, and Blampied [-@blampiedReliableChangeReliable2022] reviews them.
+
+## Decisions About Individuals Become Unstable {#sec-decision-consistency}
+
+Imagine that a school screens for reading problems and refers the 10% of students with the highest risk scores for extra help. A month later it gives the same screener again, and nobody has truly changed. How many of the referred students would be referred the second time? @tbl-flagged-again gives the answer.
+
+```{r flag-calc}
+# P(at or beyond the cutoff both times) / P(beyond it once), bivariate normal
+flag_again <- function(cut, r) {
+  both <- integrate(function(x) dnorm(x) * pnorm((r * x - cut) / sqrt(1 - r^2)),
+                    lower = cut, upper = Inf)$value
+  both / pnorm(-cut)
+}
+overall_agree <- function(cut, r) 1 - 2 * pnorm(-cut) * (1 - flag_again(cut, r))
+```
+
+```{r tbl-flagged-again}
+#| tbl-cap: "Of the people flagged at Time 1, the percentage flagged again at Time 2 when no one has changed. Values are calculated for two parallel testings whose scores have a bivariate normal distribution. Reliability is the correlation between them."
+rels <- c(.70, .80, .90)
+flag_tab <- tibble(
+  Cutoff = c("Highest 10% of scores", "2 SDs or more below the mean"),
+  a = c(pc(flag_again(qnorm(.90), rels[1])), pc(flag_again(2, rels[1]))),
+  b = c(pc(flag_again(qnorm(.90), rels[2])), pc(flag_again(2, rels[2]))),
+  c = c(pc(flag_again(qnorm(.90), rels[3])), pc(flag_again(2, rels[3])))
+)
+kable(flag_tab,
+      col.names = c("Cutoff", "Reliability = .70", "Reliability = .80", "Reliability = .90"),
+      align = "lccc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
+```
+
+With a correlation of .80 between testings, a value often treated as good, only `r pc(flag_again(qnorm(.90), .80))` of the students referred the first time would be referred again. For a cutoff two standard deviations below the mean, a common line for eligibility, it is `r pc(flag_again(2, .80))`. For the rest, the decision changed only because of error. Real screeners often pile up scores at the low end, so the exact percentages will differ.
+
+Overall agreement hides this. At the lower cutoff, the two testings agree about `r pc(overall_agree(2, .80))` of all people, but only because most people are nowhere near the cutoff. For those who are close to it, a single score is weak evidence, and that is a reason to combine it with other information.
+
+This is a question of **decision consistency**: would the same person get the same decision again? **Decision accuracy** asks whether the decision was right. A screener that asks the wrong questions can refer the same wrong students every time.
+
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 4** goes with this chapter. It looks at consistency across items, agreement between raters, and whether one person changed. Data: [curmudgeon_internal_consistency.csv](../data/curmudgeon_internal_consistency.csv) and [curmudgeon_interrater.csv](../data/curmudgeon_interrater.csv). You can use any program. @sec-weekly-code has the R code.
+:::
+
+### Key terms
+
+Decision accuracy
+: Whether a classification matches the person's actual status.
+
+Decision consistency
+: Whether a person would get the same classification if measured again.
+
+Reliable change
+: A change larger than measurement error would ordinarily produce, usually at least 1.96 standard errors of a difference.
+
+Standard error of a difference
+: The spread of differences between two scores from the same person that comes from measurement error alone.
+
+Standard error of estimation
+: The spread of true scores among people who have the same observed score, assuming it is the same at every score.
+
+## Further Reading
+
+Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? *The Cognitive Behaviour Therapist*, *15*, e50. https://doi.org/10.1017/S1754470X22000484
+
+Stanley, D. J., & Spence, J. R. (2024). The comedy of measurement errors: Standard error of measurement and standard error of estimation. *Advances in Methods and Practices in Psychological Science*, *7*(4). https://doi.org/10.1177/25152459241285885
