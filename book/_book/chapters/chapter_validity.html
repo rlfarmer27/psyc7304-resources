@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -290,8 +310,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#why-this-matters" id="toc-why-this-matters" class="nav-link active" data-scroll-target="#why-this-matters"><span class="header-section-number">5.1</span> Why This Matters</a></li>
+  <li><a href="#sec-validity-evidence" id="toc-sec-validity-evidence" class="nav-link" data-scroll-target="#sec-validity-evidence"><span class="header-section-number">5.2</span> From Kinds of Validity to an Argument</a></li>
+  <li><a href="#sec-inferences" id="toc-sec-inferences" class="nav-link" data-scroll-target="#sec-inferences"><span class="header-section-number">5.3</span> The Steps from a Score to a Decision</a></li>
+  <li><a href="#sec-maya-argument" id="toc-sec-maya-argument" class="nav-link" data-scroll-target="#sec-maya-argument"><span class="header-section-number">5.4</span> Maya’s Argument, Step by Step</a></li>
+  <li><a href="#sec-validity-use" id="toc-sec-validity-use" class="nav-link" data-scroll-target="#sec-validity-use"><span class="header-section-number">5.5</span> A Good Interpretation Can Still Support a Bad Decision</a></li>
+  <li><a href="#sec-skipped-evidence" id="toc-sec-skipped-evidence" class="nav-link" data-scroll-target="#sec-skipped-evidence"><span class="header-section-number">5.6</span> The Evidence That Gets Skipped</a></li>
+  <li><a href="#sec-enough-evidence" id="toc-sec-enough-evidence" class="nav-link" data-scroll-target="#sec-enough-evidence"><span class="header-section-number">5.7</span> How Much Evidence Is Enough?</a></li>
+  <li><a href="#sec-write-iua" id="toc-sec-write-iua" class="nav-link" data-scroll-target="#sec-write-iua"><span class="header-section-number">5.8</span> Write Your Own</a>
+  <ul class="collapse">
+  <li><a href="#key-terms" id="toc-key-terms" class="nav-link" data-scroll-target="#key-terms">Key terms</a></li>
+  </ul></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">5.9</span> Further Reading</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/rlfarmer27/psyc7304-resources/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -315,7 +352,377 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>The main reading for this topic is <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html">Validity</a> in Petersen’s <em>Principles of Psychological Assessment</em>. More material may be added here later.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Learning goals
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After this chapter you should be able to:</p>
+<ol type="1">
+<li>Match the five sources of validity evidence in the <em>Standards</em> to the claims they support.</li>
+<li>Lay out the steps from a test performance to a decision, and say what each step assumes.</li>
+<li>Find the weakest step in an argument, and name evidence that would help.</li>
+<li>Explain how a good interpretation can still support a bad decision.</li>
+<li>Write an interpretation and use argument for a test you plan to use.</li>
+</ol>
+</div>
+</div>
+<section id="why-this-matters" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="why-this-matters"><span class="header-section-number">5.1</span> Why This Matters</h2>
+<p>Maya scored 72, and the cutoff for a service was 70. Let’s add some detail. The test measures reading comprehension, and the service is an intervention for students who have trouble understanding what they read. Because she scored above the cutoff, she does not get it.</p>
+<p>The last two chapters asked how precise her score is. We found that measurement error alone could have put her on either side of the line. Now suppose we could remove that problem, and we somehow knew that her true score was 75. We still would not know whether she understands her history textbook, why she earned that score, or whether she will be all right without the service. Those are questions about validity, and no amount of precision answers them.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Read this first
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Read <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html">Validity</a> in Petersen’s <em>Principles of Psychological Assessment</em>, from the overview through “Treatment Utility of Assessment,” and then “Putting It All Together” and “Validity Is a Process, Not an Outcome.” You can skip the R code. The section on multitrait-multimethod models in CFA will make more sense after <a href="chapter_cfa_part2.html" class="quarto-xref"><span>Chapter 8</span></a>.</p>
+<p>Petersen explains the kinds of evidence thoroughly. This chapter is about putting that evidence to work: how to build an argument for one interpretation and one use of a score.</p>
+</div>
+</div>
+</section>
+<section id="sec-validity-evidence" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-validity-evidence"><span class="header-section-number">5.2</span> From Kinds of Validity to an Argument</h2>
+<p>Petersen describes many kinds of validity, and he gathers most of the ones about measurement under construct validity. It is a good way to learn what evidence is available. The <em>Standards</em> organize the same material differently. They describe one validity, which is how well evidence and theory support a proposed interpretation of scores for a proposed use, and five sources of evidence for it <span class="citation" data-cites="aeraStandardsEducationalPsychological2014">(<a href="../references.html#ref-aeraStandardsEducationalPsychological2014" role="doc-biblioref">American Educational Research Association et al., 2014, pp. 11–19</a>)</span>. <a href="#tbl-evidence-sources" class="quarto-xref">Table&nbsp;<span>5.1</span></a> connects the two.</p>
+<div id="tbl-evidence-sources" class="striped quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,42,34]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-evidence-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: The five sources of validity evidence in the <em>Standards</em>, with related terms from Petersen.
+</figcaption>
+<div aria-describedby="tbl-evidence-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-striped caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 42%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evidence based on</th>
+<th style="text-align: left;">The question it answers</th>
+<th style="text-align: left;">Terms you will see in Petersen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Test content</td>
+<td style="text-align: left;">Do the items cover what they are supposed to cover, and nothing else?</td>
+<td style="text-align: left;">Content validity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Response processes</td>
+<td style="text-align: left;">Are people doing what we think they are doing when they answer?</td>
+<td style="text-align: left;">Process-focused validity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Internal structure</td>
+<td style="text-align: left;">Do the items relate to one another the way the theory says they should?</td>
+<td style="text-align: left;">Factorial (structural) validity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Relations to other variables</td>
+<td style="text-align: left;">Do scores relate to other measures and outcomes the way they should?</td>
+<td style="text-align: left;">Criterion-related, convergent, discriminant, and incremental validity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Consequences of testing</td>
+<td style="text-align: left;">What happens when people act on the scores?</td>
+<td style="text-align: left;">Consequential validity</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Face validity is not on the list. A test that looks sensible may get better cooperation, but how it looks tells us very little about what the scores mean.</p>
+<p>Neither list tells you which evidence <em>you</em> need. With a list of kinds, it is tempting to report one or two and announce that a test “has construct validity.” Kane’s approach starts from the other end <span class="citation" data-cites="kaneArgumentbasedApproachValidation2013">(<a href="../references.html#ref-kaneArgumentbasedApproachValidation2013" role="doc-biblioref">Kane, 2013a</a>)</span>. First, say what you want to conclude from the scores and what you plan to do with them. Kane calls this the <strong>interpretation and use argument</strong>, or IUA. Second, check whether the evidence supports each part of it. That is the <strong>validity argument</strong>.</p>
+<p>Starting with the claim also tells you when to stop. Petersen writes that validation is never complete, and he is right that new evidence can always change our minds. Kane adds that the work is not endless. You are finished, for now, when everything your claim depends on has been checked or is safe to assume <span class="citation" data-cites="kaneValidatingInterpretationsUses2013">(<a href="../references.html#ref-kaneValidatingInterpretationsUses2013" role="doc-biblioref">Kane, 2013b, p. 9</a>)</span>.</p>
+</section>
+<section id="sec-inferences" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-inferences"><span class="header-section-number">5.3</span> The Steps from a Score to a Decision</h2>
+<p><a href="chapter_philosophy.html#sec-score-claims" class="quarto-xref"><span>Section 1.2</span></a> showed that “her score fell” and “she can stop treatment” are very different claims, and it promised names for the steps between them. Kane calls each step an <em>inference</em>, because each one takes us from something we know to something we are concluding. <a href="#tbl-inferences" class="quarto-xref">Table&nbsp;<span>5.2</span></a> shows five common ones, using Maya’s score.</p>
+<div id="tbl-inferences" class="striped quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[17,35,48]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inferences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: Five steps from a test performance to a decision.
+</figcaption>
+<div aria-describedby="tbl-inferences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-striped caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 35%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">What we conclude</th>
+<th style="text-align: left;">In Maya’s case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Scoring</strong></td>
+<td style="text-align: left;">The performance was turned into the right score</td>
+<td style="text-align: left;">Her answers were scored by the rules, and 72 is based on a suitable norm group</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Generalization</strong></td>
+<td style="text-align: left;">She would score about the same under other acceptable conditions</td>
+<td style="text-align: left;">Another form, another day, or another examiner would give about the same result</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Extrapolation</strong></td>
+<td style="text-align: left;">The score tells us about performance outside the test</td>
+<td style="text-align: left;">She understands her textbooks about as well as the score suggests</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Explanation</strong></td>
+<td style="text-align: left;">The score reflects the attribute named in the theory</td>
+<td style="text-align: left;">Her score is what it is because of her comprehension, and not because of decoding, attention, or what she already knew about the topic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Decision</strong></td>
+<td style="text-align: left;">Acting on the score does more good than harm</td>
+<td style="text-align: left;">Students who score above 70 do well enough without the service, and students below it benefit</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>These are common steps and not a checklist <span class="citation" data-cites="kaneValidatingInterpretationsUses2013">(<a href="../references.html#ref-kaneValidatingInterpretationsUses2013" role="doc-biblioref">Kane, 2013b, p. 10</a>)</span>. Other authors add steps, combine them, or give them different names. Your argument should include the steps that your interpretation and use depend on, and leave out the ones that they do not.</p>
+<p>Extrapolation and explanation are the easiest to mix up. Extrapolation says <em>how</em> Maya would do with reading outside the test. Explanation says <em>why</em>. A school that only wants to know which students will struggle with their textbooks could stop at extrapolation. It needs evidence that scores go along with success in class, and it does not need a theory of comprehension. Our school cannot stop there. Its service treats comprehension problems, so it matters whether a low score comes from trouble understanding, trouble reading the words, or trouble paying attention. Whenever the interpretation relies on a theory, the explanation step is required. (Kane calls it a theory-based inference.)</p>
+<p>Kane compares the steps to the spans of a bridge: if one span is out, you cannot get across, however strong the others are <span class="citation" data-cites="kaneArgumentbasedApproachValidation2013">(<a href="../references.html#ref-kaneArgumentbasedApproachValidation2013" role="doc-biblioref">2013a, p. 452</a>)</span>. This is why high reliability cannot make up for weak evidence somewhere else. Reliability supports one span.</p>
+</section>
+<section id="sec-maya-argument" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-maya-argument"><span class="header-section-number">5.4</span> Maya’s Argument, Step by Step</h2>
+<p>For each step, ask two questions. What evidence would support it? What finding would sink it? The second question is more useful, because it tells you what to look for in a test manual and what may be missing. <a href="#tbl-maya-argument" class="quarto-xref">Table&nbsp;<span>5.3</span></a> works through both.</p>
+<div id="tbl-maya-argument" class="striped quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[14,33,30,23]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-maya-argument-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.3: Maya’s argument, with evidence for and against each step.
+</figcaption>
+<div aria-describedby="tbl-maya-argument-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-striped caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 33%">
+<col style="width: 30%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Evidence that would support it</th>
+<th style="text-align: left;">A finding that would sink it</th>
+<th style="text-align: left;">Where this resource covers it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Scoring</td>
+<td style="text-align: left;">Clear scoring rules, trained examiners, and a norm group that fits Maya</td>
+<td style="text-align: left;">Scoring errors are common, or students like Maya were not in the norm sample</td>
+<td style="text-align: left;"><a href="chapter_statistical_foundations.html#sec-norm-groups" class="quarto-xref"><span>Section 2.2.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Generalization</td>
+<td style="text-align: left;">High alternate-form and test-retest coefficients</td>
+<td style="text-align: left;">Scores change a great deal from one form to the next</td>
+<td style="text-align: left;"><a href="chapter_reliability.html" class="quarto-xref"><span>Chapter 4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Extrapolation</td>
+<td style="text-align: left;">Scores go along with how well students understand their class reading</td>
+<td style="text-align: left;">Students with low scores understand their textbooks as well as anyone</td>
+<td style="text-align: left;">Petersen, on criterion-related validity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Explanation</td>
+<td style="text-align: left;">Items relate to each other as the theory says; scores agree with other comprehension tests more than with decoding tests</td>
+<td style="text-align: left;">Students can answer the questions without reading the passages</td>
+<td style="text-align: left;"><a href="chapter_efa.html" class="quarto-xref"><span>Chapter 6</span></a>, <a href="chapter_cfa_part1.html" class="quarto-xref"><span>Chapter 7</span></a>, <a href="chapter_bias_fairness.html" class="quarto-xref"><span>Chapter 11</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Decision</td>
+<td style="text-align: left;">Students below 70 do better with the service than without it; students above 70 do well without it</td>
+<td style="text-align: left;">Students just above 70 fall further behind</td>
+<td style="text-align: left;"><a href="chapter_reliability.html#sec-decision-consistency" class="quarto-xref"><span>Section 4.10</span></a>, <a href="chapter_diagnostic_accuracy.html" class="quarto-xref"><span>Chapter 12</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The finding in the explanation row is a real one. Keenan and Betjemann <span class="citation" data-cites="keenanComprehendingGrayOral2006">(<a href="../references.html#ref-keenanComprehendingGrayOral2006" role="doc-biblioref">2006</a>)</span> asked people to answer the comprehension questions from a widely used reading test <em>without</em> reading the passages. Most of the questions could be answered at better than chance. If you can answer a question from general knowledge, a correct answer is weak evidence that you understood the passage. <a href="chapter_ctt_latent_variables.html#sec-beyond-true-score" class="quarto-xref"><span>Section 3.5</span></a> described a related problem: five tests of reading comprehension correlated only .31 to .70 with one another, and two of them depended heavily on decoding <span class="citation" data-cites="keenanReadingComprehensionTests2008">(<a href="../references.html#ref-keenanReadingComprehensionTests2008" role="doc-biblioref">Keenan et al., 2008</a>)</span>.</p>
+<p>So where does this leave Maya? The generalization step looks strong, with a reliability of .95, although a 72 is too close to 70 to settle anything by itself. The explanation step is the one to worry about, and a more reliable version of the same test would not fix it. Before the school decides, it should find out how this test handles decoding and background knowledge, and it should look at something other than the test. A different kind of comprehension task, a measure of word reading, and a conversation with her teacher would all help more than giving the same test again.</p>
+</section>
+<section id="sec-validity-use" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-validity-use"><span class="header-section-number">5.5</span> A Good Interpretation Can Still Support a Bad Decision</h2>
+<p>Suppose every step up to the decision holds. The scores reflect comprehension, and they do so precisely. The school could still be wrong to use them this way. If the intervention does not work, giving it to the right students helps no one.</p>
+<p>The decision step is judged by its consequences. Kane points to three kinds: whether the decision achieves its goals, whether it harms some groups more than others, and what it does to the larger system, such as what teachers stop teaching <span class="citation" data-cites="kaneArgumentbasedApproachValidation2013">(<a href="../references.html#ref-kaneArgumentbasedApproachValidation2013" role="doc-biblioref">2013a, pp. 455–456</a>)</span>. A decision can have some bad consequences and still be worth making. It cannot be defended by showing only that the scores are accurate. Kane’s example is a very accurate test for a disease that no one can treat. We would not use it for screening <span class="citation" data-cites="kaneValidatingInterpretationsUses2013">(<a href="../references.html#ref-kaneValidatingInterpretationsUses2013" role="doc-biblioref">2013b, p. 47</a>)</span>.</p>
+<p>It works in the other direction too. If a school misuses a test, that does not prove the scores mean something other than what we thought. But a bad consequence is a reason to look again. If one group of students is turned away far more often than another, the problem may be in the decision rule, or it may be in the test. <a href="chapter_bias_fairness.html" class="quarto-xref"><span>Chapter 11</span></a> shows how to tell.</p>
+<p>Not everyone agrees that consequences belong under the heading of validity. For Borsboom and colleagues <span class="citation" data-cites="borsboomConceptValidity2004">(<a href="../references.html#ref-borsboomConceptValidity2004" role="doc-biblioref">2004</a>)</span>, a test is valid if the attribute exists and causes the scores, and the wisdom of using it is a separate matter (see <a href="chapter_philosophy.html#sec-constructs" class="quarto-xref"><span>Section 1.4</span></a>). Nobody in this debate says that consequences can be ignored. The disagreement is about what to call them. Kane’s worry is a practical one: if we “validate” only the meaning of the scores, people will take that as approval for whatever they want to do with them <span class="citation" data-cites="kaneValidityEvaluationClaims2016">(<a href="../references.html#ref-kaneValidityEvaluationClaims2016" role="doc-biblioref">2016, pp. 310–311</a>)</span>. I think he is right, and it is why this course asks you for a use as well as an interpretation.</p>
+</section>
+<section id="sec-skipped-evidence" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-skipped-evidence"><span class="header-section-number">5.6</span> The Evidence That Gets Skipped</h2>
+<p>Test manuals and articles rarely cover all five sources equally. A review of 63 recent validation studies in industrial and organizational psychology found that 12 reported evidence about response processes, and only 4 reported anything about the implications of using the scores <span class="citation" data-cites="bazzoliBuildingJusticeinformedValidity2026">(<a href="../references.html#ref-bazzoliBuildingJusticeinformedValidity2026" role="doc-biblioref">Bazzoli et al., 2026</a>)</span>. When a source is missing, that does not mean the evidence is bad. It means that no one has shown you that part of the bridge.</p>
+<p>Neither kind of evidence has to be elaborate.</p>
+<ul>
+<li><strong>Response processes.</strong> Ask a few people to think aloud while they answer. A clinician might learn that clients with chronic pain say yes to “I feel tired most days” because of the pain, and not because of depression. Answering reading questions without the passage is another example.</li>
+<li><strong>Consequences.</strong> Follow up. A school could check on the students who scored just above the cutoff and did not get the service. A clinic could check whether people who screen positive actually get an appointment.</li>
+</ul>
+</section>
+<section id="sec-enough-evidence" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-enough-evidence"><span class="header-section-number">5.7</span> How Much Evidence Is Enough?</h2>
+<p>It depends on what you are claiming. “She answered 24 of 40 questions correctly” needs careful scoring and little else. “She has a comprehension disorder and should change schools” needs strong support at every step. Bigger claims need more evidence, and it makes sense to put your effort where the argument is weakest.</p>
+<p>Three mistakes are common enough to have names <span class="citation" data-cites="kaneArgumentbasedApproachValidation2013">(<a href="../references.html#ref-kaneArgumentbasedApproachValidation2013" role="doc-biblioref">Kane, 2013a, p. 452</a>)</span>:</p>
+<ul>
+<li><strong>Begging the question.</strong> A step is needed, but no one mentions it. A manual reports high reliability and good content coverage, and then recommends the test for diagnosis.</li>
+<li><strong>The straw man.</strong> The argument is made more ambitious than the use requires, and then the test is criticized for falling short. A spelling quiz does not need a theory of written language.</li>
+<li><strong>Gilding the lily.</strong> Evidence piles up for a step that no one doubted, such as a fifth study of alpha, while the doubtful step gets none.</li>
+</ul>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Good enough? Validity and utility
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hunsley and Mash <span class="citation" data-cites="hunsleyDevelopingCriteria2018">(<a href="../references.html#ref-hunsleyDevelopingCriteria2018" role="doc-biblioref">2018</a>, Box 1.2)</span> rate five more kinds of evidence. A plus sign means “everything in the level before it, and also.”</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evidence</th>
+<th style="text-align: left;">Adequate</th>
+<th style="text-align: left;">Good</th>
+<th style="text-align: left;">Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Content validity</td>
+<td style="text-align: left;">The construct is clearly defined, and the items represent all of it</td>
+<td style="text-align: left;">+ Experts or pilot participants judged every part, including the instructions</td>
+<td style="text-align: left;">+ Several groups of judges gave numerical ratings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Construct validity</td>
+<td style="text-align: left;">Some independently replicated evidence</td>
+<td style="text-align: left;">Most of the replicated evidence, of several types, is supportive</td>
+<td style="text-align: left;">+ The scores add something beyond other clinical data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Validity generalization</td>
+<td style="text-align: left;">Some evidence for more than one group <em>or</em> setting</td>
+<td style="text-align: left;">Most evidence supports more than one group <em>or</em> setting</td>
+<td style="text-align: left;">Most evidence supports more than one group <em>and</em> setting</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment sensitivity</td>
+<td style="text-align: left;">Some evidence that scores change during treatment</td>
+<td style="text-align: left;">Most of the independently replicated evidence shows this</td>
+<td style="text-align: left;">+ It holds for different types of treatment</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Clinical utility</td>
+<td style="text-align: left;">Cost, time, instructions, cutoffs, and acceptability suggest that the scores will be useful</td>
+<td style="text-align: left;">+ Some published evidence that using the scores benefits clients</td>
+<td style="text-align: left;">+ That evidence has been independently replicated</td>
+</tr>
+</tbody>
+</table>
+<p><em>Validity generalization</em> is not the generalization step in <a href="#tbl-inferences" class="quarto-xref">Table&nbsp;<span>5.2</span></a>. It asks whether the evidence holds for other groups and settings. The generalization step asks whether this person would score about the same under other conditions.</p>
+<p>There is no separate rating for response processes or for harm caused by using the scores, so an instrument could be rated excellent throughout and still have the gaps described in <a href="#sec-skipped-evidence" class="quarto-xref"><span>Section 5.6</span></a>.</p>
+</div>
+</div>
+</section>
+<section id="sec-write-iua" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-write-iua"><span class="header-section-number">5.8</span> Write Your Own</h2>
+<p>Start with one sentence that names the score, the people, the interpretation, and the use:</p>
+<blockquote class="blockquote">
+<p>Scores on <strong>[the test]</strong> show <strong>[the interpretation]</strong> in <strong>[these people]</strong>, and will be used to <strong>[the use]</strong>.</p>
+</blockquote>
+<p><a href="#tbl-iua-versions" class="quarto-xref">Table&nbsp;<span>5.4</span></a> shows how much the details matter.</p>
+<div id="tbl-iua-versions" class="striped quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[50,50]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iua-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.4: Three versions of the same argument, from least to most useful.
+</figcaption>
+<div aria-describedby="tbl-iua-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-striped caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">What is wrong or right with it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“The test is a valid measure of anxiety.”</td>
+<td style="text-align: left;">There is no population and no use. Nothing in it could be checked.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Scores show anxiety in college students.”</td>
+<td style="text-align: left;">This is better. We can look for evidence about anxiety in college students, but we do not know what anyone will do with the scores.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“Total scores show how severe a college student’s anxiety symptoms have been in the past two weeks, and a counseling center will use them to decide who is offered an appointment within 48 hours.”</td>
+<td style="text-align: left;">Each part can be checked: severity, two weeks, college students, the total score, and the decision about who goes first.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Then go through the steps in <a href="#tbl-inferences" class="quarto-xref">Table&nbsp;<span>5.2</span></a>. For each one, ask:</p>
+<ol type="1">
+<li>Does my interpretation or use depend on this step?</li>
+<li>If so, what would have to be true, and what would sink it?</li>
+<li>Which step am I least sure about?</li>
+</ol>
+<p>The answer to the third question is where your Test Review should spend most of its time.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For each case, name the step that is most in doubt, and one piece of evidence that would help.</p>
+<ol type="1">
+<li>A therapist gives a depression questionnaire every week and ends treatment when the total drops below 10. The manual reports a high test-retest correlation and shows that people with depression score higher than people without it.</li>
+<li>A company uses a personality questionnaire to choose managers. The publisher reports an alpha of .90 and a factor analysis that fits the theory.</li>
+</ol>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -326,13 +733,83 @@ Test Review, Stage 1
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>There is no weekly assignment with this chapter. Use it to write the interpretation and the use of scores that you will evaluate in your Test Review.</p>
+<p>There is no weekly assignment with this chapter. Use <a href="#sec-write-iua" class="quarto-xref"><span>Section 5.8</span></a> to write the interpretation and the use of scores that you will evaluate in your Test Review. <a href="chapter_qmp_test_evaluation.html" class="quarto-xref"><span>Chapter 13</span></a> returns to your argument at the end of the course.</p>
 </div>
 </div>
+<section id="key-terms" class="level3">
+<h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
+<dl>
+<dt>Decision inference</dt>
+<dd>
+The step from an interpreted score to an action. It is judged by its consequences.
+</dd>
+<dt>Explanation inference</dt>
+<dd>
+The step from a score to an attribute described by a theory. Kane calls it a theory-based inference.
+</dd>
+<dt>Extrapolation inference</dt>
+<dd>
+The step from performance on the test to performance outside it.
+</dd>
+<dt>Generalization inference</dt>
+<dd>
+The step from one set of scores to the scores we would expect under other acceptable conditions. Reliability evidence supports it.
+</dd>
+<dt>Interpretation and use argument (IUA)</dt>
+<dd>
+A statement of what someone wants to conclude from scores and do with them, including the steps in between.
+</dd>
+<dt>Scoring inference</dt>
+<dd>
+The step from a person’s performance to a score.
+</dd>
+<dt>Validity argument</dt>
+<dd>
+An evaluation of whether the evidence supports the interpretation and use argument.
+</dd>
+</dl>
+</section>
+</section>
+<section id="further-reading" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">5.9</span> Further Reading</h2>
+<p>Hunsley, J., &amp; Mash, E. J. (2018). Developing criteria for evidence-based assessment: An introduction to assessments that work. In J. Hunsley &amp; E. J. Mash (Eds.), <em>A guide to assessments that work</em> (2nd ed., pp.&nbsp;3–16). Oxford University Press. https://doi.org/10.1093/med-psych/9780190492243.003.0001</p>
+<p>Kane, M. T. (2016). Validity as the evaluation of the claims based on test scores. <em>Assessment in Education: Principles, Policy &amp; Practice</em>, <em>23</em>(2), 309–311. https://doi.org/10.1080/0969594X.2016.1156645</p>
+<p>Keenan, J. M., &amp; Betjemann, R. S. (2006). Comprehending the Gray Oral Reading Test without reading it: Why comprehension tests should not include passage-independent items. <em>Scientific Studies of Reading</em>, <em>10</em>(4), 363–380. https://doi.org/10.1207/s1532799xssr1004_2</p>
+<p>Raymond, J., Dai, D. W., &amp; McAllister, S. (2024). The interpretation-use argument: The essential ingredient for high quality assessment design and validation. <em>Advances in Health Sciences Education</em>, <em>30</em>(4), 1313–1332. https://doi.org/10.1007/s10459-024-10392-6</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-aeraStandardsEducationalPsychological2014" class="csl-entry" role="listitem">
+American Educational Research Association, American Psychological Association, &amp; National Council on Measurement in Education. (2014). <em>Standards for educational and psychological testing</em>. American Educational Research Association. <a href="https://www.testingstandards.net/open-access-files.html">https://www.testingstandards.net/open-access-files.html</a>
+</div>
+<div id="ref-bazzoliBuildingJusticeinformedValidity2026" class="csl-entry" role="listitem">
+Bazzoli, A., Vo, T. T., Campillo-Martínez, A., Downey, A. N., Gifford, L. P., &amp; French, B. F. (2026). Building justice-informed validity arguments in organizational psychology: Where the evidence is (and isn’t). <em>Frontiers in Organizational Psychology</em>, <em>4</em>, 1861006. <a href="https://doi.org/10.3389/forgp.2026.1861006">https://doi.org/10.3389/forgp.2026.1861006</a>
+</div>
+<div id="ref-borsboomConceptValidity2004" class="csl-entry" role="listitem">
+Borsboom, D., Mellenbergh, G. J., &amp; van Heerden, J. (2004). The concept of validity. <em>Psychological Review</em>, <em>111</em>(4), 1061–1071. <a href="https://doi.org/10.1037/0033-295X.111.4.1061">https://doi.org/10.1037/0033-295X.111.4.1061</a>
+</div>
+<div id="ref-hunsleyDevelopingCriteria2018" class="csl-entry" role="listitem">
+Hunsley, J., &amp; Mash, E. J. (2018). Developing criteria for evidence-based assessment: An introduction to assessments that work. In J. Hunsley &amp; E. J. Mash (Eds.), <em>A guide to assessments that work</em> (2nd ed., pp. 3–16). Oxford University Press. <a href="https://doi.org/10.1093/med-psych/9780190492243.003.0001">https://doi.org/10.1093/med-psych/9780190492243.003.0001</a>
+</div>
+<div id="ref-kaneArgumentbasedApproachValidation2013" class="csl-entry" role="listitem">
+Kane, M. T. (2013a). The argument-based approach to validation. <em>School Psychology Review</em>, <em>42</em>(4), 448–457. <a href="https://doi.org/10.1080/02796015.2013.12087465">https://doi.org/10.1080/02796015.2013.12087465</a>
+</div>
+<div id="ref-kaneValidatingInterpretationsUses2013" class="csl-entry" role="listitem">
+Kane, M. T. (2013b). Validating the interpretations and uses of test scores. <em>Journal of Educational Measurement</em>, <em>50</em>(1), 1–73. <a href="https://doi.org/10.1111/jedm.12000">https://doi.org/10.1111/jedm.12000</a>
+</div>
+<div id="ref-kaneValidityEvaluationClaims2016" class="csl-entry" role="listitem">
+Kane, M. T. (2016). Validity as the evaluation of the claims based on test scores. <em>Assessment in Education: Principles, Policy &amp; Practice</em>, <em>23</em>(2), 309–311. <a href="https://doi.org/10.1080/0969594X.2016.1156645">https://doi.org/10.1080/0969594X.2016.1156645</a>
+</div>
+<div id="ref-keenanComprehendingGrayOral2006" class="csl-entry" role="listitem">
+Keenan, J. M., &amp; Betjemann, R. S. (2006). Comprehending the <span>Gray Oral Reading Test</span> without reading it: Why comprehension tests should not include passage-independent items. <em>Scientific Studies of Reading</em>, <em>10</em>(4), 363–380. <a href="https://doi.org/10.1207/s1532799xssr1004_2">https://doi.org/10.1207/s1532799xssr1004_2</a>
+</div>
+<div id="ref-keenanReadingComprehensionTests2008" class="csl-entry" role="listitem">
+Keenan, J. M., Betjemann, R. S., &amp; Olson, R. K. (2008). Reading comprehension tests vary in the skills they assess: Differential dependence on decoding and oral comprehension. <em>Scientific Studies of Reading</em>, <em>12</em>(3), 281–300. <a href="https://doi.org/10.1080/10888430802132279">https://doi.org/10.1080/10888430802132279</a>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -804,13 +1281,208 @@ Test Review, Stage 1
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Validity {#sec-validity}</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>The main reading for this topic is <span class="co">[</span><span class="ot">Validity</span><span class="co">](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html)</span> in Petersen's *Principles of Psychological Assessment*. More material may be added here later.</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Test Review, Stage 1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning goals</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>After this chapter you should be able to:</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>There is no weekly assignment with this chapter. Use it to write the interpretation and the use of scores that you will evaluate in your Test Review.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>:::</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Match the five sources of validity evidence in the *Standards* to the claims they support.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Lay out the steps from a test performance to a decision, and say what each step assumes.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Find the weakest step in an argument, and name evidence that would help.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain how a good interpretation can still support a bad decision.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Write an interpretation and use argument for a test you plan to use.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why This Matters</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Maya scored 72, and the cutoff for a service was 70. Let's add some detail. The test measures reading comprehension, and the service is an intervention for students who have trouble understanding what they read. Because she scored above the cutoff, she does not get it.</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>The last two chapters asked how precise her score is. We found that measurement error alone could have put her on either side of the line. Now suppose we could remove that problem, and we somehow knew that her true score was 75. We still would not know whether she understands her history textbook, why she earned that score, or whether she will be all right without the service. Those are questions about validity, and no amount of precision answers them.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Read this first</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>Read <span class="co">[</span><span class="ot">Validity</span><span class="co">](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html)</span> in Petersen's *Principles of Psychological Assessment*, from the overview through "Treatment Utility of Assessment," and then "Putting It All Together" and "Validity Is a Process, Not an Outcome." You can skip the R code. The section on multitrait-multimethod models in CFA will make more sense after @sec-cfa-part2.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>Petersen explains the kinds of evidence thoroughly. This chapter is about putting that evidence to work: how to build an argument for one interpretation and one use of a score.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## From Kinds of Validity to an Argument {#sec-validity-evidence}</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>Petersen describes many kinds of validity, and he gathers most of the ones about measurement under construct validity. It is a good way to learn what evidence is available. The *Standards* organize the same material differently. They describe one validity, which is how well evidence and theory support a proposed interpretation of scores for a proposed use, and five sources of evidence for it <span class="co">[</span><span class="ot">@aeraStandardsEducationalPsychological2014, pp. 11--19</span><span class="co">]</span>. @tbl-evidence-sources connects the two.</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Evidence based on <span class="pp">|</span> The question it answers <span class="pp">|</span> Terms you will see in Petersen <span class="pp">|</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----------|:-------------------|:------------|</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Test content <span class="pp">|</span> Do the items cover what they are supposed to cover, and nothing else? <span class="pp">|</span> Content validity <span class="pp">|</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Response processes <span class="pp">|</span> Are people doing what we think they are doing when they answer? <span class="pp">|</span> Process-focused validity <span class="pp">|</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Internal structure <span class="pp">|</span> Do the items relate to one another the way the theory says they should? <span class="pp">|</span> Factorial (structural) validity <span class="pp">|</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Relations to other variables <span class="pp">|</span> Do scores relate to other measures and outcomes the way they should? <span class="pp">|</span> Criterion-related, convergent, discriminant, and incremental validity <span class="pp">|</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Consequences of testing <span class="pp">|</span> What happens when people act on the scores? <span class="pp">|</span> Consequential validity <span class="pp">|</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>: The five sources of validity evidence in the *Standards*, with related terms from Petersen. {#tbl-evidence-sources .striped tbl-colwidths="<span class="co">[</span><span class="ot">24,42,34</span><span class="co">]</span>"}</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>Face validity is not on the list. A test that looks sensible may get better cooperation, but how it looks tells us very little about what the scores mean.</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>Neither list tells you which evidence *you* need. With a list of kinds, it is tempting to report one or two and announce that a test "has construct validity." Kane's approach starts from the other end [@kaneArgumentbasedApproachValidation2013]. First, say what you want to conclude from the scores and what you plan to do with them. Kane calls this the **interpretation and use argument**, or IUA. Second, check whether the evidence supports each part of it. That is the **validity argument**.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>Starting with the claim also tells you when to stop. Petersen writes that validation is never complete, and he is right that new evidence can always change our minds. Kane adds that the work is not endless. You are finished, for now, when everything your claim depends on has been checked or is safe to assume <span class="co">[</span><span class="ot">@kaneValidatingInterpretationsUses2013, p. 9</span><span class="co">]</span>.</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Steps from a Score to a Decision {#sec-inferences}</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>@sec-score-claims showed that "her score fell" and "she can stop treatment" are very different claims, and it promised names for the steps between them. Kane calls each step an *inference*, because each one takes us from something we know to something we are concluding. @tbl-inferences shows five common ones, using Maya's score.</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Step <span class="pp">|</span> What we conclude <span class="pp">|</span> In Maya's case <span class="pp">|</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|:--------|:------------------|:----------------------|</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Scoring** <span class="pp">|</span> The performance was turned into the right score <span class="pp">|</span> Her answers were scored by the rules, and 72 is based on a suitable norm group <span class="pp">|</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Generalization** <span class="pp">|</span> She would score about the same under other acceptable conditions <span class="pp">|</span> Another form, another day, or another examiner would give about the same result <span class="pp">|</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Extrapolation** <span class="pp">|</span> The score tells us about performance outside the test <span class="pp">|</span> She understands her textbooks about as well as the score suggests <span class="pp">|</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Explanation** <span class="pp">|</span> The score reflects the attribute named in the theory <span class="pp">|</span> Her score is what it is because of her comprehension, and not because of decoding, attention, or what she already knew about the topic <span class="pp">|</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Decision** <span class="pp">|</span> Acting on the score does more good than harm <span class="pp">|</span> Students who score above 70 do well enough without the service, and students below it benefit <span class="pp">|</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>: Five steps from a test performance to a decision. {#tbl-inferences .striped tbl-colwidths="<span class="co">[</span><span class="ot">17,35,48</span><span class="co">]</span>"}</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>These are common steps and not a checklist <span class="co">[</span><span class="ot">@kaneValidatingInterpretationsUses2013, p. 10</span><span class="co">]</span>. Other authors add steps, combine them, or give them different names. Your argument should include the steps that your interpretation and use depend on, and leave out the ones that they do not.</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>Extrapolation and explanation are the easiest to mix up. Extrapolation says *how* Maya would do with reading outside the test. Explanation says *why*. A school that only wants to know which students will struggle with their textbooks could stop at extrapolation. It needs evidence that scores go along with success in class, and it does not need a theory of comprehension. Our school cannot stop there. Its service treats comprehension problems, so it matters whether a low score comes from trouble understanding, trouble reading the words, or trouble paying attention. Whenever the interpretation relies on a theory, the explanation step is required. (Kane calls it a theory-based inference.)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>Kane compares the steps to the spans of a bridge: if one span is out, you cannot get across, however strong the others are <span class="co">[</span><span class="ot">-@kaneArgumentbasedApproachValidation2013, p. 452</span><span class="co">]</span>. This is why high reliability cannot make up for weak evidence somewhere else. Reliability supports one span.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## Maya's Argument, Step by Step {#sec-maya-argument}</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>For each step, ask two questions. What evidence would support it? What finding would sink it? The second question is more useful, because it tells you what to look for in a test manual and what may be missing. @tbl-maya-argument works through both.</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Step <span class="pp">|</span> Evidence that would support it <span class="pp">|</span> A finding that would sink it <span class="pp">|</span> Where this resource covers it <span class="pp">|</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-------|:------------------|:------------------|:---------------|</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scoring <span class="pp">|</span> Clear scoring rules, trained examiners, and a norm group that fits Maya <span class="pp">|</span> Scoring errors are common, or students like Maya were not in the norm sample <span class="pp">|</span> @sec-norm-groups <span class="pp">|</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Generalization <span class="pp">|</span> High alternate-form and test-retest coefficients <span class="pp">|</span> Scores change a great deal from one form to the next <span class="pp">|</span> @sec-reliability <span class="pp">|</span></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Extrapolation <span class="pp">|</span> Scores go along with how well students understand their class reading <span class="pp">|</span> Students with low scores understand their textbooks as well as anyone <span class="pp">|</span> Petersen, on criterion-related validity <span class="pp">|</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Explanation <span class="pp">|</span> Items relate to each other as the theory says; scores agree with other comprehension tests more than with decoding tests <span class="pp">|</span> Students can answer the questions without reading the passages <span class="pp">|</span> @sec-efa, @sec-cfa-part1, @sec-bias-fairness <span class="pp">|</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decision <span class="pp">|</span> Students below 70 do better with the service than without it; students above 70 do well without it <span class="pp">|</span> Students just above 70 fall further behind <span class="pp">|</span> @sec-decision-consistency, @sec-diagnostic-accuracy <span class="pp">|</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>: Maya's argument, with evidence for and against each step. {#tbl-maya-argument .striped tbl-colwidths="<span class="co">[</span><span class="ot">14,33,30,23</span><span class="co">]</span>"}</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>The finding in the explanation row is a real one. Keenan and Betjemann <span class="co">[</span><span class="ot">-@keenanComprehendingGrayOral2006</span><span class="co">]</span> asked people to answer the comprehension questions from a widely used reading test *without* reading the passages. Most of the questions could be answered at better than chance. If you can answer a question from general knowledge, a correct answer is weak evidence that you understood the passage. @sec-beyond-true-score described a related problem: five tests of reading comprehension correlated only .31 to .70 with one another, and two of them depended heavily on decoding <span class="co">[</span><span class="ot">@keenanReadingComprehensionTests2008</span><span class="co">]</span>.</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>So where does this leave Maya? The generalization step looks strong, with a reliability of .95, although a 72 is too close to 70 to settle anything by itself. The explanation step is the one to worry about, and a more reliable version of the same test would not fix it. Before the school decides, it should find out how this test handles decoding and background knowledge, and it should look at something other than the test. A different kind of comprehension task, a measure of word reading, and a conversation with her teacher would all help more than giving the same test again.</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## A Good Interpretation Can Still Support a Bad Decision {#sec-validity-use}</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>Suppose every step up to the decision holds. The scores reflect comprehension, and they do so precisely. The school could still be wrong to use them this way. If the intervention does not work, giving it to the right students helps no one.</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>The decision step is judged by its consequences. Kane points to three kinds: whether the decision achieves its goals, whether it harms some groups more than others, and what it does to the larger system, such as what teachers stop teaching <span class="co">[</span><span class="ot">-@kaneArgumentbasedApproachValidation2013, pp. 455--456</span><span class="co">]</span>. A decision can have some bad consequences and still be worth making. It cannot be defended by showing only that the scores are accurate. Kane's example is a very accurate test for a disease that no one can treat. We would not use it for screening <span class="co">[</span><span class="ot">-@kaneValidatingInterpretationsUses2013, p. 47</span><span class="co">]</span>.</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>It works in the other direction too. If a school misuses a test, that does not prove the scores mean something other than what we thought. But a bad consequence is a reason to look again. If one group of students is turned away far more often than another, the problem may be in the decision rule, or it may be in the test. @sec-bias-fairness shows how to tell.</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>Not everyone agrees that consequences belong under the heading of validity. For Borsboom and colleagues <span class="co">[</span><span class="ot">-@borsboomConceptValidity2004</span><span class="co">]</span>, a test is valid if the attribute exists and causes the scores, and the wisdom of using it is a separate matter (see @sec-constructs). Nobody in this debate says that consequences can be ignored. The disagreement is about what to call them. Kane's worry is a practical one: if we "validate" only the meaning of the scores, people will take that as approval for whatever they want to do with them <span class="co">[</span><span class="ot">-@kaneValidityEvaluationClaims2016, pp. 310--311</span><span class="co">]</span>. I think he is right, and it is why this course asks you for a use as well as an interpretation.</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Evidence That Gets Skipped {#sec-skipped-evidence}</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>Test manuals and articles rarely cover all five sources equally. A review of 63 recent validation studies in industrial and organizational psychology found that 12 reported evidence about response processes, and only 4 reported anything about the implications of using the scores <span class="co">[</span><span class="ot">@bazzoliBuildingJusticeinformedValidity2026</span><span class="co">]</span>. When a source is missing, that does not mean the evidence is bad. It means that no one has shown you that part of the bridge.</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>Neither kind of evidence has to be elaborate.</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Response processes.** Ask a few people to think aloud while they answer. A clinician might learn that clients with chronic pain say yes to "I feel tired most days" because of the pain, and not because of depression. Answering reading questions without the passage is another example.</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Consequences.** Follow up. A school could check on the students who scored just above the cutoff and did not get the service. A clinic could check whether people who screen positive actually get an appointment.</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## How Much Evidence Is Enough? {#sec-enough-evidence}</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>It depends on what you are claiming. "She answered 24 of 40 questions correctly" needs careful scoring and little else. "She has a comprehension disorder and should change schools" needs strong support at every step. Bigger claims need more evidence, and it makes sense to put your effort where the argument is weakest.</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>Three mistakes are common enough to have names <span class="co">[</span><span class="ot">@kaneArgumentbasedApproachValidation2013, p. 452</span><span class="co">]</span>:</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Begging the question.** A step is needed, but no one mentions it. A manual reports high reliability and good content coverage, and then recommends the test for diagnosis.</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The straw man.** The argument is made more ambitious than the use requires, and then the test is criticized for falling short. A spelling quiz does not need a theory of written language.</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gilding the lily.** Evidence piles up for a step that no one doubted, such as a fifth study of alpha, while the doubtful step gets none.</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Good enough? Validity and utility</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>Hunsley and Mash <span class="co">[</span><span class="ot">-@hunsleyDevelopingCriteria2018, Box 1.2</span><span class="co">]</span> rate five more kinds of evidence. A plus sign means "everything in the level before it, and also."</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Evidence <span class="pp">|</span> Adequate <span class="pp">|</span> Good <span class="pp">|</span> Excellent <span class="pp">|</span></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----------|:----------------|:----------------|:----------------|</span></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Content validity <span class="pp">|</span> The construct is clearly defined, and the items represent all of it <span class="pp">|</span> + Experts or pilot participants judged every part, including the instructions <span class="pp">|</span> + Several groups of judges gave numerical ratings <span class="pp">|</span></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Construct validity <span class="pp">|</span> Some independently replicated evidence <span class="pp">|</span> Most of the replicated evidence, of several types, is supportive <span class="pp">|</span> + The scores add something beyond other clinical data <span class="pp">|</span></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Validity generalization <span class="pp">|</span> Some evidence for more than one group *or* setting | Most evidence supports more than one group *or* setting | Most evidence supports more than one group *and* setting <span class="pp">|</span></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Treatment sensitivity <span class="pp">|</span> Some evidence that scores change during treatment <span class="pp">|</span> Most of the independently replicated evidence shows this <span class="pp">|</span> + It holds for different types of treatment <span class="pp">|</span></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Clinical utility <span class="pp">|</span> Cost, time, instructions, cutoffs, and acceptability suggest that the scores will be useful <span class="pp">|</span> + Some published evidence that using the scores benefits clients <span class="pp">|</span> + That evidence has been independently replicated <span class="pp">|</span></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>*Validity generalization* is not the generalization step in @tbl-inferences. It asks whether the evidence holds for other groups and settings. The generalization step asks whether this person would score about the same under other conditions.</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>There is no separate rating for response processes or for harm caused by using the scores, so an instrument could be rated excellent throughout and still have the gaps described in @sec-skipped-evidence.</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Write Your Own {#sec-write-iua}</span></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>Start with one sentence that names the score, the people, the interpretation, and the use:</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Scores on **[the test]** show **[the interpretation]** in **[these people]**, and will be used to **[the use]**.</span></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>@tbl-iua-versions shows how much the details matter.</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Version <span class="pp">|</span> What is wrong or right with it <span class="pp">|</span></span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a><span class="pp">|:--------------------------|:--------------------------|</span></span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> "The test is a valid measure of anxiety." <span class="pp">|</span> There is no population and no use. Nothing in it could be checked. <span class="pp">|</span></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> "Scores show anxiety in college students." <span class="pp">|</span> This is better. We can look for evidence about anxiety in college students, but we do not know what anyone will do with the scores. <span class="pp">|</span></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> "Total scores show how severe a college student's anxiety symptoms have been in the past two weeks, and a counseling center will use them to decide who is offered an appointment within 48 hours." <span class="pp">|</span> Each part can be checked: severity, two weeks, college students, the total score, and the decision about who goes first. <span class="pp">|</span></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>: Three versions of the same argument, from least to most useful. {#tbl-iua-versions .striped tbl-colwidths="<span class="co">[</span><span class="ot">50,50</span><span class="co">]</span>"}</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>Then go through the steps in @tbl-inferences. For each one, ask:</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Does my interpretation or use depend on this step?</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>If so, what would have to be true, and what would sink it?</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Which step am I least sure about?</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>The answer to the third question is where your Test Review should spend most of its time.</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try it yourself</span></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>For each case, name the step that is most in doubt, and one piece of evidence that would help.</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>A therapist gives a depression questionnaire every week and ends treatment when the total drops below 10. The manual reports a high test-retest correlation and shows that people with depression score higher than people without it.</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>A company uses a personality questionnaire to choose managers. The publisher reports an alpha of .90 and a factor analysis that fits the theory.</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Test Review, Stage 1</span></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>There is no weekly assignment with this chapter. Use @sec-write-iua to write the interpretation and the use of scores that you will evaluate in your Test Review. @sec-qmp-test-evaluation returns to your argument at the end of the course.</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a><span class="fu">### Key terms</span></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>Decision inference</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>: The step from an interpreted score to an action. It is judged by its consequences.</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>Explanation inference</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>: The step from a score to an attribute described by a theory. Kane calls it a theory-based inference.</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>Extrapolation inference</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>: The step from performance on the test to performance outside it.</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>Generalization inference</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>: The step from one set of scores to the scores we would expect under other acceptable conditions. Reliability evidence supports it.</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>Interpretation and use argument (IUA)</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>: A statement of what someone wants to conclude from scores and do with them, including the steps in between.</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>Scoring inference</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>: The step from a person's performance to a score.</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>Validity argument</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>: An evaluation of whether the evidence supports the interpretation and use argument.</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further Reading</span></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>Hunsley, J., &amp; Mash, E. J. (2018). Developing criteria for evidence-based assessment: An introduction to assessments that work. In J. Hunsley &amp; E. J. Mash (Eds.), *A guide to assessments that work* (2nd ed., pp. 3–16). Oxford University Press. https://doi.org/10.1093/med-psych/9780190492243.003.0001</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>Kane, M. T. (2016). Validity as the evaluation of the claims based on test scores. *Assessment in Education: Principles, Policy &amp; Practice*, *23*(2), 309–311. https://doi.org/10.1080/0969594X.2016.1156645</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>Keenan, J. M., &amp; Betjemann, R. S. (2006). Comprehending the Gray Oral Reading Test without reading it: Why comprehension tests should not include passage-independent items. *Scientific Studies of Reading*, *10*(4), 363–380. https://doi.org/10.1207/s1532799xssr1004_2</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>Raymond, J., Dai, D. W., &amp; McAllister, S. (2024). The interpretation-use argument: The essential ingredient for high quality assessment design and validation. *Advances in Health Sciences Education*, *30*(4), 1313–1332. https://doi.org/10.1007/s10459-024-10392-6</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -820,7 +1492,7 @@ Test Review, Stage 1
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/rlfarmer27/psyc7304-resources/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/rlfarmer27/psyc7304-resources/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">

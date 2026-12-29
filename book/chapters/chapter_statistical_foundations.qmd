@@ -128,6 +128,20 @@ Even a good norm group gives us estimates. Matching the census on age, sex, race
 
 There is a fifth question, and it is easy to miss because a manual may not bring it up. How much of the data was missing, and what was done about it? @sec-data-management shows why the answer matters.
 
+::: {.callout-note icon=false}
+## Good enough? Norms
+
+Hunsley and Mash [-@hunsleyDevelopingCriteria2018, Box 1.1] rate the norms of clinical instruments by the samples behind them. Every level requires means and standard deviations, or similar statistics, for the total score and any subscores you plan to use.
+
+| Rating | Norms are based on |
+|:----------|:----------------------------------------------|
+| Adequate  | One large, relevant clinical sample |
+| Good      | Several large, relevant samples, both clinical and nonclinical |
+| Excellent | One or more large, *representative* samples, both clinical and nonclinical |
+
+These ratings do not say how large is large, when the data were collected, or how many people were like your client. You still have to ask the questions above. An achievement test or a hiring test may also need different samples than these.
+:::
+
 ## Variance and Standard Deviation {#sec-variance}
 
 Two therapists each see five clients. The first therapist's clients attended 4, 5, 5, 5, and 6 sessions. The second therapist's clients attended 1, 3, 5, 7, and 9. Both groups average 5 sessions, but the second group is much more spread out. The mean tells us where scores are centered. It says nothing about how much people differ, which is what most of this resource is about.
@@ -459,7 +473,7 @@ ggplot(shown, aes(test, performance)) +
 
 Few people in @fig-regression fall on the line. The distance between a person's actual and predicted performance is a **residual**. The **standard error of estimate**, `r sprintf("%.2f", see)` here, estimates the standard deviation of these errors. A typical prediction misses by most of a standard deviation, so the test helps us choose among applicants and still leaves a lot of uncertainty about any one of them.
 
-Regression also divides variance into parts. The predictions and the residuals are uncorrelated, so their variances add up to the variance in performance, as they did for the two unrelated quizzes in @tbl-adding-variances. The share that belongs to the predictions is called ***R*²**. With one predictor, it is the correlation squared. Here it is `r sprintf("%.2f", r_full^2)`, so about `r sprintf("%.0f", 100 * (1 - r_full^2))`% of the variance in performance is related to
+Regression also divides variance into parts. The predictions and the residuals are uncorrelated, so their variances add up to the variance in performance, as they did for the two unrelated quizzes in @tbl-adding-variances. The share that belongs to the predictions is called ***R*²**. With one predictor, it is the correlation squared. Here it is `r sprintf("%.2f", r_full^2)`, so about `r sprintf("%.0f", 100 * (1 - r_full^2))`% of the variance in performance is left over. That part reflects everything the test does not capture, such as motivation, training, and error in both measures.
 
 ## Sampling Error, Standard Errors, and Confidence Intervals
 
@@ -855,6 +869,8 @@ z-score
 
 Fox, J. (2021). *A mathematical primer for social statistics* (2nd ed.). Sage.
 <!-- VERIFY: Sage lists the 2nd edition as December 2020; a library catalog gives 2021 (ISBN 9781071833209). Check the copyright page. -->
+
+Hunsley, J., & Mash, E. J. (2018). Developing criteria for evidence-based assessment: An introduction to assessments that work. In J. Hunsley & E. J. Mash (Eds.), *A guide to assessments that work* (2nd ed., pp. 3–16). Oxford University Press. https://doi.org/10.1093/med-psych/9780190492243.003.0001
 
 Lewis, C. (2024). *Data management in large-scale education research*. Chapman & Hall/CRC. https://doi.org/10.1201/9781032622835
 

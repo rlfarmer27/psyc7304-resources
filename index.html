@@ -328,7 +328,7 @@
     .module-body { padding-left: 16px; }
     .resource-grid { grid-template-columns: 1fr; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
-    .module-toggle { padding: 13px 10px; }
+    .module-toggle { padding: 13px 10px; flex-wrap: wrap; justify-content: flex-end; max-width: 140px; }
     .break-row { padding-left: 16px; }
   }
 </style>
@@ -530,6 +530,7 @@
           </span>
           <span class="module-toggle">
             <span class="badge badge-petersen">Petersen</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -540,6 +541,11 @@
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Petersen: Validity</span>
               <span class="file-type">WEB</span>
+            </a>
+            <a href="book/_book/chapters/chapter_validity.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">Course resource: Validity</span>
+              <span class="file-type">HTML</span>
             </a>
           </div>
           <p class="module-note">There is no weekly assignment. Stage 1 of the Test Review is due this week.</p>
@@ -644,13 +650,26 @@
             <span class="module-desc">March 24 · Does the model fit, and does it hold across groups?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-other">slides</span>
+            <span class="badge badge-petersen">Petersen</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
             <p class="file-group-label">Read</p>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Factor Analysis and Principal Component Analysis (CFA model fit, higher-order, and bifactor sections)</span>
+              <span class="file-type">WEB</span>
+            </a>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/test-bias.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Test Bias (measurement invariance sections)</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Slides</p>
             <a href="08_cfa-part2/cfa_slides.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">📊</span>
               <span class="file-name">Lecture slides: CFA, part 2</span>

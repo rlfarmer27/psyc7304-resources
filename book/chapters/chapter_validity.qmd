@@ -1,9 +1,204 @@
 # Validity {#sec-validity}
 
-The main reading for this topic is [Validity](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html) in Petersen's *Principles of Psychological Assessment*. More material may be added here later.
+::: {.callout-note}
+## Learning goals
+
+After this chapter you should be able to:
+
+1. Match the five sources of validity evidence in the *Standards* to the claims they support.
+2. Lay out the steps from a test performance to a decision, and say what each step assumes.
+3. Find the weakest step in an argument, and name evidence that would help.
+4. Explain how a good interpretation can still support a bad decision.
+5. Write an interpretation and use argument for a test you plan to use.
+:::
+
+## Why This Matters
+
+Maya scored 72, and the cutoff for a service was 70. Let's add some detail. The test measures reading comprehension, and the service is an intervention for students who have trouble understanding what they read. Because she scored above the cutoff, she does not get it.
+
+The last two chapters asked how precise her score is. We found that measurement error alone could have put her on either side of the line. Now suppose we could remove that problem, and we somehow knew that her true score was 75. We still would not know whether she understands her history textbook, why she earned that score, or whether she will be all right without the service. Those are questions about validity, and no amount of precision answers them.
+
+::: {.callout-note}
+## Read this first
+
+Read [Validity](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html) in Petersen's *Principles of Psychological Assessment*, from the overview through "Treatment Utility of Assessment," and then "Putting It All Together" and "Validity Is a Process, Not an Outcome." You can skip the R code. The section on multitrait-multimethod models in CFA will make more sense after @sec-cfa-part2.
+
+Petersen explains the kinds of evidence thoroughly. This chapter is about putting that evidence to work: how to build an argument for one interpretation and one use of a score.
+:::
+
+## From Kinds of Validity to an Argument {#sec-validity-evidence}
+
+Petersen describes many kinds of validity, and he gathers most of the ones about measurement under construct validity. It is a good way to learn what evidence is available. The *Standards* organize the same material differently. They describe one validity, which is how well evidence and theory support a proposed interpretation of scores for a proposed use, and five sources of evidence for it [@aeraStandardsEducationalPsychological2014, pp. 11--19]. @tbl-evidence-sources connects the two.
+
+| Evidence based on | The question it answers | Terms you will see in Petersen |
+|:-----------|:-------------------|:------------|
+| Test content | Do the items cover what they are supposed to cover, and nothing else? | Content validity |
+| Response processes | Are people doing what we think they are doing when they answer? | Process-focused validity |
+| Internal structure | Do the items relate to one another the way the theory says they should? | Factorial (structural) validity |
+| Relations to other variables | Do scores relate to other measures and outcomes the way they should? | Criterion-related, convergent, discriminant, and incremental validity |
+| Consequences of testing | What happens when people act on the scores? | Consequential validity |
+
+: The five sources of validity evidence in the *Standards*, with related terms from Petersen. {#tbl-evidence-sources .striped tbl-colwidths="[24,42,34]"}
+
+Face validity is not on the list. A test that looks sensible may get better cooperation, but how it looks tells us very little about what the scores mean.
+
+Neither list tells you which evidence *you* need. With a list of kinds, it is tempting to report one or two and announce that a test "has construct validity." Kane's approach starts from the other end [@kaneArgumentbasedApproachValidation2013]. First, say what you want to conclude from the scores and what you plan to do with them. Kane calls this the **interpretation and use argument**, or IUA. Second, check whether the evidence supports each part of it. That is the **validity argument**.
+
+Starting with the claim also tells you when to stop. Petersen writes that validation is never complete, and he is right that new evidence can always change our minds. Kane adds that the work is not endless. You are finished, for now, when everything your claim depends on has been checked or is safe to assume [@kaneValidatingInterpretationsUses2013, p. 9].
+
+## The Steps from a Score to a Decision {#sec-inferences}
+
+@sec-score-claims showed that "her score fell" and "she can stop treatment" are very different claims, and it promised names for the steps between them. Kane calls each step an *inference*, because each one takes us from something we know to something we are concluding. @tbl-inferences shows five common ones, using Maya's score.
+
+| Step | What we conclude | In Maya's case |
+|:--------|:------------------|:----------------------|
+| **Scoring** | The performance was turned into the right score | Her answers were scored by the rules, and 72 is based on a suitable norm group |
+| **Generalization** | She would score about the same under other acceptable conditions | Another form, another day, or another examiner would give about the same result |
+| **Extrapolation** | The score tells us about performance outside the test | She understands her textbooks about as well as the score suggests |
+| **Explanation** | The score reflects the attribute named in the theory | Her score is what it is because of her comprehension, and not because of decoding, attention, or what she already knew about the topic |
+| **Decision** | Acting on the score does more good than harm | Students who score above 70 do well enough without the service, and students below it benefit |
+
+: Five steps from a test performance to a decision. {#tbl-inferences .striped tbl-colwidths="[17,35,48]"}
+
+These are common steps and not a checklist [@kaneValidatingInterpretationsUses2013, p. 10]. Other authors add steps, combine them, or give them different names. Your argument should include the steps that your interpretation and use depend on, and leave out the ones that they do not.
+
+Extrapolation and explanation are the easiest to mix up. Extrapolation says *how* Maya would do with reading outside the test. Explanation says *why*. A school that only wants to know which students will struggle with their textbooks could stop at extrapolation. It needs evidence that scores go along with success in class, and it does not need a theory of comprehension. Our school cannot stop there. Its service treats comprehension problems, so it matters whether a low score comes from trouble understanding, trouble reading the words, or trouble paying attention. Whenever the interpretation relies on a theory, the explanation step is required. (Kane calls it a theory-based inference.)
+
+Kane compares the steps to the spans of a bridge: if one span is out, you cannot get across, however strong the others are [-@kaneArgumentbasedApproachValidation2013, p. 452]. This is why high reliability cannot make up for weak evidence somewhere else. Reliability supports one span.
+
+## Maya's Argument, Step by Step {#sec-maya-argument}
+
+For each step, ask two questions. What evidence would support it? What finding would sink it? The second question is more useful, because it tells you what to look for in a test manual and what may be missing. @tbl-maya-argument works through both.
+
+| Step | Evidence that would support it | A finding that would sink it | Where this resource covers it |
+|:-------|:------------------|:------------------|:---------------|
+| Scoring | Clear scoring rules, trained examiners, and a norm group that fits Maya | Scoring errors are common, or students like Maya were not in the norm sample | @sec-norm-groups |
+| Generalization | High alternate-form and test-retest coefficients | Scores change a great deal from one form to the next | @sec-reliability |
+| Extrapolation | Scores go along with how well students understand their class reading | Students with low scores understand their textbooks as well as anyone | Petersen, on criterion-related validity |
+| Explanation | Items relate to each other as the theory says; scores agree with other comprehension tests more than with decoding tests | Students can answer the questions without reading the passages | @sec-efa, @sec-cfa-part1, @sec-bias-fairness |
+| Decision | Students below 70 do better with the service than without it; students above 70 do well without it | Students just above 70 fall further behind | @sec-decision-consistency, @sec-diagnostic-accuracy |
+
+: Maya's argument, with evidence for and against each step. {#tbl-maya-argument .striped tbl-colwidths="[14,33,30,23]"}
+
+The finding in the explanation row is a real one. Keenan and Betjemann [-@keenanComprehendingGrayOral2006] asked people to answer the comprehension questions from a widely used reading test *without* reading the passages. Most of the questions could be answered at better than chance. If you can answer a question from general knowledge, a correct answer is weak evidence that you understood the passage. @sec-beyond-true-score described a related problem: five tests of reading comprehension correlated only .31 to .70 with one another, and two of them depended heavily on decoding [@keenanReadingComprehensionTests2008].
+
+So where does this leave Maya? The generalization step looks strong, with a reliability of .95, although a 72 is too close to 70 to settle anything by itself. The explanation step is the one to worry about, and a more reliable version of the same test would not fix it. Before the school decides, it should find out how this test handles decoding and background knowledge, and it should look at something other than the test. A different kind of comprehension task, a measure of word reading, and a conversation with her teacher would all help more than giving the same test again.
+
+## A Good Interpretation Can Still Support a Bad Decision {#sec-validity-use}
+
+Suppose every step up to the decision holds. The scores reflect comprehension, and they do so precisely. The school could still be wrong to use them this way. If the intervention does not work, giving it to the right students helps no one.
+
+The decision step is judged by its consequences. Kane points to three kinds: whether the decision achieves its goals, whether it harms some groups more than others, and what it does to the larger system, such as what teachers stop teaching [-@kaneArgumentbasedApproachValidation2013, pp. 455--456]. A decision can have some bad consequences and still be worth making. It cannot be defended by showing only that the scores are accurate. Kane's example is a very accurate test for a disease that no one can treat. We would not use it for screening [-@kaneValidatingInterpretationsUses2013, p. 47].
+
+It works in the other direction too. If a school misuses a test, that does not prove the scores mean something other than what we thought. But a bad consequence is a reason to look again. If one group of students is turned away far more often than another, the problem may be in the decision rule, or it may be in the test. @sec-bias-fairness shows how to tell.
+
+Not everyone agrees that consequences belong under the heading of validity. For Borsboom and colleagues [-@borsboomConceptValidity2004], a test is valid if the attribute exists and causes the scores, and the wisdom of using it is a separate matter (see @sec-constructs). Nobody in this debate says that consequences can be ignored. The disagreement is about what to call them. Kane's worry is a practical one: if we "validate" only the meaning of the scores, people will take that as approval for whatever they want to do with them [-@kaneValidityEvaluationClaims2016, pp. 310--311]. I think he is right, and it is why this course asks you for a use as well as an interpretation.
+
+## The Evidence That Gets Skipped {#sec-skipped-evidence}
+
+Test manuals and articles rarely cover all five sources equally. A review of 63 recent validation studies in industrial and organizational psychology found that 12 reported evidence about response processes, and only 4 reported anything about the implications of using the scores [@bazzoliBuildingJusticeinformedValidity2026]. When a source is missing, that does not mean the evidence is bad. It means that no one has shown you that part of the bridge.
+
+Neither kind of evidence has to be elaborate.
+
+- **Response processes.** Ask a few people to think aloud while they answer. A clinician might learn that clients with chronic pain say yes to "I feel tired most days" because of the pain, and not because of depression. Answering reading questions without the passage is another example.
+- **Consequences.** Follow up. A school could check on the students who scored just above the cutoff and did not get the service. A clinic could check whether people who screen positive actually get an appointment.
+
+## How Much Evidence Is Enough? {#sec-enough-evidence}
+
+It depends on what you are claiming. "She answered 24 of 40 questions correctly" needs careful scoring and little else. "She has a comprehension disorder and should change schools" needs strong support at every step. Bigger claims need more evidence, and it makes sense to put your effort where the argument is weakest.
+
+Three mistakes are common enough to have names [@kaneArgumentbasedApproachValidation2013, p. 452]:
+
+- **Begging the question.** A step is needed, but no one mentions it. A manual reports high reliability and good content coverage, and then recommends the test for diagnosis.
+- **The straw man.** The argument is made more ambitious than the use requires, and then the test is criticized for falling short. A spelling quiz does not need a theory of written language.
+- **Gilding the lily.** Evidence piles up for a step that no one doubted, such as a fifth study of alpha, while the doubtful step gets none.
+
+::: {.callout-note icon=false}
+## Good enough? Validity and utility
+
+Hunsley and Mash [-@hunsleyDevelopingCriteria2018, Box 1.2] rate five more kinds of evidence. A plus sign means "everything in the level before it, and also."
+
+| Evidence | Adequate | Good | Excellent |
+|:-----------|:----------------|:----------------|:----------------|
+| Content validity | The construct is clearly defined, and the items represent all of it | + Experts or pilot participants judged every part, including the instructions | + Several groups of judges gave numerical ratings |
+| Construct validity | Some independently replicated evidence | Most of the replicated evidence, of several types, is supportive | + The scores add something beyond other clinical data |
+| Validity generalization | Some evidence for more than one group *or* setting | Most evidence supports more than one group *or* setting | Most evidence supports more than one group *and* setting |
+| Treatment sensitivity | Some evidence that scores change during treatment | Most of the independently replicated evidence shows this | + It holds for different types of treatment |
+| Clinical utility | Cost, time, instructions, cutoffs, and acceptability suggest that the scores will be useful | + Some published evidence that using the scores benefits clients | + That evidence has been independently replicated |
+
+*Validity generalization* is not the generalization step in @tbl-inferences. It asks whether the evidence holds for other groups and settings. The generalization step asks whether this person would score about the same under other conditions.
+
+There is no separate rating for response processes or for harm caused by using the scores, so an instrument could be rated excellent throughout and still have the gaps described in @sec-skipped-evidence.
+:::
+
+## Write Your Own {#sec-write-iua}
+
+Start with one sentence that names the score, the people, the interpretation, and the use:
+
+> Scores on **[the test]** show **[the interpretation]** in **[these people]**, and will be used to **[the use]**.
+
+@tbl-iua-versions shows how much the details matter.
+
+| Version | What is wrong or right with it |
+|:--------------------------|:--------------------------|
+| "The test is a valid measure of anxiety." | There is no population and no use. Nothing in it could be checked. |
+| "Scores show anxiety in college students." | This is better. We can look for evidence about anxiety in college students, but we do not know what anyone will do with the scores. |
+| "Total scores show how severe a college student's anxiety symptoms have been in the past two weeks, and a counseling center will use them to decide who is offered an appointment within 48 hours." | Each part can be checked: severity, two weeks, college students, the total score, and the decision about who goes first. |
+
+: Three versions of the same argument, from least to most useful. {#tbl-iua-versions .striped tbl-colwidths="[50,50]"}
+
+Then go through the steps in @tbl-inferences. For each one, ask:
+
+1. Does my interpretation or use depend on this step?
+2. If so, what would have to be true, and what would sink it?
+3. Which step am I least sure about?
+
+The answer to the third question is where your Test Review should spend most of its time.
+
+::: {.callout-tip}
+## Try it yourself
+
+For each case, name the step that is most in doubt, and one piece of evidence that would help.
+
+1. A therapist gives a depression questionnaire every week and ends treatment when the total drops below 10. The manual reports a high test-retest correlation and shows that people with depression score higher than people without it.
+2. A company uses a personality questionnaire to choose managers. The publisher reports an alpha of .90 and a factor analysis that fits the theory.
+:::
 
 ::: {.callout-tip}
 ## Test Review, Stage 1
 
-There is no weekly assignment with this chapter. Use it to write the interpretation and the use of scores that you will evaluate in your Test Review.
+There is no weekly assignment with this chapter. Use @sec-write-iua to write the interpretation and the use of scores that you will evaluate in your Test Review. @sec-qmp-test-evaluation returns to your argument at the end of the course.
 :::
+
+### Key terms
+
+Decision inference
+: The step from an interpreted score to an action. It is judged by its consequences.
+
+Explanation inference
+: The step from a score to an attribute described by a theory. Kane calls it a theory-based inference.
+
+Extrapolation inference
+: The step from performance on the test to performance outside it.
+
+Generalization inference
+: The step from one set of scores to the scores we would expect under other acceptable conditions. Reliability evidence supports it.
+
+Interpretation and use argument (IUA)
+: A statement of what someone wants to conclude from scores and do with them, including the steps in between.
+
+Scoring inference
+: The step from a person's performance to a score.
+
+Validity argument
+: An evaluation of whether the evidence supports the interpretation and use argument.
+
+## Further Reading
+
+Hunsley, J., & Mash, E. J. (2018). Developing criteria for evidence-based assessment: An introduction to assessments that work. In J. Hunsley & E. J. Mash (Eds.), *A guide to assessments that work* (2nd ed., pp. 3–16). Oxford University Press. https://doi.org/10.1093/med-psych/9780190492243.003.0001
+
+Kane, M. T. (2016). Validity as the evaluation of the claims based on test scores. *Assessment in Education: Principles, Policy & Practice*, *23*(2), 309–311. https://doi.org/10.1080/0969594X.2016.1156645
+
+Keenan, J. M., & Betjemann, R. S. (2006). Comprehending the Gray Oral Reading Test without reading it: Why comprehension tests should not include passage-independent items. *Scientific Studies of Reading*, *10*(4), 363–380. https://doi.org/10.1207/s1532799xssr1004_2
+
+Raymond, J., Dai, D. W., & McAllister, S. (2024). The interpretation-use argument: The essential ingredient for high quality assessment design and validation. *Advances in Health Sciences Education*, *30*(4), 1313–1332. https://doi.org/10.1007/s10459-024-10392-6

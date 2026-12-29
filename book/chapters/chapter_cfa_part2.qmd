@@ -1,6 +1,6 @@
 # Confirmatory Factor Analysis: Part 2 {#sec-cfa-part2}
 
-This chapter is in development. Until it is posted, use the CFA slides on the [course resources page](https://rlfarmer27.github.io/psyc7304-resources/).
+The main reading for this topic is in Petersen's *Principles of Psychological Assessment*: the sections on model fit, higher-order models, and bifactor models in [Factor Analysis and Principal Component Analysis](https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html), and the sections on measurement invariance in [Test Bias](https://isaactpetersen.github.io/Principles-Psychological-Assessment/test-bias.html). The CFA slides are on the [course resources page](https://rlfarmer27.github.io/psyc7304-resources/). More material may be added here later.
 
 ::: {.callout-tip}
 ## Weekly assignment

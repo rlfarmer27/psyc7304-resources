@@ -585,9 +585,9 @@ At this score level: reference group gets the item right 70% of the time; focal 
 ::: {.callout-tip appearance="minimal"}
 **Delta direction**
 
-Negative Δ → favors **focal** group
+Negative Δ → favors **reference** group
 
-Positive Δ → favors **reference** group
+Positive Δ → favors **focal** group
 
 Magnitude determines class, not sign.
 :::

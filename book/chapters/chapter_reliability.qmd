@@ -45,7 +45,7 @@ After this chapter you should be able to:
 
 ## Estimating Something We Cannot See {#sec-estimating-reliability}
 
-We never observe true scores, so we have to estimate this share. One way is to measure people twice. If the two sets of scores are parallel and their errors are unrelated, the correlation between them equals the reliability. What counts as "twice" is the question from @sec-replication. We might give the same form on two occasions, or give two alternate forms. Other approaches need only one administration, including split-half correlations, Cronbach's alpha, and McDonald's omega. These approaches make different assumptions and count different things as error. Alpha from a single testing, for example, cannot pick up changes from one week to the next. A coefficient of .85 from one approach is therefore not interchangeable with .85 from another.
+We never observe true scores, so we have to estimate this share. One way is to measure people twice. If the two sets of scores are parallel and their errors are unrelated, the correlation between them equals the reliability. This is why reliability is written $r_{XX'}$, where $X$ is one set of scores, $X'$ (read "X prime") is the parallel set, and $r$ is the correlation. We use the same symbol for reliability however it is estimated. What counts as "twice" is the question from @sec-replication. We might give the same form on two occasions, or give two alternate forms. Other approaches need only one administration, including split-half correlations, Cronbach's alpha, and McDonald's omega. These approaches make different assumptions and count different things as error. Alpha from a single testing, for example, cannot pick up changes from one week to the next. A coefficient of .85 from one approach is therefore not interchangeable with .85 from another.
 
 The assumptions these different approaches make are critical. If everyone scores exactly 10 points higher the second time, the correlation between the two testings is 1.00, although no one got the same score twice. The testings were not parallel, and the correlation cannot tell you that, because it ignores a shift that is the same for everyone. Compare the means as well, and plot the scores. Side-by-side box plots or overlapping distributions (such as a ridgeline chart) will show whether the whole group moved. A scatterplot of the first scores against the second, with a diagonal line for equal scores, will also show whether individuals kept their places.
 
@@ -53,7 +53,7 @@ Reliability also depends on how much people differ. Suppose a questionnaire has 
 
 ## One Kind of Score, Three Coefficients {#sec-which-coefficient}
 
-Supervisors' ratings of job performance show how much the approach matters. Averaged across many studies, their reliability is .86 when we ask about consistency across items, .81 across time, and .52 across two supervisors rating the same employee [@salgadoCorrectionsCriterionReliability2016]. The three averages come from different sets of studies, but each one is a reliability coefficient. If you read only the first, you would think these ratings contain little error. If you are about to be rated by a new supervisor, the third tells you more.
+Consider supervisors' ratings of job performance. When we look at how well the items 'hang together', their reliability is about .86 (all estimates are averaged across studies); this is about consistency across items. When we look at how replicable they are from one time point to another, they're about .81; this is about stability over time. When we ask how well two (or more) supervisors' ratings of the same employee agree, they're about .52; this is about inter-rater agreement [@salgadoCorrectionsCriterionReliability2016]. The three averages come from different sets of studies, but each one is a reliability coefficient. If you read only the first, you would think these ratings contain little error. If you are about to be rated by a new supervisor, the third tells you more.
 
 <!-- Source: Salgado et al. (2016), reporting Viswesvaran, Ones, and Schmidt (1996), which was not read directly. -->
 
@@ -75,7 +75,7 @@ Start with how the score will be used, and work back to the coefficient. A score
 
 ### Coefficient alpha
 
-Most of our measures add up several items, and most people take them once. The most commonly reported coefficient therefore asks about items: how consistent would total scores be if we swapped these items for others like them? This is often called **internal consistency**, and the usual estimate is **coefficient alpha**.
+Most of our measures add several items together, and most people complete a test or scale only once. The most commonly reported coefficient therefore asks about items: how consistent would total scores be if we swapped these items for others like them? This is often called **internal consistency**, and the usual estimate is **coefficient alpha**.
 
 You have already seen the idea behind it. @sec-variance-of-total split the variance of a total into two parts, the items' own variances and the covariances among them. Alpha takes the share that comes from the covariances and adjusts it for the number of items, $k$:
 
@@ -92,17 +92,17 @@ alpha_screen   <- k_screen / (k_screen - 1) * cov_share
 spearman_brown <- function(r, k) k * r / (1 + (k - 1) * r)
 ```
 
-For the six-item anxiety screener, the covariances make up `r pc(cov_share)` of the variance in the total. Alpha is 6/5 of that share, or `r nz(alpha_screen)`.
+For the six-item anxiety screener, the covariances make up 63% of the variance in the total, or .629 as a proportion. That share is not alpha yet, because it can never reach 1.00. Even if all six items were identical, each item's own variance would still be part of the total, and the covariances could make up at most 5/6 of it. Multiplying by k/(k − 1), which is 6/5 or 1.2 for six items, corrects for this, so that perfectly consistent items would have an alpha of 1.00. For the screener, alpha is 1.2 × .629 = .75.
 
-Length matters too. The **Spearman-Brown formula** gives the reliability we should expect if we made a test $k$ times as long by adding items like the ones it has:
+Length matters too. The **Spearman-Brown formula** gives the reliability we should expect if we made a test $n$ times as long by adding items like the ones it has:
 
-$$r_{\text{new}} = \frac{k\,r_{XX'}}{1 + (k - 1)\,r_{XX'}}$$
+$$r_{\text{new}} = \frac{n\,r_{XX'}}{1 + (n - 1)\,r_{XX'}}$$
 
-Doubling the screener to 12 items should raise its reliability from `r nz(alpha_screen)` to about `r nz(spearman_brown(alpha_screen, 2))`. This works because each item's own error counts for less as more items are added together. It also means that a long scale can have a high alpha even when its items are only loosely related.
+Here $r_{XX'}$ is the reliability of the test as it is now, and $r_{\text{new}}$ is the reliability of the longer one. Doubling the screener to 12 items makes $n$ = 2. Its reliability should rise from `r nz(alpha_screen)` to about (2 × `r nz(alpha_screen)`) / (1 + `r nz(alpha_screen)`) = `r nz(spearman_brown(alpha_screen, 2))`. This works because each item's own error counts for less as more items are added together. It also means that a long scale can have a high alpha even when its items are only loosely related.
 
 ### What alpha assumes
 
-Alpha equals the reliability of a total score when three things hold: the items share one dimension, each item reflects that dimension to the same degree, and the items' errors are unrelated. If some items reflect the dimension more strongly than others, alpha comes out too low, often by very little. If two items overlap for another reason, such as nearly identical wording, and we count that overlap as error, alpha can come out too high. A very high alpha is therefore worth a second look, because asking the same question six ways will produce one.
+Alpha equals the reliability of a total score when three things hold: (a) the items share one dimension, (b) each item reflects that dimension to the same degree, and (c) the items' errors are unrelated. If some items reflect the dimension more strongly than others, alpha comes out too low, often by very little. If two items overlap for another reason, such as nearly identical wording, and we count that overlap as error, alpha can come out too high. A very high alpha is therefore worth a second look, because asking the same question six ways will produce a very high estimate that may not be especially useful.
 
 Alpha does not show that the items measure one thing [@sijtsmaPartIIUse2021]. @fig-same-alpha shows two scales with eight items each.
 
@@ -156,7 +156,7 @@ ggplot(two_scales, aes(col_item, row_item)) +
   theme(panel.grid = element_blank())
 ```
 
-Alpha is `r nz(alpha_from_r(one_group))` for both. In Scale B, though, the items form two groups that have little to do with each other, and two people with the same total could have very different answers. Look at how the items relate to one another before you interpret alpha. @sec-efa shows how.
+Alpha is `r nz(alpha_from_r(one_group))` for both. In Scale B, though, the items form two groups that have little to do with each other, and two people with the same total could have very different answers. Look at how the items relate to one another before you interpret alpha. @sec-efa will explore this further.
 
 ### Omega {#sec-omega}
 
@@ -164,7 +164,21 @@ Alpha is `r nz(alpha_from_r(one_group))` for both. In Scale B, though, the items
 
 When the loadings are similar, alpha and omega will be close. An article that argues for replacing alpha reports an alpha of .74 and an omega of .75 in its main example [@mcneishThanksCoefficientAlpha2018]. Others reply that alpha works well when its assumptions are plausible, and that those assumptions can be checked [@raykovThanksCoefficientAlpha2019]. The two differ most when a scale is short and its items are very uneven.
 
-Omega keeps the other two assumptions. If one factor is not enough, or if the items' errors are related, omega can be too high as well [@bellImpactMeasurementModel2024]. Switching from alpha to omega does not fix a scale that measures two things. I suggest checking the structure first and then reporting omega, although alpha is fine when the loadings are similar. Several different coefficients go by the name omega, so say which one you used: "omega from a one-factor model."
+Omega keeps the other two assumptions. If one factor is not enough, or if the items' errors are related, omega can be too high as well [@bellImpactMeasurementModel2024]. Switching from alpha to omega does not fix a scale that measures two things. I suggest checking the structure first and then reporting omega, although alpha is fine when the loadings are similar. Several different coefficients go by the name omega, so say which one you used, such as "omega from a one-factor model."
+
+::: {.callout-note icon=false}
+## Good enough? Internal consistency
+
+Hunsley and Mash [-@hunsleyDevelopingCriteria2018, Box 1.1] rate the evidence behind clinical instruments as adequate, good, or excellent. For internal consistency, the rating depends on where most of the reported alphas fall.
+
+| Rating | Alpha in most studies |
+|:----------|:----------------------|
+| Adequate  | .70 to .79 |
+| Good      | .80 to .89 |
+| Excellent | .90 or higher |
+
+The rating is for an instrument's whole record, so one study is not enough to earn it. The criteria list only alpha, but I suggest using the same ranges for omega. A very high value still deserves a second look, because repetitive items can produce one.
+:::
 
 ## Consistency Across Time {#sec-across-time}
 
@@ -174,7 +188,7 @@ Alpha and omega come from one sitting. If a student slept badly the night before
 
 There is no standard interval. Choose one short enough that the attribute should not have changed and long enough that people will not simply remember their answers, and report the interval you chose. For a questionnaire about depression in the past week, that might be a few days. If an applicant's conscientiousness score will stay on file for a year, you need to know how well it holds up over a year. You also need a shorter retest, because a low value over a year has two possible explanations: people changed, or the scores contain a lot of error.
 
-Two testings cannot separate those explanations. A short interval helps, because little should have changed. A low correlation after two weeks counts against a measure of something that should be stable. A high correlation after two weeks and a low one after a year suggests that people changed.
+Two testings cannot separate those explanations. A short interval helps, because little should have changed. A low correlation after two weeks counts against a measure of something that should be stable. A high correlation after two weeks and a low one after a year suggests that people could have changed.
 
 ### An example: the WISC-V
 
@@ -195,11 +209,27 @@ tribble(
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
 ```
 
-The group averages barely moved, but some of the individual children did. About one child in six had a Fluid Reasoning score that differed by more than 15 points, a full standard deviation. This was a clinical sample and a long interval, so some of that may be real change. Either way, a single index score from two or three years ago is weak evidence about where a child stands today.
+The group averages barely moved, but some of the individual children did. About one child in six had a Fluid Reasoning score that differed by more than 15 points, a full standard deviation. This was a clinical sample and a long interval, so some of that may be real change. Either way, a single index score from two or three years ago is weak evidence about where a child stands today. This is worth noting when you want to make a decision that should last 3 or more years, like most educational classifications (the three-year reevaluation is common). Additionally, Watkins et al. (2022) found that when scores were combined to obtain profiles of high and low scores, the stability was even worse. This goes back to Kane's [-@kaneArgumentbasedApproachValidation2013] argument that how a score is to be used should drive how we evaluate it.
 
 ### Practice
 
 Taking a test can raise the next score. Across 50 studies of cognitive ability tests, retesting raised scores by an average of about a quarter of a standard deviation [@hausknechtRetestingSelectionMetaanalysis2007], or about 4 points on an IQ scale. If everyone gains the same amount, the correlation does not change at all, which is another reason to compare the means. Before you call a small gain an improvement, find out whether the person has taken the test before.
+
+::: {.callout-note icon=false}
+## Good enough? Test-retest reliability
+
+Here the correlation stays the same and the time between testings gets longer [@hunsleyDevelopingCriteria2018, Box 1.1].
+
+| Rating | Most correlations are at least .70 over |
+|:----------|:--------------------------------|
+| Adequate  | Several days to several weeks |
+| Good      | Several months |
+| Excellent | A year or longer |
+
+Five of the six correlations in @tbl-wisc-retest reach .70 after an average of 2.6 years. If most studies found the same, the rating for those scores would be excellent. Yet even for the Full Scale IQ, 9% of the children changed by more than 15 points. The rating tells you how well a group kept its order, not how much one child's score might move.
+
+Longer is also not better for everything. A questionnaire about the past week should not have to give the same answer a year later.
+:::
 
 ## Agreement Between Raters {#sec-raters}
 
@@ -260,6 +290,22 @@ tibble(
 With the rare condition, each reviewer flagged 14 files, but they flagged the same file only 4 times. Nearly all of their agreement is about files that neither would have flagged. Kappa picks this up, and percent agreement hides it. Some authors see this sensitivity as a flaw in kappa and prefer other indices. I agree with those who see it as correct: when almost everyone is a "no," there is little to tell apart, and reviewers have to do well on the few who remain [@vachGwetsAC1Not2023]. Report kappa, percent agreement, and the table of counts, so that readers can see how common each category was.
 
 Real values can be sobering. In the DSM-5 field trials, two clinicians interviewed each patient separately. Kappa was .67 for posttraumatic stress disorder in adults and .61 for ADHD in children, but only .28 for major depressive disorder in adults [@regierDSM5FieldTrials2013]. Because the interviews took place on separate occasions, those values include differences between occasions as well as between clinicians.
+
+::: {.callout-note icon=false}
+## Good enough? Agreement between raters
+
+The ranges depend on which statistic you have [@hunsleyDevelopingCriteria2018, Box 1.1].
+
+| Rating | Kappa in most studies | Pearson correlation or ICC in most studies |
+|:----------|:--------------|:---------------------------|
+| Adequate  | .60 to .74    | .70 to .79 |
+| Good      | .75 to .84    | .80 to .89 |
+| Excellent | .85 or higher | .90 or higher |
+
+By these ranges, the DSM-5 kappas for posttraumatic stress disorder (.67) and ADHD (.61) are adequate, and the one for major depressive disorder (.28) falls well short.
+
+Labels differ from one source to the next. Koo and Li [-@kooGuidelineSelectingReporting2016], whose labels you will use in Weekly 4, call an ICC of .76 good. Here it is only adequate. Report the number, and say whose label you are using.
+:::
 
 ## When Scores Depend on More Than One Thing {#sec-g-theory}
 
@@ -526,7 +572,9 @@ You will often hear that reliability should be at least .70. That number is usua
 
 <!-- VERIFY: Nunnally's values are taken from Lance et al. (2006, p. 205 and footnote 3). Neither edition of Nunnally was read directly. -->
 
-They are still useful as prompts to look more closely. The decision itself is better made with three questions, and this chapter has given you what you need to answer them.
+The ratings from Hunsley and Mash in the boxes above are more recent and cover more kinds of reliability, but they answer a different question. They sum up the evidence for an instrument, which helps when you are choosing between tests. They do not tell you whether one score is precise enough for one decision. An instrument with an alpha of .90 is rated excellent, and @tbl-interval-width shows that its scores still carry about 9 points of uncertainty in each direction on a scale like IQ.
+
+So use benchmarks as prompts to look more closely. The decision itself is better made with three questions, and this chapter has given you what you need to answer them.
 
 **How wide is the interval?** @tbl-interval-width shows that a reliability of .70, on a scale like IQ, leaves about 16 points of uncertainty in each direction.
 
@@ -624,6 +672,8 @@ Hallgren, K. A. (2012). Computing inter-rater reliability for observational data
 Harvill, L. M. (1991). Standard error of measurement. *Educational Measurement: Issues and Practice*, *10*(2), 33–41. https://doi.org/10.1111/j.1745-3992.1991.tb00195.x
 
 Hill, H. C., Charalambous, C. Y., & Kraft, M. A. (2012). When rater reliability is not enough: Teacher observation systems and a case for the generalizability study. *Educational Researcher*, *41*(2), 56–64. https://doi.org/10.3102/0013189X12437203
+
+Hunsley, J., & Mash, E. J. (2018). Developing criteria for evidence-based assessment: An introduction to assessments that work. In J. Hunsley & E. J. Mash (Eds.), *A guide to assessments that work* (2nd ed., pp. 3–16). Oxford University Press. https://doi.org/10.1093/med-psych/9780190492243.003.0001
 
 Nimon, K., Zientek, L. R., & Henson, R. K. (2012). The assumption of a reliable instrument and other pitfalls to avoid when considering the reliability of data. *Frontiers in Psychology*, *3*, 102. https://doi.org/10.3389/fpsyg.2012.00102
 
