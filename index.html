@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PSYC 7304/8304 — Course Resources</title>
+<title>PSYC 7304/8304: Course Resources</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +72,7 @@
   }
   .header-sub {
     font-size: 0.9em;
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.8);
     max-width: 560px;
     line-height: 1.6;
   }
@@ -84,7 +84,7 @@
   }
   .meta-item {
     font-size: 0.78em;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.75);
     font-family: var(--mono);
   }
   .meta-item strong { color: rgba(255,255,255,0.8); font-weight: 500; }
@@ -141,7 +141,7 @@
   }
   .module-header:hover { background: var(--stone); }
   .module-item:last-child .module-header { border-bottom: none; }
-  .module-item.open:not(:last-child) .module-header { border-bottom: 1px solid var(--rule); }
+  .module-item[open]:not(:last-child) .module-header { border-bottom: 1px solid var(--rule); }
 
   .module-num {
     font-family: var(--mono);
@@ -157,7 +157,6 @@
     transition: background 0.12s;
   }
   .module-header:hover .module-num { background: #e8e3da; }
-  .module-item.special .module-num { color: var(--orange); }
 
   .module-info { padding: 13px 16px; }
   .module-title {
@@ -185,7 +184,7 @@
     font-weight: 500;
   }
   .badge-available { background: #e2efda; color: #2d6235; border: 1px solid #b8d9ae; }
-  .badge-soon      { background: var(--stone); color: #999; border: 1px solid var(--rule); }
+  .badge-soon      { background: var(--stone); color: #5f5f5f; border: 1px solid var(--rule); }
 
   .chevron {
     font-size: 0.7em;
@@ -193,23 +192,15 @@
     transition: transform 0.2s ease;
     margin-left: 2px;
   }
-  .module-item.open .chevron { transform: rotate(180deg); }
+  .module-item[open] .chevron { transform: rotate(180deg); }
 
   .module-body {
-    display: none;
     background: #f7f5f2;
     border-bottom: 1px solid var(--rule);
     padding: 14px 16px 14px 68px;
   }
-  .module-item.open .module-body { display: block; }
   .module-item:last-child .module-body { border-bottom: none; }
 
-  .module-body.empty {
-    color: var(--muted);
-    font-size: 0.82em;
-    font-style: italic;
-    padding: 12px 16px 12px 68px;
-  }
 
   .file-group { margin-bottom: 14px; }
   .file-group:last-child { margin-bottom: 0; }
@@ -219,7 +210,7 @@
     font-size: 0.66em;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #aaa;
+    color: var(--muted);
     margin-bottom: 6px;
   }
 
@@ -252,10 +243,40 @@
   .file-type {
     font-family: var(--mono);
     font-size: 0.7em;
-    color: #aaa;
+    color: var(--muted);
     letter-spacing: 0.04em;
     flex-shrink: 0;
   }
+
+  .module-header { list-style: none; }
+  .module-header::-webkit-details-marker { display: none; }
+  .module-header:focus-visible, .file-link:focus-visible, .resource-card:focus-visible, .start-card:focus-visible {
+    outline: 3px solid var(--orange); outline-offset: -3px;
+  }
+  .module-title, .module-desc { display: block; }
+  .badge { white-space: nowrap; }
+  .badge-exam { background: var(--orange-lt); color: #8a3c12; border: 1px solid #efc7ae; }
+  .unit-title {
+    font-size: 0.95em; font-weight: 600; color: var(--navy-mid);
+    margin: 28px 0 10px;
+  }
+  .unit-title span {
+    font-family: var(--mono); font-size: 0.8em; font-weight: 500;
+    color: #a8481a; margin-right: 6px;
+  }
+  .break-row {
+    font-size: 0.78em; color: var(--muted); background: var(--stone);
+    padding: 7px 16px 7px 68px; border-bottom: 1px solid var(--rule);
+  }
+  .module-note { font-size: 0.82em; color: var(--muted); padding: 2px 10px; }
+  .start-card {
+    display: block; background: var(--navy-mid); border-radius: 6px;
+    padding: 18px 20px; margin-bottom: 10px; text-decoration: none;
+    transition: background 0.15s;
+  }
+  .start-card:hover { background: var(--navy); }
+  .start-card .resource-title { display: block; color: white; font-size: 1.02em; }
+  .start-card .resource-desc { display: block; color: rgba(255,255,255,0.85); font-size: 0.82em; }
 
   /* ── Reference cards ─────────────────────────────────────────── */
   .resources-section { margin-bottom: 52px; }
@@ -302,10 +323,11 @@
   @media (max-width: 600px) {
     header { padding: 32px 20px 28px; }
     header h1 { font-size: 1.85em; }
-    .module-body, .module-body.empty { padding-left: 16px; }
+    .module-body { padding-left: 16px; }
     .resource-grid { grid-template-columns: 1fr; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
-    .module-toggle .badge { display: none; }
+    .module-toggle { padding: 13px 10px; }
+    .break-row { padding-left: 16px; }
   }
 </style>
 </head>
@@ -315,10 +337,10 @@
   <div class="header-inner">
     <span class="course-tag">PSYC 7304 / 8304 · University of Memphis</span>
     <h1>Measurement Theory &amp; Psychometrics</h1>
-    <p class="header-sub">Supplementary slides, datasets, and guides organized by module. Assignment instructions and lab submissions are on Canvas.</p>
+    <p class="header-sub">Chapters, slides, and datasets for each week. Assignments, exams, and grades are in Canvas.</p>
     <div class="header-meta">
       <div class="meta-item"><strong>Instructor</strong>&nbsp; Ryan Farmer, PhD</div>
-      <div class="meta-item"><strong>Version</strong>&nbsp; v2026</div>
+      <div class="meta-item"><strong>Semester</strong>&nbsp; Spring 2027</div>
       <div class="meta-item"><strong>Schedule</strong>&nbsp; Wednesdays 9:00 a.m. – 12:00 p.m.</div>
     </div>
   </div>
@@ -326,353 +348,508 @@
 
 <div class="notice">
   <div class="notice-inner">
-    Materials are added throughout the semester. Click any module to see what is available. If something is missing, check Canvas first — some materials remain there by design.
+    Click a week to see its materials. When a chapter is ready, read it. If it is not ready by the Wednesday before class, read what is listed in its place. The full reading list and due dates are in the syllabus.
   </div>
 </div>
 
 <main>
 
+  <section class="resources-section">
+    <p class="section-label">Start here</p>
+    <h2 class="section-title">The Course Resource</h2>
+    <a href="book/_book/index.html" target="_blank" rel="noopener" class="start-card">
+      <span class="resource-title">Read the course resource</span>
+      <span class="resource-desc">All of the chapters in one place, with a menu and search. New chapters are added during the semester.</span>
+    </a>
+    <div class="resource-grid">
+      <a href="book/_book/chapters/chapter_software_guide.html" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-title">Software Guide</div>
+        <div class="resource-desc">Which program can run each assignment, how to set up R, and R code for every weekly</div>
+      </a>
+      <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-title">Petersen: Principles of Psychological Assessment</div>
+        <div class="resource-desc">A free online textbook. We use it alongside the course resource.</div>
+      </a>
+    </div>
+  </section>
+
   <section class="modules-section">
-    <p class="section-label">Course Content</p>
-    <h2 class="section-title">Modules</h2>
+    <p class="section-label">Spring 2027</p>
+    <h2 class="section-title">Week by Week</h2>
 
-    <div class="module-list" id="moduleList">
-
-      <!-- 00 Midterm Review -->
-      <div class="module-item special" data-module="00">
-        <div class="module-header">
-          <div class="module-num">00</div>
-          <div class="module-info">
-            <div class="module-title">Midterm Review</div>
-            <div class="module-desc">Practice materials and study guides for the midterm exam</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 01 Philosophy -->
-      <div class="module-item" data-module="01">
-        <div class="module-header">
-          <div class="module-num">01</div>
-          <div class="module-info">
-            <div class="module-title">Philosophy of Science &amp; Ethics in Measurement</div>
-            <div class="module-desc">What scores claim, a working definition of measurement, constructs, APA Ethics Code, test security</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 02 Statistical Foundations -->
-      <div class="module-item" data-module="02">
-        <div class="module-header">
-          <div class="module-num">02</div>
-          <div class="module-info">
-            <div class="module-title">Statistical Foundations &amp; Data Management</div>
-            <div class="module-desc">Standard scores, correlation, sampling error, FAIR data principles, open science</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 03 CTT -->
-      <div class="module-item" data-module="03">
-        <div class="module-header">
-          <div class="module-num">03</div>
-          <div class="module-info">
-            <div class="module-title">Classical Test Theory &amp; Latent Variables</div>
-            <div class="module-desc">True score theory, error, latent variable framework, reliability foundations</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 04 Reliability -->
-      <div class="module-item" data-module="04">
-        <div class="module-header">
-          <div class="module-num">04</div>
-          <div class="module-info">
-            <div class="module-title">Reliability</div>
-            <div class="module-desc">Cronbach's alpha, McDonald's omega, ICC, Cohen's kappa, SEM</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 05 Validity -->
-      <div class="module-item" data-module="05">
-        <div class="module-header">
-          <div class="module-num">05</div>
-          <div class="module-info">
-            <div class="module-title">Validity</div>
-            <div class="module-desc">Validity frameworks, Kane's interpretation–use argument, sources of validity evidence</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 06 EFA -->
-      <div class="module-item" data-module="06">
-        <div class="module-header">
-          <div class="module-num">06</div>
-          <div class="module-info">
-            <div class="module-title">Exploratory Factor Analysis</div>
-            <div class="module-desc">PCA vs. PAF, factor retention, rotation, interpretation</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 07 CFA Part 1 -->
-      <div class="module-item" data-module="07">
-        <div class="module-header">
-          <div class="module-num">07</div>
-          <div class="module-info">
-            <div class="module-title">Confirmatory Factor Analysis — Part 1</div>
-            <div class="module-desc">Model specification, identification, path diagrams, lavaan syntax</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-      <!-- 08 CFA Part 2 -->
-      <div class="module-item" data-module="08">
-        <div class="module-header">
-          <div class="module-num">08</div>
-          <div class="module-info">
-            <div class="module-title">Confirmatory Factor Analysis — Part 2</div>
-            <div class="module-desc">Model fit, modification indices, hierarchical and bifactor models</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-available">available</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
+    <h3 class="unit-title"><span>Unit 1</span> Scores and what they mean</h3>
+    <div class="module-list">
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">01</span>
+          <span class="module-info">
+            <span class="module-title">Refresher, data management, and software setup</span>
+            <span class="module-desc">January 20 · What do I need to have ready?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-available">chapter ready</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
         <div class="module-body">
           <div class="file-group">
-            <div class="file-group-label">Slides</div>
-            <a href="08_cfa-part2/cfa_slides.html" class="file-link" target="_blank">
-              <span class="file-icon">📊</span>
-              <span class="file-name">Lecture Slides — CFA Part 2</span>
+            <p class="file-group-label">Read</p>
+            <a href="book/_book/chapters/chapter_statistical_foundations.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">Statistical Foundations and Data Management</span>
+              <span class="file-type">HTML</span>
+            </a>
+            <a href="book/_book/chapters/chapter_software_guide.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">Software Guide: choosing a program and setting up R</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
           <div class="file-group">
-            <div class="file-group-label">Guides</div>
-            <a href="08_cfa-part2/cfa_script.html" class="file-link" target="_blank">
-              <span class="file-icon">📄</span>
+            <p class="file-group-label">Data for Weekly 1</p>
+            <a href="book/data/anxiety_screener.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">anxiety_screener.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">02</span>
+          <span class="module-info">
+            <span class="module-title">Measurement, scores, and norms</span>
+            <span class="module-desc">January 27 · What are we doing when we measure?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-available">chapter ready</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read</p>
+            <a href="book/_book/chapters/chapter_philosophy.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">What Are We Doing When We Measure?</span>
+              <span class="file-type">HTML</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 2</p>
+            <a href="book/data/anxiety_screener.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">anxiety_screener.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">03</span>
+          <span class="module-info">
+            <span class="module-title">Classical test theory</span>
+            <span class="module-desc">February 3 · What is a true score, and what counts as error?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-available">chapter ready</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read</p>
+            <a href="book/_book/chapters/chapter_ctt_latent_variables.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">What Is Behind a Score?</span>
+              <span class="file-type">HTML</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 3</p>
+            <a href="book/data/curmudgeon_testretest.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">curmudgeon_testretest.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">04</span>
+          <span class="module-info">
+            <span class="module-title">Reliability in practice</span>
+            <span class="module-desc">February 10 · Consistent across what: items, raters, or occasions?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read for now</p>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/reliability.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Reliability (second half)</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 4</p>
+            <a href="book/data/curmudgeon_internal_consistency.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">curmudgeon_internal_consistency.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+            <a href="book/data/curmudgeon_interrater.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">curmudgeon_interrater.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+            <a href="book/data/curmudgeon_testretest.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">curmudgeon_testretest.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">05</span>
+          <span class="module-info">
+            <span class="module-title">Validity as argument</span>
+            <span class="module-desc">February 17 · What interpretation and use does the evidence support?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read for now</p>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Validity</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <p class="module-note">There is no weekly assignment. Stage 1 of the Test Review is due this week.</p>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">06</span>
+          <span class="module-info">
+            <span class="module-title">Midterm exam (online)</span>
+            <span class="module-desc">February 24 · Covers Weeks 1 to 5</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-exam">exam</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <p class="module-note">Class does not meet. The study guide is posted by February 17.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3 class="unit-title"><span>Unit 2</span> Models that connect items to attributes</h3>
+    <div class="module-list">
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">07</span>
+          <span class="module-info">
+            <span class="module-title">Exploratory factor analysis</span>
+            <span class="module-desc">March 3 · How many things do these items measure?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read for now</p>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Factor Analysis and Principal Component Analysis (exploratory sections)</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 5</p>
+            <a href="book/data/academic_stress_efa.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">academic_stress_efa.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <p class="break-row">March 10: spring break, no class</p>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">08</span>
+          <span class="module-info">
+            <span class="module-title">Confirmatory factor analysis, part 1</span>
+            <span class="module-desc">March 17 · Can I write my theory down as a model?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read for now</p>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Factor Analysis and Principal Component Analysis (confirmatory sections)</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Guide</p>
+            <a href="08_cfa-part2/cfa_script.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📄</span>
               <span class="file-name">CFA Script Reference</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
-        </div>
-      </div>
-
-      <!-- 09 Bias / DIF -->
-      <div class="module-item" data-module="09">
-        <div class="module-header">
-          <div class="module-num">09</div>
-          <div class="module-info">
-            <div class="module-title">Test Bias, Fairness, &amp; Differential Item Functioning</div>
-            <div class="module-desc">Bias taxonomy, impact vs. bias, Mantel–Haenszel, logistic regression DIF, predictive bias</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-available">available</span>
-            <span class="chevron">▼</span>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 6</p>
+            <a href="book/data/academic_stress_cfa.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">academic_stress_cfa.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
           </div>
         </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">09</span>
+          <span class="module-info">
+            <span class="module-title">Confirmatory factor analysis, part 2, and invariance</span>
+            <span class="module-desc">March 24 · Does the model fit, and does it hold across groups?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
         <div class="module-body">
           <div class="file-group">
-            <div class="file-group-label">Slides</div>
-            <a href="09_bias-fairness-dif/module09_slides.html" class="file-link" target="_blank">
-              <span class="file-icon">📊</span>
-              <span class="file-name">Lecture Slides — Test Bias, Fairness, and DIF</span>
+            <p class="file-group-label">Read for now</p>
+            <a href="08_cfa-part2/cfa_slides.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📊</span>
+              <span class="file-name">Lecture slides: CFA, part 2</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
           <div class="file-group">
-            <div class="file-group-label">Data</div>
+            <p class="file-group-label">Data for Weekly 7</p>
+            <a href="book/data/academic_stress_cfa.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">academic_stress_cfa.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">10</span>
+          <span class="module-info">
+            <span class="module-title">Scale development and item analysis</span>
+            <span class="module-desc">March 31 · How are good items built and chosen?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read for now</p>
+            <a href="https://doi.org/10.3389/fpubh.2018.00149" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Boateng et al. (2018): Best practices for developing and validating scales</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Slides</p>
+            <a href="11_scale-development/module11_slides.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📊</span>
+              <span class="file-name">Lecture slides: Building a measure from scratch</span>
+              <span class="file-type">HTML</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 8</p>
+            <a href="book/data/methods_quiz.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">methods_quiz.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">11</span>
+          <span class="module-info">
+            <span class="module-title">Item response theory</span>
+            <span class="module-desc">April 7 · For whom does each item work best?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-soon">chapter coming</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read for now</p>
+            <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/item-response-theory.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">🔗</span>
+              <span class="file-name">Petersen: Item Response Theory</span>
+              <span class="file-type">WEB</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Slides</p>
+            <a href="13_irt/module13_slides.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📊</span>
+              <span class="file-name">Lecture slides: Item response theory</span>
+              <span class="file-type">HTML</span>
+            </a>
+          </div>
+          <p class="module-note">Weekly 9 prints the results for you, so there is no data file.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3 class="unit-title"><span>Unit 3</span> Using scores fairly and well</h3>
+    <div class="module-list">
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">12</span>
+          <span class="module-info">
+            <span class="module-title">Bias, fairness, and differential item functioning</span>
+            <span class="module-desc">April 14 · Do scores mean the same thing for everyone?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-available">chapter ready</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <div class="file-group">
+            <p class="file-group-label">Read</p>
+            <a href="book/_book/chapters/chapter_bias_fairness.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">Do Scores Mean the Same for Everyone?</span>
+              <span class="file-type">HTML</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Slides</p>
+            <a href="09_bias-fairness-dif/module09_slides.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📊</span>
+              <span class="file-name">Lecture slides: Test bias, fairness, and DIF</span>
+              <span class="file-type">HTML</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Data for Weekly 10</p>
+            <a href="book/data/reading_dif.csv" class="file-link" download>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">reading_dif.csv</span>
+              <span class="file-type">CSV</span>
+            </a>
+          </div>
+          <div class="file-group">
+            <p class="file-group-label">Chapter example data</p>
             <a href="09_bias-fairness-dif/data/lab9_dif_data.csv" class="file-link" download>
-              <span class="file-icon">📥</span>
-              <span class="file-name">Lab 9 DIF Dataset</span>
-              <span class="file-type">CSV ↓</span>
-            </a>
-          </div>
-          <div class="file-group">
-            <div class="file-group-label">Chapter</div>
-            <a href="book/_book/chapters/chapter_bias_fairness.html" class="file-link" target="_blank">
-              <span class="file-icon">📖</span>
-              <span class="file-name">Chapter — Do Scores Mean the Same for Everyone?</span>
-              <span class="file-type">HTML</span>
+              <span class="file-icon" aria-hidden="true">📥</span>
+              <span class="file-name">lab9_dif_data.csv</span>
+              <span class="file-type">CSV</span>
             </a>
           </div>
         </div>
-      </div>
-
-      <!-- 10 Diagnostic Accuracy -->
-      <div class="module-item" data-module="10">
-        <div class="module-header">
-          <div class="module-num">10</div>
-          <div class="module-info">
-            <div class="module-title">Diagnostic Accuracy &amp; ROC Analysis</div>
-            <div class="module-desc">Sensitivity, specificity, PPV, NPV, likelihood ratios, ROC curves, AUC, cut-score selection</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-available">available</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">13</span>
+          <span class="module-info">
+            <span class="module-title">Diagnostic accuracy</span>
+            <span class="module-desc">April 21 · Do scores lead to correct decisions?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-available">chapter ready</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
         <div class="module-body">
           <div class="file-group">
-            <div class="file-group-label">Slides</div>
-            <a href="10_diagnostic-accuracy/module10_slides.html" class="file-link" target="_blank">
-              <span class="file-icon">📊</span>
-              <span class="file-name">Lecture Slides — Diagnostic Accuracy &amp; ROC Analysis</span>
+            <p class="file-group-label">Read</p>
+            <a href="book/_book/chapters/chapter_diagnostic_accuracy.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">Does the Test Actually Classify People Correctly?</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
           <div class="file-group">
-            <div class="file-group-label">Chapter</div>
-            <a href="book/_book/chapters/chapter_diagnostic_accuracy.html" class="file-link" target="_blank">
-              <span class="file-icon">📖</span>
-              <span class="file-name">Chapter — Does the Test Actually Classify People Correctly?</span>
+            <p class="file-group-label">Slides</p>
+            <a href="10_diagnostic-accuracy/module10_slides.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📊</span>
+              <span class="file-name">Lecture slides: Diagnostic accuracy and ROC analysis</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
+          <p class="module-note">The data file for Weekly 11 is in Canvas.</p>
         </div>
-      </div>
-
-      <!-- 11 Scale Development -->
-      <div class="module-item" data-module="11">
-        <div class="module-header">
-          <div class="module-num">11</div>
-          <div class="module-info">
-            <div class="module-title">Scale Development</div>
-            <div class="module-desc">Construct definition, blueprinting, item writing, content validity, CVR/CVI, cognitive interviewing, item analysis, structural validation</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-available">available</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
+      </details>
+      <details class="module-item">
+        <summary class="module-header">
+          <span class="module-num">14</span>
+          <span class="module-info">
+            <span class="module-title">Test evaluation and integration</span>
+            <span class="module-desc">April 28 · Is this test good enough for this use?</span>
+          </span>
+          <span class="module-toggle">
+            <span class="badge badge-available">chapter ready</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </span>
+        </summary>
         <div class="module-body">
           <div class="file-group">
-            <div class="file-group-label">Slides</div>
-            <a href="11_scale-development/module11_slides.html" class="file-link" target="_blank">
-              <span class="file-icon">📊</span>
-              <span class="file-name">Lecture Slides — Building a Measure from Scratch</span>
-              <span class="file-type">HTML</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 12 Questionable Measurement Practices & Test Evaluation -->
-      <div class="module-item" data-module="12">
-        <div class="module-header">
-          <div class="module-num">12</div>
-          <div class="module-info">
-            <div class="module-title">Questionable Measurement Practices &amp; Test Evaluation</div>
-            <div class="module-desc">Common measurement problems, factor analysis misuse, Flake &amp; Fried framework, Buros review standards, comprehensive test evaluation</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-available">available</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body">
-          <div class="file-group">
-            <div class="file-group-label">Slides</div>
-            <a href="12_qmp-test-evaluation/module12_slides.html" class="file-link" target="_blank">
-              <span class="file-icon">📊</span>
-              <span class="file-name">Lecture Slides — Questionable Measurement Practices &amp; Test Evaluation</span>
+            <p class="file-group-label">Read</p>
+            <a href="book/_book/chapters/chapter_qmp_test_evaluation.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📖</span>
+              <span class="file-name">Was This Measure Worth Using?</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
           <div class="file-group">
-            <div class="file-group-label">Chapter</div>
-            <a href="book/_book/chapters/chapter_qmp_test_evaluation.html" class="file-link" target="_blank">
-              <span class="file-icon">📖</span>
-              <span class="file-name">Chapter — Was This Measure Worth Using?</span>
+            <p class="file-group-label">Slides</p>
+            <a href="12_qmp-test-evaluation/module12_slides.html" class="file-link" target="_blank" rel="noopener">
+              <span class="file-icon" aria-hidden="true">📊</span>
+              <span class="file-name">Lecture slides: Questionable measurement practices and test evaluation</span>
               <span class="file-type">HTML</span>
             </a>
           </div>
         </div>
-      </div>
-
-      <!-- 13 IRT -->
-      <div class="module-item" data-module="13">
-        <div class="module-header">
-          <div class="module-num">13</div>
-          <div class="module-info">
-            <div class="module-title">Item Response Theory</div>
-            <div class="module-desc">CTT vs. IRT, item characteristic curves, item parameters, model families, test information, polytomous models, IRT-based DIF</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-available">available</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body">
-          <div class="file-group">
-            <div class="file-group-label">Slides</div>
-            <a href="13_irt/module13_slides.html" class="file-link" target="_blank">
-              <span class="file-icon">📊</span>
-              <span class="file-name">Lecture Slides — Item Response Theory</span>
-              <span class="file-type">HTML</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 14 Course Integration & Review -->
-      <div class="module-item special" data-module="14">
-        <div class="module-header">
-          <div class="module-num">14</div>
-          <div class="module-info">
-            <div class="module-title">Course Integration &amp; Review</div>
-            <div class="module-desc">Synthesizing course concepts, test review presentations, professional development</div>
-          </div>
-          <div class="module-toggle">
-            <span class="badge badge-soon">coming soon</span>
-            <span class="chevron">▼</span>
-          </div>
-        </div>
-        <div class="module-body empty">No materials available yet.</div>
-      </div>
-
-    </div><!-- /module-list -->
+      </details>
+    </div>
   </section>
 
   <!-- ── Reference resources ───────────────────────────────────── -->
@@ -683,22 +860,22 @@
       <a href="https://www.testingstandards.net/open-access-files.html" target="_blank" class="resource-card">
         <div class="resource-icon">📖</div>
         <div class="resource-title">Standards for Educational and Psychological Testing</div>
-        <div class="resource-desc">AERA/APA/NCME (2014) — primary course text, open access</div>
+        <div class="resource-desc">AERA/APA/NCME (2014). Core course text, open access</div>
       </a>
-      <a href="https://quantitudepod.org/" target="_blank" class="resource-card">
+      <a href="https://quantitude.org/" target="_blank" class="resource-card">
         <div class="resource-icon">🎙️</div>
         <div class="resource-title">Quantitude Podcast</div>
-        <div class="resource-desc">Curran &amp; Hancock — supplementary listening on quantitative methods</div>
+        <div class="resource-desc">Curran &amp; Hancock. Supplementary listening on quantitative methods</div>
       </a>
       <a href="https://bookdown.org/sz_psyc490/r4psychometics/" target="_blank" class="resource-card">
         <div class="resource-icon">💻</div>
         <div class="resource-title">R Programming for Psychometrics</div>
-        <div class="resource-desc">Zhang &amp; Kwon — open access R reference for course software</div>
+        <div class="resource-desc">Zhang &amp; Kwon. Open access R reference for course software</div>
       </a>
       <a href="https://buros.org/reviewers-guide-mental-measurements-yearbook-series" target="_blank" class="resource-card">
         <div class="resource-icon">📋</div>
         <div class="resource-title">Buros Reviewer's Guide</div>
-        <div class="resource-desc">Standards and criteria for test evaluation — used in the Test Review assignment</div>
+        <div class="resource-desc">Standards and criteria for test evaluation, used in the Test Review assignment</div>
       </a>
     </div>
   </section>
@@ -719,20 +896,6 @@
   </div>
 </footer>
 
-<script>
-  document.querySelectorAll('.module-header').forEach(function(header) {
-    header.addEventListener('click', function() {
-      var item = this.closest('.module-item');
-      var isOpen = item.classList.contains('open');
-      document.querySelectorAll('.module-item.open').forEach(function(el) {
-        el.classList.remove('open');
-      });
-      if (!isOpen) {
-        item.classList.add('open');
-      }
-    });
-  });
-</script>
 
 </body>
 </html>

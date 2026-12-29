@@ -4,7 +4,7 @@ Supplementary slides, simulated datasets, and reference guides organized by cour
 
 ## Contents
 
-Materials are organized in numbered module folders at the repository root (e.g., `09_bias-fairness-dif/`), matching the module numbers on the landing page. The companion resource lives in `book/`, which is a Quarto book project. Each module folder contains rendered lecture slides, simulated datasets with codebooks, and supplementary guides where relevant.
+Materials are organized in numbered module folders at the repository root (e.g., `09_bias-fairness-dif/`). The landing page lists them by week of the semester, so the week numbers and folder numbers do not match. The companion resource lives in `book/`, which is a Quarto book project. Each module folder contains rendered lecture slides, simulated datasets with codebooks, and supplementary guides where relevant.
 
 ## Usage
 
