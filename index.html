@@ -184,7 +184,8 @@
     font-weight: 500;
   }
   .badge-available { background: #e2efda; color: #2d6235; border: 1px solid #b8d9ae; }
-  .badge-soon      { background: var(--stone); color: #5f5f5f; border: 1px solid var(--rule); }
+  .badge-petersen  { background: var(--blue-lt); color: var(--navy); border: 1px solid #b9c6e2; }
+  .badge-other     { background: white; color: var(--navy-mid); border: 1px solid #c9c2b6; }
 
   .chevron {
     font-size: 0.7em;
@@ -271,9 +272,10 @@
   .module-note { font-size: 0.82em; color: var(--muted); padding: 2px 10px; }
   .start-card {
     display: block; background: var(--navy-mid); border-radius: 6px;
-    padding: 18px 20px; margin-bottom: 10px; text-decoration: none;
+    padding: 18px 20px; text-decoration: none;
     transition: background 0.15s;
   }
+  .wide-card { grid-column: 1 / -1; }
   .start-card:hover { background: var(--navy); }
   .start-card .resource-title { display: block; color: white; font-size: 1.02em; }
   .start-card .resource-desc { display: block; color: rgba(255,255,255,0.85); font-size: 0.82em; }
@@ -342,13 +344,14 @@
       <div class="meta-item"><strong>Instructor</strong>&nbsp; Ryan Farmer, PhD</div>
       <div class="meta-item"><strong>Semester</strong>&nbsp; Spring 2027</div>
       <div class="meta-item"><strong>Schedule</strong>&nbsp; Wednesdays 9:00 a.m. – 12:00 p.m.</div>
+      <div class="meta-item"><strong>Updated on</strong>&nbsp; <span id="updated">December 29, 2026</span></div>
     </div>
   </div>
 </header>
 
 <div class="notice">
   <div class="notice-inner">
-    Click a week to see its materials. When a chapter is ready, read it. If it is not ready by the Wednesday before class, read what is listed in its place. The full reading list and due dates are in the syllabus.
+    Click a week to see its reading, slides, and data. The label shows where that week's main reading comes from. The full reading list and due dates are in the syllabus.
   </div>
 </div>
 
@@ -356,19 +359,19 @@
 
   <section class="resources-section">
     <p class="section-label">Start here</p>
-    <h2 class="section-title">The Course Resource</h2>
-    <a href="book/_book/index.html" target="_blank" rel="noopener" class="start-card">
-      <span class="resource-title">Read the course resource</span>
-      <span class="resource-desc">All of the chapters in one place, with a menu and search. New chapters are added during the semester.</span>
-    </a>
+    <h2 class="section-title">Core Reading</h2>
     <div class="resource-grid">
-      <a href="book/_book/chapters/chapter_software_guide.html" target="_blank" rel="noopener" class="resource-card">
+      <a href="book/_book/index.html" target="_blank" rel="noopener" class="start-card">
+        <span class="resource-title">The course resource</span>
+        <span class="resource-desc">Chapters written for this course, in one place, with a menu and search. More chapters may be added later.</span>
+      </a>
+      <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/" target="_blank" rel="noopener" class="start-card">
+        <span class="resource-title">Petersen: Principles of Psychological Assessment</span>
+        <span class="resource-desc">An excellent, free online textbook with worked examples in R. It is the main reading for several weeks.</span>
+      </a>
+      <a href="book/_book/chapters/chapter_software_guide.html" target="_blank" rel="noopener" class="resource-card wide-card">
         <div class="resource-title">Software Guide</div>
         <div class="resource-desc">Which program can run each assignment, how to set up R, and R code for every weekly</div>
-      </a>
-      <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/" target="_blank" rel="noopener" class="resource-card">
-        <div class="resource-title">Petersen: Principles of Psychological Assessment</div>
-        <div class="resource-desc">A free online textbook. We use it alongside the course resource.</div>
       </a>
     </div>
   </section>
@@ -387,7 +390,7 @@
             <span class="module-desc">January 20 · What do I need to have ready?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-available">chapter ready</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -423,7 +426,7 @@
             <span class="module-desc">January 27 · What are we doing when we measure?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-available">chapter ready</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -454,7 +457,7 @@
             <span class="module-desc">February 3 · What is a true score, and what counts as error?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-available">chapter ready</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -485,13 +488,13 @@
             <span class="module-desc">February 10 · Consistent across what: items, raters, or occasions?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-petersen">Petersen</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/reliability.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Petersen: Reliability (second half)</span>
@@ -526,13 +529,13 @@
             <span class="module-desc">February 17 · What interpretation and use does the evidence support?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-petersen">Petersen</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Petersen: Validity</span>
@@ -570,13 +573,13 @@
             <span class="module-desc">March 3 · How many things do these items measure?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-petersen">Petersen</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Petersen: Factor Analysis and Principal Component Analysis (exploratory sections)</span>
@@ -602,13 +605,13 @@
             <span class="module-desc">March 17 · Can I write my theory down as a model?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-petersen">Petersen</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Petersen: Factor Analysis and Principal Component Analysis (confirmatory sections)</span>
@@ -641,13 +644,13 @@
             <span class="module-desc">March 24 · Does the model fit, and does it hold across groups?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-other">slides</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="08_cfa-part2/cfa_slides.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">📊</span>
               <span class="file-name">Lecture slides: CFA, part 2</span>
@@ -672,13 +675,13 @@
             <span class="module-desc">March 31 · How are good items built and chosen?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-other">article</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="https://doi.org/10.3389/fpubh.2018.00149" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Boateng et al. (2018): Best practices for developing and validating scales</span>
@@ -711,13 +714,13 @@
             <span class="module-desc">April 7 · For whom does each item work best?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-soon">chapter coming</span>
+            <span class="badge badge-petersen">Petersen</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
         <div class="module-body">
           <div class="file-group">
-            <p class="file-group-label">Read for now</p>
+            <p class="file-group-label">Read</p>
             <a href="https://isaactpetersen.github.io/Principles-Psychological-Assessment/item-response-theory.html" class="file-link" target="_blank" rel="noopener">
               <span class="file-icon" aria-hidden="true">🔗</span>
               <span class="file-name">Petersen: Item Response Theory</span>
@@ -747,7 +750,7 @@
             <span class="module-desc">April 14 · Do scores mean the same thing for everyone?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-available">chapter ready</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -794,7 +797,7 @@
             <span class="module-desc">April 21 · Do scores lead to correct decisions?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-available">chapter ready</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -826,7 +829,7 @@
             <span class="module-desc">April 28 · Is this test good enough for this use?</span>
           </span>
           <span class="module-toggle">
-            <span class="badge badge-available">chapter ready</span>
+            <span class="badge badge-available">course resource</span>
             <span class="chevron" aria-hidden="true">▼</span>
           </span>
         </summary>
@@ -896,6 +899,18 @@
   </div>
 </footer>
 
+
+<script>
+  // Shows when this page was last published, so the date never has to be typed in.
+  // If the server gives no date, the browser reports "now"; the typed date above stays instead.
+  (function () {
+    var published = new Date(document.lastModified);
+    if (!isNaN(published) && Date.now() - published.getTime() > 10000) {
+      document.getElementById('updated').textContent = published.toLocaleString('en-US',
+        { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    }
+  })();
+</script>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Item Response Theory {#sec-irt}
 
-This chapter is in development. Until it is posted, read [Item Response Theory](https://isaactpetersen.github.io/Principles-Psychological-Assessment/item-response-theory.html) in Petersen's *Principles of Psychological Assessment*.
+The main reading for this topic is [Item Response Theory](https://isaactpetersen.github.io/Principles-Psychological-Assessment/item-response-theory.html) in Petersen's *Principles of Psychological Assessment*. More material may be added here later.
 
 ::: {.callout-tip}
 ## Weekly assignment

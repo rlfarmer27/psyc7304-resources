@@ -1,6 +1,6 @@
 # Confirmatory Factor Analysis: Part 1 {#sec-cfa-part1}
 
-This chapter is in development. Until it is posted, read [Factor Analysis and Principal Component Analysis](https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html) (confirmatory sections) in Petersen's *Principles of Psychological Assessment*.
+The main reading for this topic is [Factor Analysis and Principal Component Analysis](https://isaactpetersen.github.io/Principles-Psychological-Assessment/factor-analysis-pca.html) (confirmatory sections) in Petersen's *Principles of Psychological Assessment*. More material may be added here later.
 
 ::: {.callout-tip}
 ## Weekly assignment

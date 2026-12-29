@@ -570,7 +570,7 @@
     "href": "chapters/chapter_validity.html",
     "title": "5  Validity",
     "section": "",
-    "text": "This chapter is in development. Until it is posted, read Validity in Petersen’s Principles of Psychological Assessment.\n\n\n\n\n\n\nTest Review, Stage 1\n\n\n\nThere is no weekly assignment with this chapter. Use it to write the interpretation and the use of scores that you will evaluate in your Test Review.",
+    "text": "The main reading for this topic is Validity in Petersen’s Principles of Psychological Assessment. More material may be added here later.\n\n\n\n\n\n\nTest Review, Stage 1\n\n\n\nThere is no weekly assignment with this chapter. Use it to write the interpretation and the use of scores that you will evaluate in your Test Review.",
     "crumbs": [
       "Scores and What They Mean",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Validity</span>"
@@ -581,7 +581,7 @@
     "href": "chapters/chapter_efa.html",
     "title": "6  Exploratory Factor Analysis",
     "section": "",
-    "text": "This chapter is in development. Until it is posted, read Factor Analysis and Principal Component Analysis (exploratory sections) in Petersen’s Principles of Psychological Assessment.\n\n\n\n\n\n\nWeekly assignment\n\n\n\nWeekly 5 goes with this chapter. It asks how many attributes explain the answers to 15 items. Data: academic_stress_efa.csv. You can use any program. Section A.5 has the R code.",
+    "text": "The main reading for this topic is Factor Analysis and Principal Component Analysis (exploratory sections) in Petersen’s Principles of Psychological Assessment. More material may be added here later.\n\n\n\n\n\n\nWeekly assignment\n\n\n\nWeekly 5 goes with this chapter. It asks how many attributes explain the answers to 15 items. Data: academic_stress_efa.csv. You can use any program. Section A.5 has the R code.",
     "crumbs": [
       "Models That Connect Items to Attributes",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Exploratory Factor Analysis</span>"
@@ -592,7 +592,7 @@
     "href": "chapters/chapter_cfa_part1.html",
     "title": "7  Confirmatory Factor Analysis: Part 1",
     "section": "",
-    "text": "This chapter is in development. Until it is posted, read Factor Analysis and Principal Component Analysis (confirmatory sections) in Petersen’s Principles of Psychological Assessment.\n\n\n\n\n\n\nWeekly assignment\n\n\n\nWeekly 6 goes with this chapter. It states the model suggested by Weekly 5 and estimates it in a new sample. Data: academic_stress_cfa.csv. SPSS (without Amos) and FACTOR cannot run it. You can use any program. Section A.5 has the R code.",
+    "text": "The main reading for this topic is Factor Analysis and Principal Component Analysis (confirmatory sections) in Petersen’s Principles of Psychological Assessment. More material may be added here later.\n\n\n\n\n\n\nWeekly assignment\n\n\n\nWeekly 6 goes with this chapter. It states the model suggested by Weekly 5 and estimates it in a new sample. Data: academic_stress_cfa.csv. SPSS (without Amos) and FACTOR cannot run it. You can use any program. Section A.5 has the R code.",
     "crumbs": [
       "Models That Connect Items to Attributes",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Confirmatory Factor Analysis: Part 1</span>"
@@ -625,7 +625,7 @@
     "href": "chapters/chapter_irt.html",
     "title": "10  Item Response Theory",
     "section": "",
-    "text": "This chapter is in development. Until it is posted, read Item Response Theory in Petersen’s Principles of Psychological Assessment.\n\n\n\n\n\n\nWeekly assignment\n\n\n\nWeekly 9 goes with this chapter. The results are printed in the assignment, so no software is needed. Section A.5 has the R code if you want to run the model yourself.",
+    "text": "The main reading for this topic is Item Response Theory in Petersen’s Principles of Psychological Assessment. More material may be added here later.\n\n\n\n\n\n\nWeekly assignment\n\n\n\nWeekly 9 goes with this chapter. The results are printed in the assignment, so no software is needed. Section A.5 has the R code if you want to run the model yourself.",
     "crumbs": [
       "Models That Connect Items to Attributes",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Item Response Theory</span>"

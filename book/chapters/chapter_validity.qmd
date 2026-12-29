@@ -1,6 +1,6 @@
 # Validity {#sec-validity}
 
-This chapter is in development. Until it is posted, read [Validity](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html) in Petersen's *Principles of Psychological Assessment*.
+The main reading for this topic is [Validity](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html) in Petersen's *Principles of Psychological Assessment*. More material may be added here later.
 
 ::: {.callout-tip}
 ## Test Review, Stage 1

@@ -23,3 +23,6 @@ spring2027/
 # renv was started here but has no lockfile, so keep it local
 .Rprofile
 renv/
+
+# Copyrighted articles and working files
+temp/
