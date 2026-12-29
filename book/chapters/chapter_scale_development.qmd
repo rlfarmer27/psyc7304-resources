@@ -1,3 +1,9 @@
-# Scale Development
+# Scale Development {#sec-scale-development}
 
-This chapter is in development.
+This chapter is in development. Until it is posted, use the scale development slides on the [course resources page](https://rlfarmer27.github.io/psyc7304-resources/).
+
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 8** goes with this chapter. You will review draft items with a group, then run an item analysis of a quiz. Data: [methods_quiz.csv](../data/methods_quiz.csv). You can use any program. @sec-weekly-code has the R code.
+:::

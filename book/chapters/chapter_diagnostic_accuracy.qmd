@@ -1066,6 +1066,12 @@ For the Test Review assignment, the questions this chapter equips you to ask inc
 
 ------------------------------------------------------------------------
 
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 11** goes with this chapter. It uses the data from Youngstrom (2014), which are posted on Canvas. You can use any program. @sec-weekly-code has the R code.
+:::
+
 ## Summary
 
 This chapter addressed whether psychological assessment instruments actually classify people correctly, a question distinct from, and not answered by, reliability coefficients, factor structure, or correlational validity evidence.

@@ -1,3 +1,9 @@
 # Validity {#sec-validity}
 
-This chapter is in development.
+This chapter is in development. Until it is posted, read [Validity](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html) in Petersen's *Principles of Psychological Assessment*.
+
+::: {.callout-tip}
+## Test Review, Stage 1
+
+There is no weekly assignment with this chapter. Use it to write the interpretation and the use of scores that you will evaluate in your Test Review.
+:::

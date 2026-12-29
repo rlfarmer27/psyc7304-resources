@@ -6,11 +6,11 @@
 ##   N = 400 (200 reference, 200 focal)
 ##   15 items
 ##   Items with DIF:
-##     Item 3  — Class B uniform DIF, favors reference (Δ ≈ +1.2)
-##     Item 7  — Class C uniform DIF, favors reference (Δ ≈ +1.9)
-##     Item 10 — Class C uniform DIF, favors focal (Δ ≈ −1.6)
+##     Item 3  — Class B uniform DIF, favors reference (Δ ≈ −1.2)
+##     Item 7  — Class C uniform DIF, favors reference (Δ ≈ −1.9)
+##     Item 10 — Class C uniform DIF, favors focal (Δ ≈ +1.6)
 ##     Item 12 — Non-uniform DIF (crossing interaction)
-##     Item 13 — Class B uniform DIF, favors focal (Δ ≈ −1.1)
+##     Item 13 — Class B uniform DIF, favors focal (Δ ≈ +1.1)
 
 set.seed(2024)
 

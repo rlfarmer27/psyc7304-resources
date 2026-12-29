@@ -1,3 +1,9 @@
 # Item Response Theory {#sec-irt}
 
-This chapter is in development.
+This chapter is in development. Until it is posted, read [Item Response Theory](https://isaactpetersen.github.io/Principles-Psychological-Assessment/item-response-theory.html) in Petersen's *Principles of Psychological Assessment*.
+
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 9** goes with this chapter. The results are printed in the assignment, so no software is needed. @sec-weekly-code has the R code if you want to run the model yourself.
+:::

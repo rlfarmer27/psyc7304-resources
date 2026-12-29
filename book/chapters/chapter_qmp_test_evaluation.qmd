@@ -74,7 +74,7 @@ qmp_tbl <- tibble(
     "Failing to report reliability for the current sample",
     "Ignoring measurement invariance before comparing groups or time points",
     "Accepting poor CFA model fit without acknowledgment",
-    "Using sum scores when the measurement model does not support them"
+    "Using a total without checking that one score fits the use"
   ),
   `Why it matters` = c(
     "Borrowed psychometric evidence does not transfer automatically across populations or purposes",
@@ -86,7 +86,7 @@ qmp_tbl <- tibble(
     "Reliability is a property of scores in a specific sample, not of the test in the abstract",
     "Group comparisons and change scores assume the construct is measured equivalently; that assumption is testable",
     "Poor fit means the model does not adequately represent the data; claiming adequacy without evidence is misrepresentation",
-    "Sum scores require essentially parallel items or demonstrated unidimensionality; they are not a default"
+    "A total can hide different response patterns, and the mix of items sets how much each area can count"
   )
 )
 

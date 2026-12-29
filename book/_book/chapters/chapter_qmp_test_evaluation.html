@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Was This Measure Worth Using? – Measurement Theory and Psychometrics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../chapters/chapter_diagnostic_accuracy.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-aef44f99328e2dad432e5e8a4158942f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b5cbca4dbdd3803eb25bc03faa5f3c3b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter_bias_fairness.html">Using Scores Fairly and Well</a></li><li class="breadcrumb-item"><a href="../chapters/chapter_qmp_test_evaluation.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Was This Measure Worth Using?</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Measurement Theory and Psychometrics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/rlfarmer27/psyc7304-resources/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Scores and What They Mean</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_philosophy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Are We Doing When We Measure?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_statistical_foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Statistical Foundations and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_ctt_latent_variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">What Is Behind a Score?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_validity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validity</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Models That Connect Items to Attributes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_efa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Exploratory Factor Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_cfa_part1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Confirmatory Factor Analysis: Part 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_cfa_part2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Confirmatory Factor Analysis: Part 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_scale_development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Scale Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_irt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Item Response Theory</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Using Scores Fairly and Well</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_bias_fairness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Do Scores Mean the Same for Everyone?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_diagnostic_accuracy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Does the Test Actually Classify People Correctly?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_qmp_test_evaluation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Was This Measure Worth Using?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter_software_guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Software Guide</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#why-measurement-deserves-scrutiny" id="toc-why-measurement-deserves-scrutiny" class="nav-link active" data-scroll-target="#why-measurement-deserves-scrutiny"><span class="header-section-number">13.1</span> Why Measurement Deserves Scrutiny</a></li>
+  <li><a href="#part-1-questionable-measurement-practices" id="toc-part-1-questionable-measurement-practices" class="nav-link" data-scroll-target="#part-1-questionable-measurement-practices"><span class="header-section-number">13.2</span> Part 1: Questionable Measurement Practices</a>
+  <ul class="collapse">
+  <li><a href="#what-are-qmps-and-why-do-they-matter" id="toc-what-are-qmps-and-why-do-they-matter" class="nav-link" data-scroll-target="#what-are-qmps-and-why-do-they-matter">What Are QMPs and Why Do They Matter?</a></li>
+  <li><a href="#the-empirical-record" id="toc-the-empirical-record" class="nav-link" data-scroll-target="#the-empirical-record">The Empirical Record</a></li>
+  <li><a href="#common-qmps" id="toc-common-qmps" class="nav-link" data-scroll-target="#common-qmps">Common QMPs</a></li>
+  <li><a href="#avoiding-qmps-the-six-questions" id="toc-avoiding-qmps-the-six-questions" class="nav-link" data-scroll-target="#avoiding-qmps-the-six-questions">Avoiding QMPs: The Six Questions</a></li>
+  </ul></li>
+  <li><a href="#part-2-evaluating-tests-for-research-and-clinical-use" id="toc-part-2-evaluating-tests-for-research-and-clinical-use" class="nav-link" data-scroll-target="#part-2-evaluating-tests-for-research-and-clinical-use"><span class="header-section-number">13.3</span> Part 2: Evaluating Tests for Research and Clinical Use</a>
+  <ul class="collapse">
+  <li><a href="#purpose-shapes-criteria" id="toc-purpose-shapes-criteria" class="nav-link" data-scroll-target="#purpose-shapes-criteria">Purpose Shapes Criteria</a></li>
+  <li><a href="#what-good-enough-means" id="toc-what-good-enough-means" class="nav-link" data-scroll-target="#what-good-enough-means">What “Good Enough” Means</a></li>
+  <li><a href="#commercial-tests-and-research-scales-what-changes-what-does-not" id="toc-commercial-tests-and-research-scales-what-changes-what-does-not" class="nav-link" data-scroll-target="#commercial-tests-and-research-scales-what-changes-what-does-not">Commercial Tests and Research Scales: What Changes, What Does Not</a></li>
+  <li><a href="#where-to-look-review-resources-and-frameworks" id="toc-where-to-look-review-resources-and-frameworks" class="nav-link" data-scroll-target="#where-to-look-review-resources-and-frameworks">Where to Look: Review Resources and Frameworks</a></li>
+  <li><a href="#what-to-evaluate-five-domains" id="toc-what-to-evaluate-five-domains" class="nav-link" data-scroll-target="#what-to-evaluate-five-domains">What to Evaluate: Five Domains</a></li>
+  <li><a href="#a-note-on-domain-6-diagnostic-accuracy-and-clinical-utility" id="toc-a-note-on-domain-6-diagnostic-accuracy-and-clinical-utility" class="nav-link" data-scroll-target="#a-note-on-domain-6-diagnostic-accuracy-and-clinical-utility">A Note on Domain 6: Diagnostic Accuracy and Clinical Utility</a></li>
+  </ul></li>
+  <li><a href="#part-3-test-review-rubric" id="toc-part-3-test-review-rubric" class="nav-link" data-scroll-target="#part-3-test-review-rubric"><span class="header-section-number">13.4</span> Part 3: Test Review Rubric</a>
+  <ul class="collapse">
+  <li><a href="#using-the-rubric" id="toc-using-the-rubric" class="nav-link" data-scroll-target="#using-the-rubric">Using the Rubric</a></li>
+  <li><a href="#applying-the-rubric-a-worked-example" id="toc-applying-the-rubric-a-worked-example" class="nav-link" data-scroll-target="#applying-the-rubric-a-worked-example">Applying the Rubric: A Worked Example</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">13.5</span> Conclusion</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">13.6</span> Further Reading</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/rlfarmer27/psyc7304-resources/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter_bias_fairness.html">Using Scores Fairly and Well</a></li><li class="breadcrumb-item"><a href="../chapters/chapter_qmp_test_evaluation.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Was This Measure Worth Using?</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-qmp-test-evaluation" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Was This Measure Worth Using?</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="questionable-measurement-practices-and-test-evaluation" class="level2 unnumbered unlisted">
+<h2 class="unnumbered unlisted anchored" data-anchor-id="questionable-measurement-practices-and-test-evaluation">Questionable Measurement Practices and Test Evaluation</h2>
+</section>
+<section id="why-measurement-deserves-scrutiny" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="why-measurement-deserves-scrutiny"><span class="header-section-number">13.1</span> Why Measurement Deserves Scrutiny</h2>
+<p>Every empirical claim in psychology rests on at least one act of measurement. Before you can test whether a treatment reduces anxiety, whether cognitive ability predicts job performance, or whether a child qualifies for services, you need scores that actually represent the constructs you intend to study. Statistics cannot repair a broken construct-to-score link. Large samples cannot either. Neither can pre-registration, open data, or any other methodological safeguard.</p>
+<p>This chapter has two goals. The first is to name the practices that undermine measurement validity, understand why they persist, and develop the habits of scrutiny that prevent them in your own work. The second is to build the practical skills for evaluating whether a specific measure is adequate for a specific purpose, whether that purpose is a dissertation study, a research collaboration, or clinical assessment of an individual client.</p>
+<p>By the end of this chapter you should be able to distinguish questionable measurement practices from ordinary researcher decisions; apply a structured framework for evaluating measurement transparency in published work; identify the criteria that matter most when selecting a measure for research versus clinical use; and use established review resources to locate and interpret psychometric evidence for a test of interest.</p>
+<hr>
+</section>
+<section id="part-1-questionable-measurement-practices" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="part-1-questionable-measurement-practices"><span class="header-section-number">13.2</span> Part 1: Questionable Measurement Practices</h2>
+<section id="what-are-qmps-and-why-do-they-matter" class="level3">
+<h3 class="anchored" data-anchor-id="what-are-qmps-and-why-do-they-matter">What Are QMPs and Why Do They Matter?</h3>
+<p>Flake and Fried (2020) define <strong>questionable measurement practices</strong> (QMPs) as decisions researchers make that raise doubts about the validity of the measures and, by extension, the validity of study conclusions. The label is intentional: QMPs occupy the same structural position in the measurement pipeline that questionable research practices (QRPs) occupy in the analysis pipeline. Both are often invisible in published reports, and both are frequently the product of convention and time pressure rather than deliberate misconduct.</p>
+<p>The core argument is that validity is about the relationship between a construct and the scores used to represent it. That relationship is not guaranteed by the name of a scale, how often it has been cited, or whether a previous study used it. It has to be established through evidence, in the population and context of intended use. QMPs are practices that skip, obscure, or misrepresent that evidence.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Neither rigorous research design, nor advanced statistics, nor large samples can correct false inferences produced by invalid measurement <span class="citation" data-cites="flake2020">(<a href="../references.html#ref-flake2020" role="doc-biblioref">Flake &amp; Fried, 2020</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="the-empirical-record" class="level3">
+<h3 class="anchored" data-anchor-id="the-empirical-record">The Empirical Record</h3>
+<p>The evidence on how common QMPs are is not reassuring. Flake, Pek, and Hehman (2017) audited 35 articles from a flagship social-personality journal and found that 40% of scales had no cited source, just one paper mentioned measurement invariance, and 61% of cited scales reported only reliability as prior psychometric evidence. Weidman, Steckler, and Tracy (2017) examined nearly 500 papers in an emotion research journal and found that 77% of studies used improvised scale construction and about 90% of measurement instances involved undisclosed modifications.</p>
+<p>The most striking evidence comes from Hussey and Hughes (2020), who evaluated 15 commonly used social-personality scales on four criteria: internal consistency, test-retest reliability, factor structure, and measurement invariance.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When judged on internal consistency alone, 88% of commonly used scales appeared adequate. When judged comprehensively across all four criteria, 4% did <span class="citation" data-cites="hussey2020">(<a href="../references.html#ref-hussey2020" role="doc-biblioref">Hussey &amp; Hughes, 2020</a>)</span>.</p>
+</div>
+</div>
+<p>That gap between what is reported and what is actually adequate is not a gap in statistical knowledge. It is a gap in measurement culture: a widespread norm of treating psychometric evidence as a methods-section formality. The consequences extend beyond individual studies. Shaw and colleagues (2020) found that 79% of item-based scales used across a large multi-site replication project were ad hoc, connecting measurement quality directly to replication failure.</p>
+<p>A single clinical example anchors the problem concretely. Fried (2017) catalogued items across seven commonly used depression scales and found they collectively operationalize 52 distinct symptoms, with item overlap between any two scales ranging from 0% to 52%. Studies that conclude “antidepressant X reduces depression” may be comparing outcomes measured against very different symptom profiles. Replication failure in that context is not surprising.</p>
+</section>
+<section id="common-qmps" class="level3">
+<h3 class="anchored" data-anchor-id="common-qmps">Common QMPs</h3>
+<p>The practices documented in the audit literature fall into three clusters. <a href="#tbl-qmps" class="quarto-xref">Table&nbsp;<span>13.1</span></a> summarizes them; each is worth understanding before you encounter them in the literature you review or commit them inadvertently in your own work.</p>
+<div class="cell">
+<div id="tbl-qmps" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-qmps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.1: Common questionable measurement practices organized by cluster. Each represents a decision point where measurement validity can be undermined, often without the researcher’s awareness.
+</figcaption>
+<div aria-describedby="tbl-qmps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Cluster</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Practice</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="3" style="text-align: left; width: 18%; font-weight: bold; vertical-align: top !important;">Scale selection</td>
+<td style="text-align: left; width: 42%;">Using a measure without evaluating validity evidence for the intended use</td>
+<td style="text-align: left; width: 40%;">Borrowed psychometric evidence does not transfer automatically across populations or purposes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 42%;">Jingle fallacy: treating scales with the same name as interchangeable</td>
+<td style="text-align: left; width: 40%;">Seven depression scales measure 52 different symptoms; same label does not mean same construct</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 42%;">Jangle fallacy: treating differently named scales measuring the same content as distinct</td>
+<td style="text-align: left; width: 40%;">Operationally identical items measuring the same construct obscure what is actually being studied</td>
+</tr>
+<tr class="even">
+<td rowspan="2" style="text-align: left; width: 18%; font-weight: bold; vertical-align: top !important;">Modification and creation</td>
+<td style="text-align: left; width: 42%;">Silently modifying items, wording, or response options without revalidating</td>
+<td style="text-align: left; width: 40%;">A 10-item version of a 20-item scale is not psychometrically equivalent to the original</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 42%;">Creating ad hoc scales without validation</td>
+<td style="text-align: left; width: 40%;">Without structural validation, reliability estimation, and construct validity evidence, what you have are numbers, not scores</td>
+</tr>
+<tr class="even">
+<td rowspan="5" style="text-align: left; width: 18%; font-weight: bold; vertical-align: top !important;">Reporting and scoring</td>
+<td style="text-align: left; width: 42%;">Reporting only coefficient alpha as 'the psychometrics'</td>
+<td style="text-align: left; width: 40%;">Alpha is not a measure of unidimensionality or validity; reliability is necessary but not sufficient</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 42%;">Failing to report reliability for the current sample</td>
+<td style="text-align: left; width: 40%;">Reliability is a property of scores in a specific sample, not of the test in the abstract</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 42%;">Ignoring measurement invariance before comparing groups or time points</td>
+<td style="text-align: left; width: 40%;">Group comparisons and change scores assume the construct is measured equivalently; that assumption is testable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 42%;">Accepting poor CFA model fit without acknowledgment</td>
+<td style="text-align: left; width: 40%;">Poor fit means the model does not adequately represent the data; claiming adequacy without evidence is misrepresentation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 42%;">Using a total without checking that one score fits the use</td>
+<td style="text-align: left; width: 40%;">A total can hide different response patterns, and the mix of items sets how much each area can count</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="avoiding-qmps-the-six-questions" class="level3">
+<h3 class="anchored" data-anchor-id="avoiding-qmps-the-six-questions">Avoiding QMPs: The Six Questions</h3>
+<p>Flake and Fried (2020) propose six transparent questions that researchers should answer about every measure they use. These questions apply in two directions: as a checklist when writing your own methods section, and as a diagnostic when evaluating someone else’s.</p>
+<p><strong>Question 1: What is your construct?</strong> Provide a conceptual definition grounded in theory and prior research. Researchers often skip this and move directly to the measure, treating the scale name as the construct definition.</p>
+<p><strong>Question 2: Why and how did you select this measure?</strong> Justify the selection. What psychometric evidence supports its use for this purpose in this population? If multiple measures were available, why this one?</p>
+<p><strong>Question 3: What measure did you use?</strong> Describe it fully: number of items, response format, scoring, subscales, administration context. A reader should be able to replicate the measurement procedure without consulting the original source.</p>
+<p><strong>Question 4: How did you quantify scores?</strong> Describe the scoring procedure and the psychometric analyses conducted in this sample. Report reliability estimates from the current data, not from prior studies.</p>
+<p><strong>Question 5: Did you modify the scale?</strong> If anything was changed from the original, describe what, why, and what steps were taken to evaluate the psychometric consequences.</p>
+<p><strong>Question 6: Did you create a measure on the fly?</strong> If so, justify why existing measures were inadequate, describe the development process, and report validation evidence.</p>
+<p>These questions do not require expensive data collection or months of additional work. They require transparency about decisions that were already made. The same questions that protect against QMPs in your own work protect against accepting them uncritically in the literature you review.</p>
+<hr>
+</section>
+</section>
+<section id="part-2-evaluating-tests-for-research-and-clinical-use" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="part-2-evaluating-tests-for-research-and-clinical-use"><span class="header-section-number">13.3</span> Part 2: Evaluating Tests for Research and Clinical Use</h2>
+<section id="purpose-shapes-criteria" class="level3">
+<h3 class="anchored" data-anchor-id="purpose-shapes-criteria">Purpose Shapes Criteria</h3>
+<p>The criteria that matter most when evaluating a measure depend on how you intend to use it. A test that is excellent for one purpose may be inadequate for another. The first question is never “Is this a good test?” It is “Is this test adequate for this purpose, with this population, for this decision?”</p>
+<p>For <strong>research use</strong>, the central priorities are construct validity for the specific inference being drawn, structural validity evidence that is internally consistent and replicable, measurement invariance across the groups being compared or the time points being contrasted, and documentation sufficient for replication. Research applications rarely require population norms. Invariance is often the most consequential criterion and the most often neglected.</p>
+<p>For <strong>clinical use</strong>, priorities shift in meaningful ways. Representative norms for the client’s demographic and cultural group are often essential because clinical interpretation is fundamentally comparative. Diagnostic accuracy evidence (sensitivity, specificity, positive and negative predictive values, and likelihood ratios at clinically relevant cutoffs) is necessary whenever the measure guides referral, diagnosis, or treatment decisions (see <a href="chapter_diagnostic_accuracy.html" class="quarto-xref"><span>Chapter 12</span></a>). Clinical utility encompasses actionability, incremental validity over other available information, and feasibility in typical practice. For progress monitoring, responsiveness to change and the minimum clinically important difference are required. Qualification requirements and legal defensibility may also apply.</p>
+<div class="cell">
+<div id="tbl-criteria-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-criteria-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.2: Priority evaluation criteria by intended use. Where criteria differ, the distinction reflects what each context requires for defensible score-based decisions.
+</figcaption>
+<div aria-describedby="tbl-criteria-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Criterion</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Research Use</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Clinical Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 30%; font-weight: bold;">Internal structure (factor model fit, loadings)</td>
+<td style="text-align: left; width: 35%;">Required</td>
+<td style="text-align: left; width: 35%;">Required</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 30%; font-weight: bold;">Reliability for current sample</td>
+<td style="text-align: left; width: 35%;">Required</td>
+<td style="text-align: left; width: 35%;">Required</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 30%; font-weight: bold;">Construct validity (convergent, discriminant)</td>
+<td style="text-align: left; width: 35%;">Required</td>
+<td style="text-align: left; width: 35%;">Required</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 30%; font-weight: bold;">Measurement invariance across groups or time</td>
+<td style="text-align: left; width: 35%;">Required when comparing groups or time points</td>
+<td style="text-align: left; width: 35%;">Required when comparing across groups</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 30%; font-weight: bold;">Content validity</td>
+<td style="text-align: left; width: 35%;">Required</td>
+<td style="text-align: left; width: 35%;">Required</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 30%; font-weight: bold;">Representative norms</td>
+<td style="text-align: left; width: 35%;">Rarely required</td>
+<td style="text-align: left; width: 35%;">Usually required</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 30%; font-weight: bold;">Diagnostic accuracy (sensitivity, specificity, LRs)</td>
+<td style="text-align: left; width: 35%;">Not applicable</td>
+<td style="text-align: left; width: 35%;">Required when used for diagnosis or referral</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 30%; font-weight: bold;">Responsiveness to change / MCID</td>
+<td style="text-align: left; width: 35%;">Conditional on study design</td>
+<td style="text-align: left; width: 35%;">Required for progress monitoring</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 30%; font-weight: bold;">Criterion validity for specific outcome</td>
+<td style="text-align: left; width: 35%;">Required when criterion prediction is the aim</td>
+<td style="text-align: left; width: 35%;">Required when used for prediction</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="what-good-enough-means" class="level3">
+<h3 class="anchored" data-anchor-id="what-good-enough-means">What “Good Enough” Means</h3>
+<p>One of the most useful frameworks for applied test evaluation comes from evidence-based assessment. Hunsley and Mash (2018) argue that psychometric adequacy is not a fixed threshold but a judgment calibrated to the stakes and purposes of assessment. Their “good enough” principle holds that the evidentiary bar for a screening measure used to flag individuals for further evaluation is lower than the bar for a measure used to make a diagnostic or placement decision. The bar for a research measure used to compare groups is different again from the bar for a measure used to monitor treatment response in individual clients.</p>
+<p>This principle has two practical implications for your evaluations. First, you cannot assess adequacy without first stating the intended use. A measure that is “good enough” for a low-stakes research context may not be “good enough” for clinical decision-making, even if its reliability and validity statistics look similar. Second, the evaluation of evidence gaps should be proportional to the stakes of the decision. Absent measurement invariance evidence is more consequential when you are comparing clinical groups on a construct that drives treatment recommendations than when you are using the measure as one covariate among several.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The question is not whether a test is good or bad in the abstract. The question is whether the evidence is sufficient for the specific decision you are making, in the specific population you are assessing, at the stakes this decision carries.</p>
+</div>
+</div>
+<p>When you find thin or absent evidence for a criterion, apply a three-way distinction: does this gap <em>prevent</em> defensible score interpretation for my intended use, <em>limit</em> it in ways I must acknowledge and address, or represent a <em>minor</em> limitation that does not affect my core inference? That distinction is more useful than a simple pass/fail judgment, and it is the substance of the Commentary and Summary sections of your review.</p>
+</section>
+<section id="commercial-tests-and-research-scales-what-changes-what-does-not" class="level3">
+<h3 class="anchored" data-anchor-id="commercial-tests-and-research-scales-what-changes-what-does-not">Commercial Tests and Research Scales: What Changes, What Does Not</h3>
+<p>The evaluation logic described in this chapter applies to both commercially published tests and research-only scales, but the evidence you will find, and the resources available to evaluate it, differ substantially between the two.</p>
+<p><strong>Commercially published tests</strong> come with technical manuals that consolidate validity, reliability, norming, and fairness evidence. Buros reviews provide independent expert evaluation of that manual. The evidence base is typically broader and better documented, norming samples are larger and more carefully described, and publishers have professional incentives to accumulate evidence across multiple studies. When evaluating a commercial test, read the Buros review and the relevant manual sections together: the review tells you whether the manual’s claims are supported; the manual provides the primary evidence.</p>
+<p><strong>Research-only scales</strong> (instruments developed and published in journal articles, available free with permission but without a commercial publisher) typically have thinner evidence bases. The original article is the primary documentation. Subsequent validation studies may exist but are not consolidated anywhere, and Buros does not review them. Your evaluation depends more heavily on your ability to search and synthesize validation evidence across multiple publications. Gaps you identify are not always the developer’s oversight: the evidence may simply not exist yet because the scale has not been through an extended validation program.</p>
+<p>The evaluative logic is identical for both: state your intended use, assess the available evidence against the criteria that matter for that use, identify gaps, and interpret what those gaps mean for confidence in score-based decisions. What changes is where you look, how much documentation you should expect to find, and what level of evidence base is realistic given the type of instrument.</p>
+<p>One distinction that matters specifically for research scales: evidence gathered in the original development article may reflect the construct and sample context of that study but not yours. A scale developed and validated with college undergraduates may not have been evaluated for reliability or structural validity in clinical or community samples. Noting this generalization limit and assessing whether it affects your intended use is part of a thorough evaluation.</p>
+</section>
+<section id="where-to-look-review-resources-and-frameworks" class="level3">
+<h3 class="anchored" data-anchor-id="where-to-look-review-resources-and-frameworks">Where to Look: Review Resources and Frameworks</h3>
+<p>No single resource answers every evaluation question. The frameworks described here serve different functions.</p>
+<p><strong>AERA/APA/NCME Standards for Educational and Psychological Testing (2014)</strong> are the authoritative conceptual reference for what constitutes adequate validation evidence in the United States. The <em>Standards</em> define what validity evidence means and assign responsibilities to test developers, users, and score interpreters; they do not review specific tests. Use the <em>Standards</em> as the principled framework for deciding whether available evidence is sufficient for the intended use. A revision was announced in 2024 and is in progress; the 2014 edition remains current.</p>
+<p><strong>Buros Mental Measurements Yearbook</strong> is the most widely used resource for evaluating specific commercially available English-language tests. Each test receives two independent expert reviews covering Description, Development, Technical, Commentary, and Summary. Reviews are evaluative: they reach conclusions about adequacy, not merely describe content. Key limitations: covers only commercially published tests; two to three year publication lag; narrative rather than scored. Access through university library subscriptions (EBSCO, Ovid) or individual review purchase at buros.org.</p>
+<p><strong>ITC Guidelines</strong> from the International Test Commission define professional practice standards for responsible testing, not reviews of specific tests. Most relevant for this course: <em>Guidelines on Test Use</em> (2013), defining competencies expected of a responsible test user; <em>Guidelines for Translating and Adapting Tests</em> (2nd ed., 2017), required reading for any dissertation using a translated or adapted scale; and <em>Guidelines for Technology-Based Assessment</em> (ITC/ATP, 2022), increasingly relevant for app-delivered screening measures.</p>
+<p><strong>COSMIN</strong> is a specialist methodology for evaluating patient-reported outcome measures (PROMs) in health research. Most relevant for clinical and health psychology students selecting outcome measures for clinical trials or systematic reviews; less applicable to personality assessments, cognitive tests, or neuropsychological instruments. The COSMIN database at cosmin.nl catalogs systematic reviews of PROMs by construct.</p>
+<p>In practice: use the <em>Standards</em> for principles, Buros for commercial test reviews, ITC for adaptation and technology contexts, and COSMIN for health-outcome PROMs.</p>
+</section>
+<section id="what-to-evaluate-five-domains" class="level3">
+<h3 class="anchored" data-anchor-id="what-to-evaluate-five-domains">What to Evaluate: Five Domains</h3>
+<p>The following five domains provide the organizing structure for test evaluation. They draw directly on course content from previous chapters and map onto the rubric in Part 3.</p>
+<p><strong>Domain 1: Test Description and Documentation.</strong> What does the test claim to measure, for whom, and in what context? Are administration and scoring procedures fully specified? Is documentation available and complete? Documentation gaps are a warning sign: a scale with no manual and no consolidated validation studies has no evidentiary basis for use regardless of citation count.</p>
+<p><strong>Domain 2: Test Development.</strong> How were items generated? Was the item pool developed through a systematic process grounded in the construct definition? Was content validity established through expert review, target population input, or cognitive interviewing? Was the initial factor structure determined through an appropriate analytic process (EFA, then confirmatory replication in an independent sample)? <em>Domain 2 evaluates what was done during construction of the test. Domain 4 evaluates the accumulated validity evidence for the scores it produces. These are different questions: a test can have a well-documented development process but limited accumulated validity evidence, or vice versa. Do not use the same evidence to answer both.</em></p>
+<p><strong>Domain 3: Reliability.</strong> What forms of reliability evidence are reported, for what types of scores, in what samples? Internal consistency evidence should specify coefficient type, value, and the sample from which it was obtained. Test-retest evidence should specify the interval and population. SEM should be reported and interpreted for the score ranges most relevant to the intended use. Reliability should be reported for demographic subgroups relevant to the intended application.</p>
+<p><strong>Domain 4: Validity.</strong> Content evidence documents that items comprehensively represent the intended construct. Structural evidence includes CFA with reported fit indices (CFI, RMSEA, SRMR) and factor loadings in samples relevant to the intended population. Convergent and discriminant evidence documents relationships with theoretically related and theoretically distinct constructs. Criterion evidence, whether concurrent or predictive, anchors scores to external outcomes. <em>Domain 4 evaluates accumulated evidence, not development procedures (see Domain 2).</em> The most important evaluative question is whether the available validity evidence is relevant to the specific intended use: evidence gathered in a different population for a different purpose does not automatically transfer.</p>
+<p><strong>Domain 5: Norms, Fairness, and Special Populations.</strong> Norms are the reference frame for clinical score interpretation. The evaluative questions are whether the norming sample is representative of and current for the population to whom scores will be compared, and whether subgroup norms are available for the demographic groups most relevant to the intended use. Fairness evidence connects to <a href="chapter_bias_fairness.html" class="quarto-xref"><span>Chapter 11</span></a>: DIF analyses document item-level differential functioning; measurement invariance testing documents whether the factor structure holds across groups; predictive bias analysis documents whether the test predicts criterion outcomes with equal accuracy across groups. A test that has never been evaluated for DIF, has not tested measurement invariance across relevant demographic groups, and has no predictive validity evidence for the populations it will be used with does not have an adequate fairness evidence base, regardless of how well-established it is in the literature.</p>
+<section id="finding-domain-5-evidence" class="level4">
+<h4 class="anchored" data-anchor-id="finding-domain-5-evidence">Finding Domain 5 Evidence</h4>
+<p>Domain 5 is where many students struggle because the evidence is not always easy to locate.</p>
+<p>In a <strong>technical manual</strong>, check the chapters or sections on standardization and norms (for norming sample information), fairness or bias (for DIF results), and validity (for measurement invariance and predictive bias). Terminology is inconsistent across manuals: DIF may be called “differential item functioning,” “item bias analysis,” or appear within a fairness or equity section. Measurement invariance may be reported as “factorial invariance,” “configural analysis,” or “multiple-group CFA.” Predictive bias may appear as “differential prediction” or “subgroup validity.”</p>
+<p>For <strong>research scales</strong>, search the original development article for any structural validity analysis by group (often a brief note in a supplementary section). Then search the literature using the scale name combined with terms such as “measurement invariance,” “factorial invariance,” “DIF,” or “differential item functioning.” Subsequent validation studies sometimes include fairness analyses the original article did not.</p>
+<p>When you find nothing, that absence is itself the evidence to report. A thorough review names the gap and explains what it means: “No DIF analysis was identified for this scale across the demographic groups most relevant to my intended application. Given the scale will be used in a sample that is [X], this represents a meaningful limitation on confidence in item-level fairness.” Under the Hunsley and Mash good-enough standard, assess whether this gap prevents defensible use, limits it in ways that must be disclosed, or is minor given the stakes and purpose.</p>
+</section>
+</section>
+<section id="a-note-on-domain-6-diagnostic-accuracy-and-clinical-utility" class="level3">
+<h3 class="anchored" data-anchor-id="a-note-on-domain-6-diagnostic-accuracy-and-clinical-utility">A Note on Domain 6: Diagnostic Accuracy and Clinical Utility</h3>
+<p>Domain 6 covers diagnostic accuracy and clinical utility and should be completed only when the test is being evaluated for clinical diagnostic or monitoring purposes. <a href="chapter_diagnostic_accuracy.html" class="quarto-xref"><span>Chapter 12</span></a> covers the underlying statistics. Within Domain 6, responsiveness to change and the minimum clinically important difference (MCID) apply only to instruments designed for repeated administration to detect progress over time. For instruments designed for initial diagnostic assessment or screening (not repeated monitoring), the absence of responsiveness evidence is not a limitation; the criterion simply does not apply. Note this explicitly in your review rather than treating it as a gap.</p>
+<hr>
+</section>
+</section>
+<section id="part-3-test-review-rubric" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="part-3-test-review-rubric"><span class="header-section-number">13.4</span> Part 3: Test Review Rubric</h2>
+<section id="using-the-rubric" class="level3">
+<h3 class="anchored" data-anchor-id="using-the-rubric">Using the Rubric</h3>
+<p>The rubric operationalizes the five evaluation domains into specific criteria with defined scoring anchors. It applies to both commercially published tests and research-only scales.</p>
+<p>Each criterion is scored on a three-point scale that evaluates <strong>what the reviewer does</strong>, not what the test provides. A student who examines a criterion thoroughly and finds nothing earns full credit. A student who skips a criterion earns a zero regardless of whether evidence exists.</p>
+<ul>
+<li><strong>0</strong>: The reviewer does not address the criterion. Its absence from the review earns the 0, not the absence of evidence in the test.</li>
+<li><strong>1</strong>: The reviewer addresses the criterion but incompletely: for example, reporting what the test provides without evaluating its adequacy, or noting a gap without discussing its implications.</li>
+<li><strong>2</strong>: The reviewer engages fully with the criterion: describing available evidence, evaluating its adequacy for the intended use, and, when evidence is absent or limited, identifying that gap explicitly and explaining what it means for confidence in the test under the Hunsley and Mash good-enough standard.</li>
+</ul>
+<p>For research scales that do not use or claim normative interpretation, Criteria 5.1 and 5.2 should be marked <strong>N/A</strong> and excluded from the denominator when computing a percentage score.</p>
+<p>The numeric total is a useful summary, but the profile across domains is more informative. A reviewer can earn an acceptable total while failing to engage with a critical domain. A 0 on any Domain 5 criterion is a significant finding regardless of the overall score and should be addressed explicitly in the Commentary. Identifying and interpreting an absence of evidence is itself a demonstration of evaluative skill.</p>
+<section id="writing-the-review" class="level4">
+<h4 class="anchored" data-anchor-id="writing-the-review">Writing the Review</h4>
+<p>A structured test review follows the five-section format used in Buros: Description, Development, Technical, Commentary, and Summary. The rubric guides the Technical section. The Commentary and Summary require integrating the technical evaluation into a clear recommendation: not “the test has some strengths and some limitations” but “for my stated purpose, the evidence is sufficient / insufficient / adequate with the following reservations, for the following reasons.” A review that describes evidence without reaching a judgment is not complete.</p>
+<p>The full rubric with detailed scoring anchors for each criterion is available as a separate printable document. <a href="#tbl-rubric-summary" class="quarto-xref">Table&nbsp;<span>13.3</span></a> provides an overview of the domain structure.</p>
+<div class="cell">
+<div id="tbl-rubric-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rubric-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.3: Test Review Rubric: Domain summary. Each criterion is scored 0 (not addressed by reviewer), 1 (addressed partially), or 2 (addressed thoroughly, including interpretation of gaps). Full anchor descriptions are in the separate rubric handout.
+</figcaption>
+<div aria-describedby="tbl-rubric-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Domain</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Criteria</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Max points</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Key evaluative focus</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">N/A conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 18%; font-weight: bold;">1. Description and Documentation</td>
+<td style="text-align: center; width: 7%;">4</td>
+<td style="text-align: center; width: 11%;">8</td>
+<td style="text-align: left; width: 42%;">Construct definition and theoretical grounding; intended population clarity; documentation completeness</td>
+<td style="text-align: left; width: 22%;">None</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 18%; font-weight: bold;">2. Test Development</td>
+<td style="text-align: center; width: 7%;">4</td>
+<td style="text-align: center; width: 11%;">8</td>
+<td style="text-align: left; width: 42%;">Item generation process; content validity procedures; structural validation sequence; development sample representativeness. Evaluates how the test was built, not the accumulated validity evidence (see Domain 4).</td>
+<td style="text-align: left; width: 22%;">None</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 18%; font-weight: bold;">3. Reliability</td>
+<td style="text-align: center; width: 7%;">5</td>
+<td style="text-align: center; width: 11%;">10</td>
+<td style="text-align: left; width: 42%;">Coefficient type and adequacy for intended use; test-retest interval and sample appropriateness; SEM interpretation at relevant score ranges; subgroup reliability for intended populations</td>
+<td style="text-align: left; width: 22%;">Criterion 3.3 (inter-rater): N/A if scoring is fully objective</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 18%; font-weight: bold;">4. Validity</td>
+<td style="text-align: center; width: 7%;">6</td>
+<td style="text-align: center; width: 11%;">12</td>
+<td style="text-align: left; width: 42%;">Content, structural, convergent, discriminant, and criterion evidence; relevance of all evidence to the reviewer's specific intended use. Evaluates accumulated validity evidence, not development procedures (see Domain 2).</td>
+<td style="text-align: left; width: 22%;">None</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 18%; font-weight: bold;">5. Norms, Fairness, and Special Populations</td>
+<td style="text-align: center; width: 7%;">5</td>
+<td style="text-align: center; width: 11%;">10 (or 6 if norms N/A)</td>
+<td style="text-align: left; width: 42%;">Norming sample representativeness and currency; subgroup norms for intended populations; DIF analysis across relevant groups; measurement invariance; predictive bias. See 'Finding Domain 5 Evidence' in the chapter for search guidance.</td>
+<td style="text-align: left; width: 22%;">Criteria 5.1 and 5.2 (norms): N/A for research scales not designed for normative interpretation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 18%; font-weight: bold;">6. Diagnostic Accuracy and Clinical Utility (conditional)</td>
+<td style="text-align: center; width: 7%;">3</td>
+<td style="text-align: center; width: 11%;">6 if applicable</td>
+<td style="text-align: left; width: 42%;">Complete only for clinical diagnostic or monitoring use. Within this domain, responsiveness criteria apply only to instruments designed for repeated administration; note inapplicability rather than marking as a gap when the instrument is not designed for progress monitoring.</td>
+<td style="text-align: left; width: 22%;">Entire domain: N/A if test is not evaluated for clinical diagnostic or monitoring use. Within domain, Criterion 6.3 (responsiveness): N/A if test is not designed for repeated progress monitoring.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="applying-the-rubric-a-worked-example" class="level3">
+<h3 class="anchored" data-anchor-id="applying-the-rubric-a-worked-example">Applying the Rubric: A Worked Example</h3>
+<p>To illustrate how the rubric works in practice, consider a fictional but plausible scenario. A student selects the <strong>Adaptive Functioning Inventory-Revised (AFI-R)</strong>, a 36-item self-report scale measuring adaptive behavioral competence across three domains (social engagement, daily task management, and self-regulation), developed for adults aged 18 to 65 in clinical and community settings. The student is evaluating it for a dissertation examining adaptive functioning in an outpatient sample that is racially and ethnically diverse.</p>
+<p>For Criterion 1.1, the student writes: “The AFI-R manual grounds the construct in adaptive functioning theory, distinguishing it from related constructs such as life skills and functional impairment. The theoretical basis is adequately specified for the intended use.” That earns a 2. For Criterion 1.2, the student notes that the manual specifies adults 18–65 but restricts the stated population to English-speaking, US-based participants and does not address what that restriction means for a clinically and culturally diverse sample. That earns a 1: the limitation is noted but its implications for the specific dissertation sample are not developed.</p>
+<p>For Domain 2, the student identifies that item development followed a documented content specification process with expert review (Criteria 2.1 and 2.2: 2 each), that EFA and CFA were conducted in separate samples with adequate fit (Criterion 2.3: 2), and that the development sample was predominantly White and college-educated. On Criterion 2.4 the student writes: “The development sample does not represent the clinical and ethnically diverse population for which this dissertation intends to use the AFI-R. This is a meaningful limitation on the generalizability of the developmental evidence to my context.” That earns a 2: the gap was identified and its implications were articulated.</p>
+<p>The Domain 5 evaluation is where the profile becomes most consequential. The student notes that norming is nationally representative by age and gender but underrepresents racial and ethnic minority adults (Criterion 5.1: 1), that subgroup norms exist for age and gender only (Criterion 5.2: 1), that DIF was analyzed across gender and age but not race/ethnicity (Criterion 5.3: 1), that measurement invariance was established for gender at the scalar level but not tested across racial/ethnic groups (Criterion 5.4: 1), and on Criterion 5.5 writes: “No predictive bias analysis is reported by race or ethnicity, and the manual does not acknowledge this gap. For a dissertation comparing outcomes across a racially diverse clinical sample, this absence means I cannot assume that scores carry the same predictive meaning across groups. Under the Hunsley and Mash good-enough standard, this gap is not minor: it directly limits the defensibility of group comparisons that are central to the dissertation aims.” That is a 2: the criterion was addressed thoroughly, the gap was named, its implications for the specific use were evaluated against the stakes involved.</p>
+<p>The resulting profile shows a test with a solid developmental and internal validity foundation but a systematic fairness evidence gap across all five Domain 5 criteria for this specific intended use. The overall numeric score would be acceptable; the profile is not, for a dissertation comparing outcomes across a racially diverse outpatient sample. The student’s Summary would recommend the AFI-R with significant reservations, name the fairness evidence gaps explicitly, and explain what additional validation evidence would be needed before the instrument could be used without qualification in the intended context.</p>
+<p>The rubric is working as intended. The student did not earn scores by finding favorable evidence; they earned them by engaging thoroughly with every criterion, applying the good-enough standard to evaluate the stakes of each gap, and communicating clearly what the evidence means for the specific use being planned.</p>
+<hr>
+</section>
+</section>
+<section id="conclusion" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">13.5</span> Conclusion</h2>
+<p>Measurement is not a methods-section formality. It is a theoretical commitment: a claim that the numbers you collect represent the construct you intend to study, in the population you are studying, for the purpose you have in mind. That claim requires evidence, and the evidence has to be evaluated against the specific inference being drawn, not assumed on the basis of how often a scale has been cited.</p>
+<p>The QMP literature documents, with some consistency, that this commitment is frequently not honored. The six questions and the evaluation framework developed in this chapter are practical tools for doing better. Neither requires capabilities beyond what any competent researcher already has. What they require is the discipline to apply them: to treat measurement as a scientific question rather than a logistical one, and to evaluate evidence against the stakes of the decision at hand.</p>
+<p>The test review assignment gives you a first opportunity to practice that discipline on a measure you have chosen because it is relevant to the work you intend to do. The standard you are holding it to is the standard your dissertation, your publications, and your clinical practice will eventually be held to.</p>
+<hr>
+</section>
+<section id="further-reading" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">13.6</span> Further Reading</h2>
+<p>American Educational Research Association, American Psychological Association, &amp; National Council on Measurement in Education. (2014). <em>Standards for educational and psychological testing</em>. AERA. https://www.testingstandards.net</p>
+<p>Flake, J. K., &amp; Fried, E. I. (2020). Measurement schmeasurement: Questionable measurement practices and how to avoid them. <em>Advances in Methods and Practices in Psychological Science</em>, <em>3</em>(4), 456–465. https://doi.org/10.1177/2515245920952393</p>
+<p>Flake, J. K., Pek, J., &amp; Hehman, E. (2017). Construct validation in social and personality research: Current practice and recommendations. <em>Social Psychological and Personality Science</em>, <em>8</em>(4), 370–378. https://doi.org/10.1177/1948550617693063</p>
+<p>Hussey, I., &amp; Hughes, S. (2020). Hidden invalidity among 15 commonly used measures in social and personality psychology. <em>Advances in Methods and Practices in Psychological Science</em>, <em>3</em>(2), 166–184. https://doi.org/10.1177/2515245919882903</p>
+<p>Hunsley, J., &amp; Mash, E. J. (Eds.). (2018). <em>A guide to assessments that work</em> (2nd ed.). Oxford University Press.</p>
+<p>International Test Commission. (2017). <em>ITC guidelines for translating and adapting tests</em> (2nd ed.). https://www.intestcom.org</p>
+<p>Buros Center for Testing. <em>Mental Measurements Yearbook</em> (most recent edition). University of Nebraska–Lincoln. https://buros.org</p>
+
+
+<!-- -->
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-flake2020" class="csl-entry" role="listitem">
+Flake, J. K., &amp; Fried, E. I. (2020). Measurement schmeasurement: Questionable measurement practices and how to avoid them. <em>Advances in Methods and Practices in Psychological Science</em>, <em>3</em>(4), 456–465. <a href="https://doi.org/10.1177/2515245920952393">https://doi.org/10.1177/2515245920952393</a>
+</div>
+<div id="ref-hussey2020" class="csl-entry" role="listitem">
+Hussey, I., &amp; Hughes, S. (2020). Hidden invalidity among 15 commonly used measures in social and personality psychology. <em>Advances in Methods and Practices in Psychological Science</em>, <em>3</em>(2), 166–184. <a href="https://doi.org/10.1177/2515245919882903">https://doi.org/10.1177/2515245919882903</a>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/chapter_diagnostic_accuracy.html" class="pagination-link" aria-label="Does the Test Actually Classify People Correctly?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Does the Test Actually Classify People Correctly?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Was This Measure Worth Using? {#sec-qmp-test-evaluation}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Questionable Measurement Practices and Test Evaluation {.unnumbered .unlisted}</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why Measurement Deserves Scrutiny</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Every empirical claim in psychology rests on at least one act of measurement. Before you can test whether a treatment reduces anxiety, whether cognitive ability predicts job performance, or whether a child qualifies for services, you need scores that actually represent the constructs you intend to study. Statistics cannot repair a broken construct-to-score link. Large samples cannot either. Neither can pre-registration, open data, or any other methodological safeguard.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>This chapter has two goals. The first is to name the practices that undermine measurement validity, understand why they persist, and develop the habits of scrutiny that prevent them in your own work. The second is to build the practical skills for evaluating whether a specific measure is adequate for a specific purpose, whether that purpose is a dissertation study, a research collaboration, or clinical assessment of an individual client.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>By the end of this chapter you should be able to distinguish questionable measurement practices from ordinary researcher decisions; apply a structured framework for evaluating measurement transparency in published work; identify the criteria that matter most when selecting a measure for research versus clinical use; and use established review resources to locate and interpret psychometric evidence for a test of interest.</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part 1: Questionable Measurement Practices</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">### What Are QMPs and Why Do They Matter?</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>Flake and Fried (2020) define **questionable measurement practices** (QMPs) as decisions researchers make that raise doubts about the validity of the measures and, by extension, the validity of study conclusions. The label is intentional: QMPs occupy the same structural position in the measurement pipeline that questionable research practices (QRPs) occupy in the analysis pipeline. Both are often invisible in published reports, and both are frequently the product of convention and time pressure rather than deliberate misconduct.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>The core argument is that validity is about the relationship between a construct and the scores used to represent it. That relationship is not guaranteed by the name of a scale, how often it has been cited, or whether a previous study used it. It has to be established through evidence, in the population and context of intended use. QMPs are practices that skip, obscure, or misrepresent that evidence.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>Neither rigorous research design, nor advanced statistics, nor large samples can correct false inferences produced by invalid measurement <span class="co">[</span><span class="ot">@flake2020</span><span class="co">]</span>.</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">### The Empirical Record</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>The evidence on how common QMPs are is not reassuring. Flake, Pek, and Hehman (2017) audited 35 articles from a flagship social-personality journal and found that 40% of scales had no cited source, just one paper mentioned measurement invariance, and 61% of cited scales reported only reliability as prior psychometric evidence. Weidman, Steckler, and Tracy (2017) examined nearly 500 papers in an emotion research journal and found that 77% of studies used improvised scale construction and about 90% of measurement instances involved undisclosed modifications.</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>The most striking evidence comes from Hussey and Hughes (2020), who evaluated 15 commonly used social-personality scales on four criteria: internal consistency, test-retest reliability, factor structure, and measurement invariance.</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>When judged on internal consistency alone, 88% of commonly used scales appeared adequate. When judged comprehensively across all four criteria, 4% did <span class="co">[</span><span class="ot">@hussey2020</span><span class="co">]</span>.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>That gap between what is reported and what is actually adequate is not a gap in statistical knowledge. It is a gap in measurement culture: a widespread norm of treating psychometric evidence as a methods-section formality. The consequences extend beyond individual studies. Shaw and colleagues (2020) found that 79% of item-based scales used across a large multi-site replication project were ad hoc, connecting measurement quality directly to replication failure.</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>A single clinical example anchors the problem concretely. Fried (2017) catalogued items across seven commonly used depression scales and found they collectively operationalize 52 distinct symptoms, with item overlap between any two scales ranging from 0% to 52%. Studies that conclude "antidepressant X reduces depression" may be comparing outcomes measured against very different symptom profiles. Replication failure in that context is not surprising.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Common QMPs</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>The practices documented in the audit literature fall into three clusters. @tbl-qmps summarizes them; each is worth understanding before you encounter them in the literature you review or commit them inadvertently in your own work.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tbl-qmps, echo=FALSE}</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Common questionable measurement practices organized by cluster. Each represents a decision point where measurement validity can be undermined, often without the researcher's awareness."</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>qmp_tbl <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cluster =</span> <span class="fu">c</span>(</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Scale selection"</span>,</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Scale selection"</span>,</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Scale selection"</span>,</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Modification and creation"</span>,</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Modification and creation"</span>,</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reporting and scoring"</span>,</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reporting and scoring"</span>,</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reporting and scoring"</span>,</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reporting and scoring"</span>,</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reporting and scoring"</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">Practice =</span> <span class="fu">c</span>(</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Using a measure without evaluating validity evidence for the intended use"</span>,</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Jingle fallacy: treating scales with the same name as interchangeable"</span>,</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Jangle fallacy: treating differently named scales measuring the same content as distinct"</span>,</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Silently modifying items, wording, or response options without revalidating"</span>,</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Creating ad hoc scales without validation"</span>,</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reporting only coefficient alpha as 'the psychometrics'"</span>,</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Failing to report reliability for the current sample"</span>,</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ignoring measurement invariance before comparing groups or time points"</span>,</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Accepting poor CFA model fit without acknowledgment"</span>,</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Using a total without checking that one score fits the use"</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Why it matters</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Borrowed psychometric evidence does not transfer automatically across populations or purposes"</span>,</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Seven depression scales measure 52 different symptoms; same label does not mean same construct"</span>,</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Operationally identical items measuring the same construct obscure what is actually being studied"</span>,</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A 10-item version of a 20-item scale is not psychometrically equivalent to the original"</span>,</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Without structural validation, reliability estimation, and construct validity evidence, what you have are numbers, not scores"</span>,</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Alpha is not a measure of unidimensionality or validity; reliability is necessary but not sufficient"</span>,</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reliability is a property of scores in a specific sample, not of the test in the abstract"</span>,</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Group comparisons and change scores assume the construct is measured equivalently; that assumption is testable"</span>,</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Poor fit means the model does not adequately represent the data; claiming adequacy without evidence is misrepresentation"</span>,</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A total can hide different response patterns, and the mix of items sets how much each area can count"</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(qmp_tbl,</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Cluster"</span>, <span class="st">"Practice"</span>, <span class="st">"Why it matters"</span>),</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>      <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">1</span>, <span class="at">width =</span> <span class="st">"18%"</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">2</span>, <span class="at">width =</span> <span class="st">"42%"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">3</span>, <span class="at">width =</span> <span class="st">"40%"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collapse_rows</span>(<span class="at">columns =</span> <span class="dv">1</span>, <span class="at">valign =</span> <span class="st">"top"</span>)</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="fu">### Avoiding QMPs: The Six Questions</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>Flake and Fried (2020) propose six transparent questions that researchers should answer about every measure they use. These questions apply in two directions: as a checklist when writing your own methods section, and as a diagnostic when evaluating someone else's.</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>**Question 1: What is your construct?** Provide a conceptual definition grounded in theory and prior research. Researchers often skip this and move directly to the measure, treating the scale name as the construct definition.</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>**Question 2: Why and how did you select this measure?** Justify the selection. What psychometric evidence supports its use for this purpose in this population? If multiple measures were available, why this one?</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>**Question 3: What measure did you use?** Describe it fully: number of items, response format, scoring, subscales, administration context. A reader should be able to replicate the measurement procedure without consulting the original source.</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>**Question 4: How did you quantify scores?** Describe the scoring procedure and the psychometric analyses conducted in this sample. Report reliability estimates from the current data, not from prior studies.</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>**Question 5: Did you modify the scale?** If anything was changed from the original, describe what, why, and what steps were taken to evaluate the psychometric consequences.</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>**Question 6: Did you create a measure on the fly?** If so, justify why existing measures were inadequate, describe the development process, and report validation evidence.</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>These questions do not require expensive data collection or months of additional work. They require transparency about decisions that were already made. The same questions that protect against QMPs in your own work protect against accepting them uncritically in the literature you review.</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part 2: Evaluating Tests for Research and Clinical Use</span></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="fu">### Purpose Shapes Criteria</span></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>The criteria that matter most when evaluating a measure depend on how you intend to use it. A test that is excellent for one purpose may be inadequate for another. The first question is never "Is this a good test?" It is "Is this test adequate for this purpose, with this population, for this decision?"</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>For **research use**, the central priorities are construct validity for the specific inference being drawn, structural validity evidence that is internally consistent and replicable, measurement invariance across the groups being compared or the time points being contrasted, and documentation sufficient for replication. Research applications rarely require population norms. Invariance is often the most consequential criterion and the most often neglected.</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>For **clinical use**, priorities shift in meaningful ways. Representative norms for the client's demographic and cultural group are often essential because clinical interpretation is fundamentally comparative. Diagnostic accuracy evidence (sensitivity, specificity, positive and negative predictive values, and likelihood ratios at clinically relevant cutoffs) is necessary whenever the measure guides referral, diagnosis, or treatment decisions (see @sec-diagnostic-accuracy). Clinical utility encompasses actionability, incremental validity over other available information, and feasibility in typical practice. For progress monitoring, responsiveness to change and the minimum clinically important difference are required. Qualification requirements and legal defensibility may also apply.</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tbl-criteria-comparison, echo=FALSE}</span></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Priority evaluation criteria by intended use. Where criteria differ, the distinction reflects what each context requires for defensible score-based decisions."</span></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>criteria_tbl <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">Criterion =</span> <span class="fu">c</span>(</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Internal structure (factor model fit, loadings)"</span>,</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reliability for current sample"</span>,</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Construct validity (convergent, discriminant)"</span>,</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Measurement invariance across groups or time"</span>,</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Content validity"</span>,</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Representative norms"</span>,</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Diagnostic accuracy (sensitivity, specificity, LRs)"</span>,</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Responsiveness to change / MCID"</span>,</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Criterion validity for specific outcome"</span></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>  <span class="at">Research =</span> <span class="fu">c</span>(</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required when comparing groups or time points"</span>,</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rarely required"</span>,</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Not applicable"</span>,</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Conditional on study design"</span>,</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required when criterion prediction is the aim"</span></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>  <span class="at">Clinical =</span> <span class="fu">c</span>(</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required when comparing across groups"</span>,</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required"</span>,</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Usually required"</span>,</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required when used for diagnosis or referral"</span>,</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required for progress monitoring"</span>,</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Required when used for prediction"</span></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(criteria_tbl,</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Criterion"</span>, <span class="st">"Research Use"</span>, <span class="st">"Clinical Use"</span>),</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>      <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">1</span>, <span class="at">width =</span> <span class="st">"30%"</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">2</span>, <span class="at">width =</span> <span class="st">"35%"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">3</span>, <span class="at">width =</span> <span class="st">"35%"</span>)</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="fu">### What "Good Enough" Means</span></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>One of the most useful frameworks for applied test evaluation comes from evidence-based assessment. Hunsley and Mash (2018) argue that psychometric adequacy is not a fixed threshold but a judgment calibrated to the stakes and purposes of assessment. Their "good enough" principle holds that the evidentiary bar for a screening measure used to flag individuals for further evaluation is lower than the bar for a measure used to make a diagnostic or placement decision. The bar for a research measure used to compare groups is different again from the bar for a measure used to monitor treatment response in individual clients.</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>This principle has two practical implications for your evaluations. First, you cannot assess adequacy without first stating the intended use. A measure that is "good enough" for a low-stakes research context may not be "good enough" for clinical decision-making, even if its reliability and validity statistics look similar. Second, the evaluation of evidence gaps should be proportional to the stakes of the decision. Absent measurement invariance evidence is more consequential when you are comparing clinical groups on a construct that drives treatment recommendations than when you are using the measure as one covariate among several.</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>The question is not whether a test is good or bad in the abstract. The question is whether the evidence is sufficient for the specific decision you are making, in the specific population you are assessing, at the stakes this decision carries.</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>When you find thin or absent evidence for a criterion, apply a three-way distinction: does this gap *prevent* defensible score interpretation for my intended use, *limit* it in ways I must acknowledge and address, or represent a *minor* limitation that does not affect my core inference? That distinction is more useful than a simple pass/fail judgment, and it is the substance of the Commentary and Summary sections of your review.</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a><span class="fu">### Commercial Tests and Research Scales: What Changes, What Does Not</span></span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>The evaluation logic described in this chapter applies to both commercially published tests and research-only scales, but the evidence you will find, and the resources available to evaluate it, differ substantially between the two.</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>**Commercially published tests** come with technical manuals that consolidate validity, reliability, norming, and fairness evidence. Buros reviews provide independent expert evaluation of that manual. The evidence base is typically broader and better documented, norming samples are larger and more carefully described, and publishers have professional incentives to accumulate evidence across multiple studies. When evaluating a commercial test, read the Buros review and the relevant manual sections together: the review tells you whether the manual's claims are supported; the manual provides the primary evidence.</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>**Research-only scales** (instruments developed and published in journal articles, available free with permission but without a commercial publisher) typically have thinner evidence bases. The original article is the primary documentation. Subsequent validation studies may exist but are not consolidated anywhere, and Buros does not review them. Your evaluation depends more heavily on your ability to search and synthesize validation evidence across multiple publications. Gaps you identify are not always the developer's oversight: the evidence may simply not exist yet because the scale has not been through an extended validation program.</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>The evaluative logic is identical for both: state your intended use, assess the available evidence against the criteria that matter for that use, identify gaps, and interpret what those gaps mean for confidence in score-based decisions. What changes is where you look, how much documentation you should expect to find, and what level of evidence base is realistic given the type of instrument.</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>One distinction that matters specifically for research scales: evidence gathered in the original development article may reflect the construct and sample context of that study but not yours. A scale developed and validated with college undergraduates may not have been evaluated for reliability or structural validity in clinical or community samples. Noting this generalization limit and assessing whether it affects your intended use is part of a thorough evaluation.</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where to Look: Review Resources and Frameworks</span></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>No single resource answers every evaluation question. The frameworks described here serve different functions.</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>**AERA/APA/NCME Standards for Educational and Psychological Testing (2014)** are the authoritative conceptual reference for what constitutes adequate validation evidence in the United States. The *Standards* define what validity evidence means and assign responsibilities to test developers, users, and score interpreters; they do not review specific tests. Use the *Standards* as the principled framework for deciding whether available evidence is sufficient for the intended use. A revision was announced in 2024 and is in progress; the 2014 edition remains current.</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>**Buros Mental Measurements Yearbook** is the most widely used resource for evaluating specific commercially available English-language tests. Each test receives two independent expert reviews covering Description, Development, Technical, Commentary, and Summary. Reviews are evaluative: they reach conclusions about adequacy, not merely describe content. Key limitations: covers only commercially published tests; two to three year publication lag; narrative rather than scored. Access through university library subscriptions (EBSCO, Ovid) or individual review purchase at buros.org.</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>**ITC Guidelines** from the International Test Commission define professional practice standards for responsible testing, not reviews of specific tests. Most relevant for this course: *Guidelines on Test Use* (2013), defining competencies expected of a responsible test user; *Guidelines for Translating and Adapting Tests* (2nd ed., 2017), required reading for any dissertation using a translated or adapted scale; and *Guidelines for Technology-Based Assessment* (ITC/ATP, 2022), increasingly relevant for app-delivered screening measures.</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>**COSMIN** is a specialist methodology for evaluating patient-reported outcome measures (PROMs) in health research. Most relevant for clinical and health psychology students selecting outcome measures for clinical trials or systematic reviews; less applicable to personality assessments, cognitive tests, or neuropsychological instruments. The COSMIN database at cosmin.nl catalogs systematic reviews of PROMs by construct.</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>In practice: use the *Standards* for principles, Buros for commercial test reviews, ITC for adaptation and technology contexts, and COSMIN for health-outcome PROMs.</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a><span class="fu">### What to Evaluate: Five Domains</span></span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>The following five domains provide the organizing structure for test evaluation. They draw directly on course content from previous chapters and map onto the rubric in Part 3.</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>**Domain 1: Test Description and Documentation.** What does the test claim to measure, for whom, and in what context? Are administration and scoring procedures fully specified? Is documentation available and complete? Documentation gaps are a warning sign: a scale with no manual and no consolidated validation studies has no evidentiary basis for use regardless of citation count.</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>**Domain 2: Test Development.** How were items generated? Was the item pool developed through a systematic process grounded in the construct definition? Was content validity established through expert review, target population input, or cognitive interviewing? Was the initial factor structure determined through an appropriate analytic process (EFA, then confirmatory replication in an independent sample)? *Domain 2 evaluates what was done during construction of the test. Domain 4 evaluates the accumulated validity evidence for the scores it produces. These are different questions: a test can have a well-documented development process but limited accumulated validity evidence, or vice versa. Do not use the same evidence to answer both.*</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>**Domain 3: Reliability.** What forms of reliability evidence are reported, for what types of scores, in what samples? Internal consistency evidence should specify coefficient type, value, and the sample from which it was obtained. Test-retest evidence should specify the interval and population. SEM should be reported and interpreted for the score ranges most relevant to the intended use. Reliability should be reported for demographic subgroups relevant to the intended application.</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>**Domain 4: Validity.** Content evidence documents that items comprehensively represent the intended construct. Structural evidence includes CFA with reported fit indices (CFI, RMSEA, SRMR) and factor loadings in samples relevant to the intended population. Convergent and discriminant evidence documents relationships with theoretically related and theoretically distinct constructs. Criterion evidence, whether concurrent or predictive, anchors scores to external outcomes. *Domain 4 evaluates accumulated evidence, not development procedures (see Domain 2).* The most important evaluative question is whether the available validity evidence is relevant to the specific intended use: evidence gathered in a different population for a different purpose does not automatically transfer.</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>**Domain 5: Norms, Fairness, and Special Populations.** Norms are the reference frame for clinical score interpretation. The evaluative questions are whether the norming sample is representative of and current for the population to whom scores will be compared, and whether subgroup norms are available for the demographic groups most relevant to the intended use. Fairness evidence connects to @sec-bias-fairness: DIF analyses document item-level differential functioning; measurement invariance testing documents whether the factor structure holds across groups; predictive bias analysis documents whether the test predicts criterion outcomes with equal accuracy across groups. A test that has never been evaluated for DIF, has not tested measurement invariance across relevant demographic groups, and has no predictive validity evidence for the populations it will be used with does not have an adequate fairness evidence base, regardless of how well-established it is in the literature.</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Finding Domain 5 Evidence</span></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>Domain 5 is where many students struggle because the evidence is not always easy to locate.</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>In a **technical manual**, check the chapters or sections on standardization and norms (for norming sample information), fairness or bias (for DIF results), and validity (for measurement invariance and predictive bias). Terminology is inconsistent across manuals: DIF may be called "differential item functioning," "item bias analysis," or appear within a fairness or equity section. Measurement invariance may be reported as "factorial invariance," "configural analysis," or "multiple-group CFA." Predictive bias may appear as "differential prediction" or "subgroup validity."</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>For **research scales**, search the original development article for any structural validity analysis by group (often a brief note in a supplementary section). Then search the literature using the scale name combined with terms such as "measurement invariance," "factorial invariance," "DIF," or "differential item functioning." Subsequent validation studies sometimes include fairness analyses the original article did not.</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>When you find nothing, that absence is itself the evidence to report. A thorough review names the gap and explains what it means: "No DIF analysis was identified for this scale across the demographic groups most relevant to my intended application. Given the scale will be used in a sample that is <span class="co">[</span><span class="ot">X</span><span class="co">]</span>, this represents a meaningful limitation on confidence in item-level fairness." Under the Hunsley and Mash good-enough standard, assess whether this gap prevents defensible use, limits it in ways that must be disclosed, or is minor given the stakes and purpose.</span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a><span class="fu">### A Note on Domain 6: Diagnostic Accuracy and Clinical Utility</span></span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>Domain 6 covers diagnostic accuracy and clinical utility and should be completed only when the test is being evaluated for clinical diagnostic or monitoring purposes. @sec-diagnostic-accuracy covers the underlying statistics. Within Domain 6, responsiveness to change and the minimum clinically important difference (MCID) apply only to instruments designed for repeated administration to detect progress over time. For instruments designed for initial diagnostic assessment or screening (not repeated monitoring), the absence of responsiveness evidence is not a limitation; the criterion simply does not apply. Note this explicitly in your review rather than treating it as a gap.</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part 3: Test Review Rubric</span></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a><span class="fu">### Using the Rubric</span></span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>The rubric operationalizes the five evaluation domains into specific criteria with defined scoring anchors. It applies to both commercially published tests and research-only scales.</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a>Each criterion is scored on a three-point scale that evaluates **what the reviewer does**, not what the test provides. A student who examines a criterion thoroughly and finds nothing earns full credit. A student who skips a criterion earns a zero regardless of whether evidence exists.</span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**0**: The reviewer does not address the criterion. Its absence from the review earns the 0, not the absence of evidence in the test.</span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1**: The reviewer addresses the criterion but incompletely: for example, reporting what the test provides without evaluating its adequacy, or noting a gap without discussing its implications.</span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**2**: The reviewer engages fully with the criterion: describing available evidence, evaluating its adequacy for the intended use, and, when evidence is absent or limited, identifying that gap explicitly and explaining what it means for confidence in the test under the Hunsley and Mash good-enough standard.</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>For research scales that do not use or claim normative interpretation, Criteria 5.1 and 5.2 should be marked **N/A** and excluded from the denominator when computing a percentage score.</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>The numeric total is a useful summary, but the profile across domains is more informative. A reviewer can earn an acceptable total while failing to engage with a critical domain. A 0 on any Domain 5 criterion is a significant finding regardless of the overall score and should be addressed explicitly in the Commentary. Identifying and interpreting an absence of evidence is itself a demonstration of evaluative skill.</span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Writing the Review</span></span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>A structured test review follows the five-section format used in Buros: Description, Development, Technical, Commentary, and Summary. The rubric guides the Technical section. The Commentary and Summary require integrating the technical evaluation into a clear recommendation: not "the test has some strengths and some limitations" but "for my stated purpose, the evidence is sufficient / insufficient / adequate with the following reservations, for the following reasons." A review that describes evidence without reaching a judgment is not complete.</span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>The full rubric with detailed scoring anchors for each criterion is available as a separate printable document. @tbl-rubric-summary provides an overview of the domain structure.</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tbl-rubric-summary, echo=FALSE}</span></span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Test Review Rubric: Domain summary. Each criterion is scored 0 (not addressed by reviewer), 1 (addressed partially), or 2 (addressed thoroughly, including interpretation of gaps). Full anchor descriptions are in the separate rubric handout."</span></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a>rubric_summary <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a>  <span class="at">Domain =</span> <span class="fu">c</span>(</span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1. Description and Documentation"</span>,</span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2. Test Development"</span>,</span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3. Reliability"</span>,</span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>    <span class="st">"4. Validity"</span>,</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5. Norms, Fairness, and Special Populations"</span>,</span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6. Diagnostic Accuracy and Clinical Utility (conditional)"</span></span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>  <span class="at">Criteria =</span> <span class="fu">c</span>(<span class="st">"4"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>, <span class="st">"6"</span>, <span class="st">"5"</span>, <span class="st">"3"</span>),</span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Max points</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"8"</span>, <span class="st">"8"</span>, <span class="st">"10"</span>, <span class="st">"12"</span>, <span class="st">"10 (or 6 if norms N/A)"</span>, <span class="st">"6 if applicable"</span>),</span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Key evaluative focus</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Construct definition and theoretical grounding; intended population clarity; documentation completeness"</span>,</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Item generation process; content validity procedures; structural validation sequence; development sample representativeness. Evaluates how the test was built, not the accumulated validity evidence (see Domain 4)."</span>,</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Coefficient type and adequacy for intended use; test-retest interval and sample appropriateness; SEM interpretation at relevant score ranges; subgroup reliability for intended populations"</span>,</span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Content, structural, convergent, discriminant, and criterion evidence; relevance of all evidence to the reviewer's specific intended use. Evaluates accumulated validity evidence, not development procedures (see Domain 2)."</span>,</span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Norming sample representativeness and currency; subgroup norms for intended populations; DIF analysis across relevant groups; measurement invariance; predictive bias. See 'Finding Domain 5 Evidence' in the chapter for search guidance."</span>,</span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Complete only for clinical diagnostic or monitoring use. Within this domain, responsiveness criteria apply only to instruments designed for repeated administration; note inapplicability rather than marking as a gap when the instrument is not designed for progress monitoring."</span></span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">N/A conditions</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a>    <span class="st">"None"</span>,</span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>    <span class="st">"None"</span>,</span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Criterion 3.3 (inter-rater): N/A if scoring is fully objective"</span>,</span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>    <span class="st">"None"</span>,</span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Criteria 5.1 and 5.2 (norms): N/A for research scales not designed for normative interpretation"</span>,</span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Entire domain: N/A if test is not evaluated for clinical diagnostic or monitoring use. Within domain, Criterion 6.3 (responsiveness): N/A if test is not designed for repeated progress monitoring."</span></span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(rubric_summary,</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Domain"</span>, <span class="st">"Criteria"</span>, <span class="st">"Max points"</span>, <span class="st">"Key evaluative focus"</span>, <span class="st">"N/A conditions"</span>),</span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a>      <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">1</span>, <span class="at">width =</span> <span class="st">"18%"</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">2</span>, <span class="at">width =</span> <span class="st">"7%"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">3</span>, <span class="at">width =</span> <span class="st">"11%"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">4</span>, <span class="at">width =</span> <span class="st">"42%"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">5</span>, <span class="at">width =</span> <span class="st">"22%"</span>)</span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a><span class="fu">### Applying the Rubric: A Worked Example</span></span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a>To illustrate how the rubric works in practice, consider a fictional but plausible scenario. A student selects the **Adaptive Functioning Inventory-Revised (AFI-R)**, a 36-item self-report scale measuring adaptive behavioral competence across three domains (social engagement, daily task management, and self-regulation), developed for adults aged 18 to 65 in clinical and community settings. The student is evaluating it for a dissertation examining adaptive functioning in an outpatient sample that is racially and ethnically diverse.</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a>For Criterion 1.1, the student writes: "The AFI-R manual grounds the construct in adaptive functioning theory, distinguishing it from related constructs such as life skills and functional impairment. The theoretical basis is adequately specified for the intended use." That earns a 2. For Criterion 1.2, the student notes that the manual specifies adults 18–65 but restricts the stated population to English-speaking, US-based participants and does not address what that restriction means for a clinically and culturally diverse sample. That earns a 1: the limitation is noted but its implications for the specific dissertation sample are not developed.</span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>For Domain 2, the student identifies that item development followed a documented content specification process with expert review (Criteria 2.1 and 2.2: 2 each), that EFA and CFA were conducted in separate samples with adequate fit (Criterion 2.3: 2), and that the development sample was predominantly White and college-educated. On Criterion 2.4 the student writes: "The development sample does not represent the clinical and ethnically diverse population for which this dissertation intends to use the AFI-R. This is a meaningful limitation on the generalizability of the developmental evidence to my context." That earns a 2: the gap was identified and its implications were articulated.</span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>The Domain 5 evaluation is where the profile becomes most consequential. The student notes that norming is nationally representative by age and gender but underrepresents racial and ethnic minority adults (Criterion 5.1: 1), that subgroup norms exist for age and gender only (Criterion 5.2: 1), that DIF was analyzed across gender and age but not race/ethnicity (Criterion 5.3: 1), that measurement invariance was established for gender at the scalar level but not tested across racial/ethnic groups (Criterion 5.4: 1), and on Criterion 5.5 writes: "No predictive bias analysis is reported by race or ethnicity, and the manual does not acknowledge this gap. For a dissertation comparing outcomes across a racially diverse clinical sample, this absence means I cannot assume that scores carry the same predictive meaning across groups. Under the Hunsley and Mash good-enough standard, this gap is not minor: it directly limits the defensibility of group comparisons that are central to the dissertation aims." That is a 2: the criterion was addressed thoroughly, the gap was named, its implications for the specific use were evaluated against the stakes involved.</span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a>The resulting profile shows a test with a solid developmental and internal validity foundation but a systematic fairness evidence gap across all five Domain 5 criteria for this specific intended use. The overall numeric score would be acceptable; the profile is not, for a dissertation comparing outcomes across a racially diverse outpatient sample. The student's Summary would recommend the AFI-R with significant reservations, name the fairness evidence gaps explicitly, and explain what additional validation evidence would be needed before the instrument could be used without qualification in the intended context.</span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a>The rubric is working as intended. The student did not earn scores by finding favorable evidence; they earned them by engaging thoroughly with every criterion, applying the good-enough standard to evaluate the stakes of each gap, and communicating clearly what the evidence means for the specific use being planned.</span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>Measurement is not a methods-section formality. It is a theoretical commitment: a claim that the numbers you collect represent the construct you intend to study, in the population you are studying, for the purpose you have in mind. That claim requires evidence, and the evidence has to be evaluated against the specific inference being drawn, not assumed on the basis of how often a scale has been cited.</span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a>The QMP literature documents, with some consistency, that this commitment is frequently not honored. The six questions and the evaluation framework developed in this chapter are practical tools for doing better. Neither requires capabilities beyond what any competent researcher already has. What they require is the discipline to apply them: to treat measurement as a scientific question rather than a logistical one, and to evaluate evidence against the stakes of the decision at hand.</span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>The test review assignment gives you a first opportunity to practice that discipline on a measure you have chosen because it is relevant to the work you intend to do. The standard you are holding it to is the standard your dissertation, your publications, and your clinical practice will eventually be held to.</span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further Reading</span></span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>American Educational Research Association, American Psychological Association, &amp; National Council on Measurement in Education. (2014). *Standards for educational and psychological testing*. AERA. https://www.testingstandards.net</span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>Flake, J. K., &amp; Fried, E. I. (2020). Measurement schmeasurement: Questionable measurement practices and how to avoid them. *Advances in Methods and Practices in Psychological Science*, *3*(4), 456–465. https://doi.org/10.1177/2515245920952393</span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>Flake, J. K., Pek, J., &amp; Hehman, E. (2017). Construct validation in social and personality research: Current practice and recommendations. *Social Psychological and Personality Science*, *8*(4), 370–378. https://doi.org/10.1177/1948550617693063</span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a>Hussey, I., &amp; Hughes, S. (2020). Hidden invalidity among 15 commonly used measures in social and personality psychology. *Advances in Methods and Practices in Psychological Science*, *3*(2), 166–184. https://doi.org/10.1177/2515245919882903</span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a>Hunsley, J., &amp; Mash, E. J. (Eds.). (2018). *A guide to assessments that work* (2nd ed.). Oxford University Press.</span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>International Test Commission. (2017). *ITC guidelines for translating and adapting tests* (2nd ed.). https://www.intestcom.org</span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a>Buros Center for Testing. *Mental Measurements Yearbook* (most recent edition). University of Nebraska–Lincoln. https://buros.org</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Measurement Theory and Psychometrics</em> by Ryan Farmer, PhD</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/rlfarmer27/psyc7304-resources/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlfarmer27/psyc7304-resources">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

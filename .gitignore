@@ -18,3 +18,8 @@ book/index.pdf
 ESite/
 og_slides/
 drafts_for_review/
+spring2027/
+
+# renv was started here but has no lockfile, so keep it local
+.Rprofile
+renv/

@@ -277,7 +277,7 @@ mh_df |>
 Three statistics matter in @tbl-mh-results:
 
 -   **MH χ²** tests whether item performance differs by group after conditioning on total score. A significant result indicates DIF is present.
--   **MH Δ (delta)** is the effect size. A negative delta means the item is easier for the focal group; a positive delta means it is easier for the reference group. The magnitude determines the ETS classification regardless of direction.
+-   **MH Δ (delta)** is the effect size. A negative delta means the item favors the reference group; a positive delta means it favors the focal group. The magnitude determines the ETS classification regardless of direction.
 -   **ETS classification** (A, B, or C) provides a practical severity rating. Class A indicates negligible DIF with no action required. Class B indicates moderate DIF warranting expert review. Class C indicates large DIF; the item should not be retained without substantive review.
 
 The thresholds are: \|Δ\| must be ≥ 1.0 *and* the result must be statistically significant to leave Class A. \|Δ\| ≥ 1.5 *and* statistical significance places an item in Class C.
@@ -341,31 +341,52 @@ kable(lr_models) |>
 
 Uniform DIF is indicated by a significant improvement from Model 1 to Model 2 (significant group term). Non-uniform DIF is indicated by a significant improvement from Model 2 to Model 3 (significant interaction term). Effect size is evaluated using R² change alongside the significance tests. A statistically significant finding with a very small R² change may not be practically meaningful, especially in large samples. Example results are provided in @tbl-lr-results.
 
-```{r lr-run, echo=FALSE, results='hide'}
-lr_result <- difLogistic(Data = items, group = group, focal.name = 1,
-                         match = total, type = "both",
-                         criterion = "LRT", alpha = 0.05)
+```{r lr-run, echo=FALSE}
+# Three nested models for one item, compared with likelihood ratio tests
+lr_dif <- function(j) {
+  y  <- items[[j]]
+  m1 <- glm(y ~ total,         family = binomial)
+  m2 <- glm(y ~ total + group, family = binomial)
+  m3 <- glm(y ~ total * group, family = binomial)
+  nagelkerke <- function(m) {
+    n <- length(y)
+    (1 - exp((m$deviance - m$null.deviance) / n)) / (1 - exp(-m$null.deviance / n))
+  }
+  data.frame(
+    Number      = j,
+    Uniform     = pchisq(m1$deviance - m2$deviance, 1, lower.tail = FALSE),
+    Interaction = pchisq(m2$deviance - m3$deviance, 1, lower.tail = FALSE),
+    R2          = nagelkerke(m3) - nagelkerke(m1)
+  )
+}
+lr_all <- do.call(rbind, lapply(1:15, lr_dif))
+lr_all$Type <- ifelse(lr_all$Interaction < .05, "Non-uniform",
+               ifelse(lr_all$Uniform < .05, "Uniform", "None flagged"))
+fmt_p <- function(p) ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p)))
 ```
 
 ```{r tbl-lr-results, echo=FALSE}
-#| tbl-cap: "Logistic regression DIF results for flagged items. The interaction term tests for non-uniform DIF, which MH cannot detect."
+#| tbl-cap: "Logistic regression DIF results for six of the 15 items. The interaction term tests for non-uniform DIF, which MH cannot detect."
 
-lr_df <- data.frame(
-  Item      = paste0("Item ", c(3, 5, 7, 9, 10, 13)),
-  Group_p   = c(".009", "<.001", ".03", ".004", ".13", ".02"),
-  Int_p     = c(".44", ".38", ".41", ".02", ".61", ".55"),
-  R2        = c(".018", ".041", ".015", ".031", ".009", ".012"),
-  Type      = c("Uniform", "Uniform", "Uniform", "Non-uniform", "—", "Uniform")
+lr_df <- lr_all[c(3, 5, 7, 10, 12, 13), ]
+lr_show <- data.frame(
+  Item = paste("Item", lr_df$Number),
+  U    = fmt_p(lr_df$Uniform),
+  I    = fmt_p(lr_df$Interaction),
+  R2   = sub("^0", "", sprintf("%.3f", lr_df$R2)),
+  Type = lr_df$Type
 )
-kable(lr_df,
+kable(lr_show,
       col.names = c("Item", "Group term p", "Interaction p", "R² change", "DIF type"),
-      align = "lcccc") |>
+      row.names = FALSE, align = "lcccc") |>
   kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE) |>
   row_spec(0, background = "#2E4057", color = "white") |>
-  row_spec(4, background = "#FFF2CC")
+  row_spec(which(lr_show$Type == "Non-uniform"), background = "#FFF2CC")
 ```
 
-The results for Item 9 are instructive. MH classified it as Class C with Δ = −1.6, suggesting large uniform DIF favoring the focal group. The logistic regression interaction term is significant (*p* = .02), revealing that the pattern is actually non-uniform: the group difference in item performance changes across ability levels. MH averaged over this crossing pattern and reported it as a consistent direction of DIF, which is misleading. Logistic regression reveals the more complex picture.
+The results for Item 12 are instructive. MH placed it in Class A (Δ = `r sprintf("%.2f", delta[12])`, *p* = `r fmt_p(mh_result$p.value[12])`), and a review based on MH alone would stop there. The interaction term in the logistic regression is significant (*p* = `r fmt_p(lr_all$Interaction[12])`): the difference between the groups changes across ability levels. MH averaged over a pattern that runs in opposite directions, and the two directions canceled out. The *p* value is close to .05, so the finding should be checked in another sample before anyone acts on it.
+
+Item 7 shows a different kind of disagreement. Logistic regression flags uniform DIF (*p* = `r fmt_p(lr_all$Uniform[7])`), and MH does not (*p* = `r fmt_p(mh_result$p.value[7])`). The two methods ask nearly the same question in slightly different ways, and a result near the cutoff can fall on either side. Neither statistic settles the matter. Both items should go to expert review.
 
 **Why MH is still widely used.** If logistic regression is more capable, why does MH dominate applied testing? The answer is historical and practical, not statistical. MH was developed at ETS decades before logistic regression DIF became standard, and its delta metric and A/B/C classification system became embedded in testing practice. Most published test manuals report MH results. The multiplicity concern (that running many significance tests inflates Type I error) applies equally to both methods, so it is not a reason to prefer MH. When logistic regression is available, it should be used. When reading applied reports, MH results need to be understood and evaluated critically.
 
@@ -934,9 +955,15 @@ Item Response Theory (IRT) offers a more principled approach. IRT models the rel
 
 The conceptual question is identical: do examinees from different groups who have the same latent trait level respond differently to this item? What changes is the precision and cleanliness of the ability estimate used to answer it.
 
-IRT-based DIF is not covered in this chapter because it requires a foundation in IRT that has not yet been established. @sec-irt introduces IRT as a measurement framework and revisits DIF from an IRT perspective, including a discussion of when IRT-based methods are worth the additional complexity and when classical methods are adequate.
+IRT-based DIF is not covered in this chapter. It builds on @sec-irt, which introduces IRT as a measurement framework.
 
 ------------------------------------------------------------------------
+
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 10** goes with this chapter. It uses a different reading test from the one in this chapter. Data: [reading_dif.csv](../data/reading_dif.csv). You can use any program. @sec-weekly-code has the R code.
+:::
 
 ## Summary
 

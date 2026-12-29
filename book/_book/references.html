@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>References – Measurement Theory and Psychometrics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/chapter_software_guide.html" rel="next">
+<link href="./chapters/chapter_qmp_test_evaluation.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-aef44f99328e2dad432e5e8a4158942f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b5cbca4dbdd3803eb25bc03faa5f3c3b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Measurement Theory and Psychometrics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/rlfarmer27/psyc7304-resources/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Scores and What They Mean</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_philosophy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Are We Doing When We Measure?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_statistical_foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Statistical Foundations and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_ctt_latent_variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">What Is Behind a Score?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_validity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validity</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Models That Connect Items to Attributes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_efa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Exploratory Factor Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_cfa_part1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Confirmatory Factor Analysis: Part 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_cfa_part2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Confirmatory Factor Analysis: Part 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_scale_development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Scale Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_irt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Item Response Theory</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Using Scores Fairly and Well</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_bias_fairness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Do Scores Mean the Same for Everyone?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_diagnostic_accuracy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Does the Test Actually Classify People Correctly?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_qmp_test_evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Was This Measure Worth Using?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter_software_guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Software Guide</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">References</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-aeraStandardsEducationalPsychological2014" class="csl-entry" role="listitem">
+American Educational Research Association, American Psychological
+Association, &amp; National Council on Measurement in Education. (2014).
+<em>Standards for educational and psychological testing</em>. American
+Educational Research Association. <a href="https://www.testingstandards.net/open-access-files.html">https://www.testingstandards.net/open-access-files.html</a>
+</div>
+<div id="ref-apaEthicalPrinciplesPsychologists2017" class="csl-entry" role="listitem">
+American Psychological Association. (2017). <em>Ethical principles of
+psychologists and code of conduct (2002, amended effective
+<span>June</span> 1, 2010, and <span>January</span> 1, 2017)</em>. <a href="https://www.apa.org/ethics/code">https://www.apa.org/ethics/code</a>
+</div>
+<div id="ref-apaApologyPeopleColor2021" class="csl-entry" role="listitem">
+American Psychological Association. (2021). <em>Apology to people of
+color for <span>APA</span>’s role in promoting, perpetuating, and
+failing to challenge racism, racial discrimination, and human hierarchy
+in <span>U.S.</span></em> <a href="https://www.apa.org/about/policy/racism-apology">https://www.apa.org/about/policy/racism-apology</a>
+</div>
+<div id="ref-asaEthicalGuidelinesStatistical2022" class="csl-entry" role="listitem">
+American Statistical Association. (2022). <em>Ethical guidelines for
+statistical practice</em>. <a href="https://www.amstat.org/your-career/ethical-guidelines-for-statistical-practice">https://www.amstat.org/your-career/ethical-guidelines-for-statistical-practice</a>
+</div>
+<div id="ref-ariasValidReliableMeasure2020" class="csl-entry" role="listitem">
+Arias, V. B., Ponce, F. P., Bruggeman, M., Flores, N., &amp; Jenaro, C.
+(2020). A valid and reliable measure of nothing: Disentangling the
+<span>“<span>Gavagai</span> effect”</span> in survey data.
+<em>PeerJ</em>, <em>8</em>, e10209. <a href="https://doi.org/10.7717/peerj.10209">https://doi.org/10.7717/peerj.10209</a>
+</div>
+<div id="ref-asimovRovingMind1983" class="csl-entry" role="listitem">
+Asimov, I. (1983). <em>The roving mind</em>. Prometheus Books.
+</div>
+<div id="ref-bellImpactMeasurementModel2024" class="csl-entry" role="listitem">
+Bell, S. M., Chalmers, R. P., &amp; Flora, D. B. (2024). The impact of
+measurement model misspecification on coefficient omega estimates of
+composite reliability. <em>Educational and Psychological
+Measurement</em>, <em>84</em>(1), 5–39. <a href="https://doi.org/10.1177/00131644231155804">https://doi.org/10.1177/00131644231155804</a>
+</div>
+<div id="ref-blampiedReliableChangeReliable2022" class="csl-entry" role="listitem">
+Blampied, N. M. (2022). Reliable change and the reliable change index:
+Still useful after all these years? <em>The Cognitive Behaviour
+Therapist</em>, <em>15</em>, e50. <a href="https://doi.org/10.1017/S1754470X22000484">https://doi.org/10.1017/S1754470X22000484</a>
+</div>
+<div id="ref-bollenIndicatorMethodology2001" class="csl-entry" role="listitem">
+Bollen, K. A. (2001). Indicator: methodology. In N. J. Smelser &amp; P.
+B. Baltes (Eds.), <em>International encyclopedia of the social &amp;
+behavioral sciences</em> (pp. 7282–7287). Elsevier.
+</div>
+<div id="ref-bollenLatentVariablesPsychology2002" class="csl-entry" role="listitem">
+Bollen, K. A. (2002). Latent variables in psychology and the social
+sciences. <em>Annual Review of Psychology</em>, <em>53</em>(1), 605–634.
+<a href="https://doi.org/10.1146/annurev.psych.53.100901.135239">https://doi.org/10.1146/annurev.psych.53.100901.135239</a>
+</div>
+<div id="ref-bollenDefenseCausalformativeIndicators2017" class="csl-entry" role="listitem">
+Bollen, K. A., &amp; Diamantopoulos, A. (2017). In defense of
+causal-formative indicators: A minority report. <em>Psychological
+Methods</em>, <em>22</em>(3), 581–596. <a href="https://doi.org/10.1037/met0000056">https://doi.org/10.1037/met0000056</a>
+</div>
+<div id="ref-bollenConventionalWisdomMeasurement1991" class="csl-entry" role="listitem">
+Bollen, K., &amp; Lennox, R. (1991). Conventional wisdom on measurement:
+A structural equation perspective. <em>Psychological Bulletin</em>,
+<em>110</em>(2), 305–314. <a href="https://doi.org/10.1037/0033-2909.110.2.305">https://doi.org/10.1037/0033-2909.110.2.305</a>
+</div>
+<div id="ref-borsboomTruthEvidenceValidity2013" class="csl-entry" role="listitem">
+Borsboom, D., &amp; Markus, K. A. (2013). Truth and evidence in validity
+theory. <em>Journal of Educational Measurement</em>, <em>50</em>(1),
+110–114. <a href="https://doi.org/10.1111/jedm.12006">https://doi.org/10.1111/jedm.12006</a>
+</div>
+<div id="ref-borsboomTrueScoresLatent2002" class="csl-entry" role="listitem">
+Borsboom, D., &amp; Mellenbergh, G. J. (2002). True scores, latent
+variables, and constructs: A comment on <span>Schmidt</span> and
+<span>Hunter</span>. <em>Intelligence</em>, <em>30</em>, 505–514. <a href="https://doi.org/10.1016/S0160-2896(02)00082-X">https://doi.org/10.1016/S0160-2896(02)00082-X</a>
+</div>
+<div id="ref-borsboomWhyPsychometricsNot2004" class="csl-entry" role="listitem">
+Borsboom, D., &amp; Mellenbergh, G. J. (2004). Why psychometrics is not
+pathological: A comment on <span>Michell</span>. <em>Theory &amp;
+Psychology</em>, <em>14</em>(1), 105–120. <a href="https://doi.org/10.1177/0959354304040200">https://doi.org/10.1177/0959354304040200</a>
+</div>
+<div id="ref-borsboomTheoreticalStatusLatent2003" class="csl-entry" role="listitem">
+Borsboom, D., Mellenbergh, G. J., &amp; van Heerden, J. (2003). The
+theoretical status of latent variables. <em>Psychological Review</em>,
+<em>110</em>(2), 203–219. <a href="https://doi.org/10.1037/0033-295X.110.2.203">https://doi.org/10.1037/0033-295X.110.2.203</a>
+</div>
+<div id="ref-borsboomConceptValidity2004" class="csl-entry" role="listitem">
+Borsboom, D., Mellenbergh, G. J., &amp; van Heerden, J. (2004). The
+concept of validity. <em>Psychological Review</em>, <em>111</em>(4),
+1061–1071. <a href="https://doi.org/10.1037/0033-295X.111.4.1061">https://doi.org/10.1037/0033-295X.111.4.1061</a>
+</div>
+<div id="ref-borsboomRaschModelConjoint2008" class="csl-entry" role="listitem">
+Borsboom, D., &amp; Zand Scholten, A. (2008). The <span>Rasch</span>
+model and conjoint measurement theory from the perspective of
+psychometrics. <em>Theory &amp; Psychology</em>, <em>18</em>(1),
+111–117. <a href="https://doi.org/10.1177/0959354307086925">https://doi.org/10.1177/0959354307086925</a>
+</div>
+<div id="ref-bossuytSTARD2015" class="csl-entry" role="listitem">
+Bossuyt, P. M., Reitsma, J. B., Bruns, D. E., Gatsonis, C. A., Glasziou,
+P. P., Irwig, L., Lijmer, J. G., Moher, D., Rennie, D., de Vet, H. C.
+W., Kressel, H. Y., Rifai, N., Golub, R. M., Altman, D. G., Hooft, L.,
+Korevaar, D. A., &amp; Cohen, J. F. (2015). <span>STARD</span> 2015: An
+updated list of essential items for reporting diagnostic accuracy
+studies. <em>BMJ</em>, <em>351</em>, h5527. <a href="https://doi.org/10.1136/bmj.h5527">https://doi.org/10.1136/bmj.h5527</a>
+</div>
+<div id="ref-boxRobustnessStrategyScientific1979" class="csl-entry" role="listitem">
+Box, G. E. P. (1979). Robustness in the strategy of scientific model
+building. In R. L. Launer &amp; G. N. Wilkinson (Eds.), <em>Robustness
+in statistics</em> (pp. 201–236). Academic Press.
+</div>
+<div id="ref-bridgmanLogicModernPhysics1927" class="csl-entry" role="listitem">
+Bridgman, P. W. (1927). <em>The logic of modern physics</em>. Macmillan.
+</div>
+<div id="ref-briggsHistoricalConceptualFoundations2021" class="csl-entry" role="listitem">
+Briggs, D. C. (2021). <em>Historical and conceptual foundations of
+measurement in the human sciences: Credos and controversies</em>.
+Routledge.
+</div>
+<div id="ref-brighamStudyAmericanIntelligence1923" class="csl-entry" role="listitem">
+Brigham, C. C. (1923). <em>A study of <span>American</span>
+intelligence</em>. Princeton University Press.
+</div>
+<div id="ref-brighamIntelligenceTestsImmigrant1930" class="csl-entry" role="listitem">
+Brigham, C. C. (1930). Intelligence tests of immigrant groups.
+<em>Psychological Review</em>, <em>37</em>(2), 158–165. <a href="https://doi.org/10.1037/h0072570">https://doi.org/10.1037/h0072570</a>
+</div>
+<div id="ref-campbellConvergentDiscriminantValidation1959" class="csl-entry" role="listitem">
+Campbell, D. T., &amp; Fiske, D. W. (1959). Convergent and discriminant
+validation by the multitrait-multimethod matrix. <em>Psychological
+Bulletin</em>, <em>56</em>(2), 81–105. <a href="https://doi.org/10.1037/h0046016">https://doi.org/10.1037/h0046016</a>
+</div>
+<div id="ref-changInventingTemperatureMeasurement2004" class="csl-entry" role="listitem">
+Chang, H. (2004). <em>Inventing temperature: Measurement and scientific
+progress</em>. Oxford University Press. <a href="https://doi.org/10.1093/0195171276.001.0001">https://doi.org/10.1093/0195171276.001.0001</a>
+</div>
+<div id="ref-cheungTestingFactorialInvariance1999" class="csl-entry" role="listitem">
+Cheung, G. W., &amp; Rensvold, R. B. (1999). Testing <span>Factorial
+Invariance</span> across <span>Groups</span>: <span>A
+Reconceptualization</span> and <span>Proposed New Method</span>.
+<em>Journal of Management</em>, <em>25</em>(1), 1–27. <a href="https://doi.org/10.1177/014920639902500101">https://doi.org/10.1177/014920639902500101</a>
+</div>
+<div id="ref-chouldechovaFairPrediction2017" class="csl-entry" role="listitem">
+Chouldechova, A. (2017). Fair prediction with disparate impact: A study
+of bias in recidivism prediction instruments. <em>Big Data</em>,
+<em>5</em>(2), 153–163. <a href="https://doi.org/10.1089/big.2016.0047">https://doi.org/10.1089/big.2016.0047</a>
+</div>
+<div id="ref-cohenSTARD2016" class="csl-entry" role="listitem">
+Cohen, J. F., Korevaar, D. A., Altman, D. G., Bruns, D. E., Gatsonis, C.
+A., Hooft, L., Irwig, L., Levine, D., Reitsma, J. B., de Vet, H. C. W.,
+&amp; Bossuyt, P. M. M. (2016). <span>STARD</span> 2015 guidelines for
+reporting diagnostic accuracy studies: Explanation and elaboration.
+<em>BMJ Open</em>, <em>6</em>(11), e012799. <a href="https://doi.org/10.1136/bmjopen-2016-012799">https://doi.org/10.1136/bmjopen-2016-012799</a>
+</div>
+<div id="ref-cronbachConstructValidityPsychological1955" class="csl-entry" role="listitem">
+Cronbach, L. J., &amp; Meehl, P. E. (1955). Construct validity in
+psychological tests. <em>Psychological Bulletin</em>, <em>52</em>(4),
+281–302. <a href="https://doi.org/10.1037/h0040957">https://doi.org/10.1037/h0040957</a>
+</div>
+<div id="ref-faganNomogramBayes1975" class="csl-entry" role="listitem">
+Fagan, T. J. (1975). Nomogram for <span>Bayes</span>’s theorem. <em>New
+England Journal of Medicine</em>, <em>293</em>(5), 257. <a href="https://doi.org/10.1056/NEJM197507312930513">https://doi.org/10.1056/NEJM197507312930513</a>
+</div>
+<div id="ref-feestOperationismPsychologyEpistemology2025" class="csl-entry" role="listitem">
+Feest, U. (2025). <em>Operationism in psychology: An epistemology of
+exploration</em>. University of Chicago Press.
+</div>
+<div id="ref-flake2020" class="csl-entry" role="listitem">
+Flake, J. K., &amp; Fried, E. I. (2020). Measurement schmeasurement:
+Questionable measurement practices and how to avoid them. <em>Advances
+in Methods and Practices in Psychological Science</em>, <em>3</em>(4),
+456–465. <a href="https://doi.org/10.1177/2515245920952393">https://doi.org/10.1177/2515245920952393</a>
+</div>
+<div id="ref-friedLackTheoryBuilding2020" class="csl-entry" role="listitem">
+Fried, E. I. (2020). Lack of theory building and testing impedes
+progress in the factor and network literature. <em>Psychological
+Inquiry</em>, <em>31</em>(4), 271–288. <a href="https://doi.org/10.1080/1047840X.2020.1853461">https://doi.org/10.1080/1047840X.2020.1853461</a>
+</div>
+<div id="ref-goodmanWordsWorksWorlds1975" class="csl-entry" role="listitem">
+Goodman, N. (1975). Words, works, worlds. <em>Erkenntnis</em>,
+<em>9</em>(1), 57–73. <a href="https://doi.org/10.1007/BF00223133">https://doi.org/10.1007/BF00223133</a>
+</div>
+<div id="ref-haigAbductiveTheoryScientific2005" class="csl-entry" role="listitem">
+Haig, B. D. (2005). An abductive theory of scientific method.
+<em>Psychological Methods</em>, <em>10</em>(4), 371–388. <a href="https://doi.org/10.1037/1082-989X.10.4.371">https://doi.org/10.1037/1082-989X.10.4.371</a>
+</div>
+<div id="ref-hanleyMcNeil1982" class="csl-entry" role="listitem">
+Hanley, J. A., &amp; McNeil, B. J. (1982). The meaning and use of the
+area under a receiver operating characteristic (<span>ROC</span>) curve.
+<em>Radiology</em>, <em>143</em>(1), 29–36. <a href="https://doi.org/10.1148/radiology.143.1.7063747">https://doi.org/10.1148/radiology.143.1.7063747</a>
+</div>
+<div id="ref-hausknechtRetestingSelectionMetaanalysis2007" class="csl-entry" role="listitem">
+Hausknecht, J. P., Halpert, J. A., Di Paolo, N. T., &amp; Moriarty
+Gerrard, M. O. (2007). Retesting in selection: A meta-analysis of
+coaching and practice effects for tests of cognitive ability.
+<em>Journal of Applied Psychology</em>, <em>92</em>(2), 373–385. <a href="https://doi.org/10.1037/0021-9010.92.2.373">https://doi.org/10.1037/0021-9010.92.2.373</a>
+</div>
+<div id="ref-hillWhenRaterReliability2012" class="csl-entry" role="listitem">
+Hill, H. C., Charalambous, C. Y., &amp; Kraft, M. A. (2012). When rater
+reliability is not enough: Teacher observation systems and a case for
+the generalizability study. <em>Educational Researcher</em>,
+<em>41</em>(2), 56–64. <a href="https://doi.org/10.3102/0013189X12437203">https://doi.org/10.3102/0013189X12437203</a>
+</div>
+<div id="ref-hollandthayer1986" class="csl-entry" role="listitem">
+Holland, P. W., &amp; Thayer, D. T. (1986). Differential item
+performance and the <span>Mantel-Haenszel</span> procedure. In H. Wainer
+&amp; H. I. Braun (Eds.), <em>Test validity</em> (1st ed., pp. 129–145).
+Lawrence Erlbaum Associates.
+</div>
+<div id="ref-hullPrinciplesBehaviorIntroduction1943" class="csl-entry" role="listitem">
+Hull, C. L. (1943). <em>Principles of behavior: An introduction to
+behavior theory</em>. Appleton-Century.
+</div>
+<div id="ref-hussey2020" class="csl-entry" role="listitem">
+Hussey, I., &amp; Hughes, S. (2020). Hidden invalidity among 15 commonly
+used measures in social and personality psychology. <em>Advances in
+Methods and Practices in Psychological Science</em>, <em>3</em>(2),
+166–184. <a href="https://doi.org/10.1177/2515245919882903">https://doi.org/10.1177/2515245919882903</a>
+</div>
+<div id="ref-jcgmInternationalVocabularyMetrology2012" class="csl-entry" role="listitem">
+Joint Committee for Guides in Metrology. (2012). <em>International
+vocabulary of metrology: Basic and general concepts and associated terms
+(<span>VIM</span>)</em> (JCGM 200:2012; 3rd ed.). Bureau International
+des Poids et Mesures. <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">https://www.bipm.org/en/committees/jc/jcgm/publications</a>
+</div>
+<div id="ref-kaneArgumentbasedApproachValidity1992" class="csl-entry" role="listitem">
+Kane, M. T. (1992). An argument-based approach to validity.
+<em>Psychological Bulletin</em>, <em>112</em>(3), 527–535. <a href="https://doi.org/10.1037/0033-2909.112.3.527">https://doi.org/10.1037/0033-2909.112.3.527</a>
+</div>
+<div id="ref-kanePraisePluralismComment2006" class="csl-entry" role="listitem">
+Kane, M. T. (2006). In praise of pluralism: A comment on
+<span>Borsboom</span>. <em>Psychometrika</em>, <em>71</em>(3), 441–445.
+<a href="https://doi.org/10.1007/s11336-006-1491-2">https://doi.org/10.1007/s11336-006-1491-2</a>
+</div>
+<div id="ref-kaneValidatingInterpretationsUses2013" class="csl-entry" role="listitem">
+Kane, M. T. (2013a). Validating the interpretations and uses of test
+scores. <em>Journal of Educational Measurement</em>, <em>50</em>(1),
+1–73. <a href="https://doi.org/10.1111/jedm.12000">https://doi.org/10.1111/jedm.12000</a>
+</div>
+<div id="ref-kaneValidationPragmaticScientific2013" class="csl-entry" role="listitem">
+Kane, M. T. (2013b). Validation as a pragmatic, scientific activity.
+<em>Journal of Educational Measurement</em>, <em>50</em>(1), 115–122. <a href="https://doi.org/10.1111/jedm.12007">https://doi.org/10.1111/jedm.12007</a>
+</div>
+<div id="ref-kaneTorresIrribarraPerspective2024" class="csl-entry" role="listitem">
+Kane, M. T. (2024). <span>Torres Irribarra</span>’s perspective on
+measurement: A commentary. <em>Integrative Psychological and Behavioral
+Science</em>, <em>58</em>(4), 1480–1489. <a href="https://doi.org/10.1007/s12124-021-09650-8">https://doi.org/10.1007/s12124-021-09650-8</a>
+</div>
+<div id="ref-keenanReadingComprehensionTests2008" class="csl-entry" role="listitem">
+Keenan, J. M., Betjemann, R. S., &amp; Olson, R. K. (2008). Reading
+comprehension tests vary in the skills they assess: Differential
+dependence on decoding and oral comprehension. <em>Scientific Studies of
+Reading</em>, <em>12</em>(3), 281–300. <a href="https://doi.org/10.1080/10888430802132279">https://doi.org/10.1080/10888430802132279</a>
+</div>
+<div id="ref-kooGuidelineSelectingReporting2016" class="csl-entry" role="listitem">
+Koo, T. K., &amp; Li, M. Y. (2016). A guideline of selecting and
+reporting intraclass correlation coefficients for reliability research.
+<em>Journal of Chiropractic Medicine</em>, <em>15</em>(2), 155–163. <a href="https://doi.org/10.1016/j.jcm.2016.02.012">https://doi.org/10.1016/j.jcm.2016.02.012</a>
+</div>
+<div id="ref-kroenkePHQ9_2001" class="csl-entry" role="listitem">
+Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001). The
+<span>PHQ-9</span>: Validity of a brief depression severity measure.
+<em>Journal of General Internal Medicine</em>, <em>16</em>(9), 606–613.
+<a href="https://doi.org/10.1046/j.1525-1497.2001.016009606.x">https://doi.org/10.1046/j.1525-1497.2001.016009606.x</a>
+</div>
+<div id="ref-kuncelComprehensiveMetaAnalysis2001" class="csl-entry" role="listitem">
+Kuncel, N. R., Hezlett, S. A., &amp; Ones, D. S. (2001). A comprehensive
+meta-analysis of the predictive validity of the <span>Graduate Record
+Examinations</span>: <span>Implications</span> for graduate student
+selection and performance. <em>Psychological Bulletin</em>,
+<em>127</em>(1), 162–181. <a href="https://doi.org/10.1037/0033-2909.127.1.162">https://doi.org/10.1037/0033-2909.127.1.162</a>
+</div>
+<div id="ref-lanceSourcesFourCommonly2006" class="csl-entry" role="listitem">
+Lance, C. E., Butts, M. M., &amp; Michels, L. C. (2006). The sources of
+four commonly reported cutoff criteria: What did they really say?
+<em>Organizational Research Methods</em>, <em>9</em>(2), 202–220. <a href="https://doi.org/10.1177/1094428105284919">https://doi.org/10.1177/1094428105284919</a>
+</div>
+<div id="ref-lewisDataManagement2024" class="csl-entry" role="listitem">
+Lewis, C. (2024). <em>Data management in large-scale education
+research</em>. Chapman &amp; Hall/CRC. <a href="https://doi.org/10.1201/9781032622835">https://doi.org/10.1201/9781032622835</a>
+</div>
+<div id="ref-lordStatisticalTreatmentFootball1953" class="csl-entry" role="listitem">
+Lord, F. M. (1953). On the statistical treatment of football numbers.
+<em>American Psychologist</em>, <em>8</em>(12), 750–751. <a href="https://doi.org/10.1037/h0063675">https://doi.org/10.1037/h0063675</a>
+</div>
+<div id="ref-lordStatisticalTheoriesMental1968" class="csl-entry" role="listitem">
+Lord, F. M., &amp; Novick, M. R. (1968). <em>Statistical theories of
+mental test scores</em>. Addison-Wesley.
+</div>
+<div id="ref-luceSimultaneousConjointMeasurement1964" class="csl-entry" role="listitem">
+Luce, R. D., &amp; Tukey, J. W. (1964). Simultaneous conjoint
+measurement: A new type of fundamental measurement. <em>Journal of
+Mathematical Psychology</em>, <em>1</em>(1), 1–27. <a href="https://doi.org/10.1016/0022-2496(64)90015-X">https://doi.org/10.1016/0022-2496(64)90015-X</a>
+</div>
+<div id="ref-maccorquodaleDistinctionHypotheticalConstructs1948" class="csl-entry" role="listitem">
+MacCorquodale, K., &amp; Meehl, P. E. (1948). On a distinction between
+hypothetical constructs and intervening variables. <em>Psychological
+Review</em>, <em>55</em>(2), 95–107. <a href="https://doi.org/10.1037/h0056029">https://doi.org/10.1037/h0056029</a>
+</div>
+<div id="ref-magisGeneralFrameworkPackage2010" class="csl-entry" role="listitem">
+Magis, D., Béland, S., Tuerlinckx, F., &amp; De Boeck, P. (2010). A
+general framework and an <span>R</span> package for the detection of
+dichotomous differential item functioning. <em>Behavior Research
+Methods</em>, <em>42</em>(3), 847–862. <a href="https://doi.org/10.3758/BRM.42.3.847">https://doi.org/10.3758/BRM.42.3.847</a>
+</div>
+<div id="ref-maulRethinkingTraditionalMethods2017" class="csl-entry" role="listitem">
+Maul, A. (2017). Rethinking traditional methods of survey validation.
+<em>Measurement: Interdisciplinary Research and Perspectives</em>,
+<em>15</em>(2), 51–69. <a href="https://doi.org/10.1080/15366367.2017.1348108">https://doi.org/10.1080/15366367.2017.1348108</a>
+</div>
+<div id="ref-mazzaAddressingItemLevel2015" class="csl-entry" role="listitem">
+Mazza, G. L., Enders, C. K., &amp; Ruehlman, L. S. (2015). Addressing
+item-level missing data: <span>A</span> comparison of proration and full
+information maximum likelihood estimation. <em>Multivariate Behavioral
+Research</em>, <em>50</em>(5), 504–519. <a href="https://doi.org/10.1080/00273171.2015.1068157">https://doi.org/10.1080/00273171.2015.1068157</a>
+</div>
+<div id="ref-mcfallTreatSDT1999" class="csl-entry" role="listitem">
+McFall, R. M., &amp; Treat, T. A. (1999). Quantifying the information
+value of clinical assessments with signal detection theory. <em>Annual
+Review of Psychology</em>, <em>50</em>, 215–241. <a href="https://doi.org/10.1146/annurev.psych.50.1.215">https://doi.org/10.1146/annurev.psych.50.1.215</a>
+</div>
+<div id="ref-mcneishThanksCoefficientAlpha2018" class="csl-entry" role="listitem">
+McNeish, D. (2018). Thanks coefficient alpha, we’ll take it from here.
+<em>Psychological Methods</em>, <em>23</em>(3), 412–433. <a href="https://doi.org/10.1037/met0000144">https://doi.org/10.1037/met0000144</a>
+</div>
+<div id="ref-mcneishThinkingTwiceSum2020" class="csl-entry" role="listitem">
+McNeish, D., &amp; Wolf, M. G. (2020). Thinking twice about sum scores.
+<em>Behavior Research Methods</em>, <em>52</em>(6), 2287–2305. <a href="https://doi.org/10.3758/s13428-020-01398-0">https://doi.org/10.3758/s13428-020-01398-0</a>
+</div>
+<div id="ref-meehlTheoreticalRisksTabular1978" class="csl-entry" role="listitem">
+Meehl, P. E. (1978). Theoretical risks and tabular asterisks: <span>Sir
+Karl</span>, <span>Sir Ronald</span>, and the slow progress of soft
+psychology. <em>Journal of Consulting and Clinical Psychology</em>,
+<em>46</em>(4), 806–834. <a href="https://doi.org/10.1037/0022-006X.46.4.806">https://doi.org/10.1037/0022-006X.46.4.806</a>
+</div>
+<div id="ref-messickValidityPsychologicalAssessment1995" class="csl-entry" role="listitem">
+Messick, S. (1995). Validity of psychological assessment: Validation of
+inferences from persons’ responses and performances as scientific
+inquiry into score meaning. <em>American Psychologist</em>,
+<em>50</em>(9), 741–749. <a href="https://doi.org/10.1037/0003-066X.50.9.741">https://doi.org/10.1037/0003-066X.50.9.741</a>
+</div>
+<div id="ref-meyerPracticalTips2018" class="csl-entry" role="listitem">
+Meyer, M. N. (2018). Practical tips for ethical data sharing.
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<em>1</em>(1), 131–144. <a href="https://doi.org/10.1177/2515245917747656">https://doi.org/10.1177/2515245917747656</a>
+</div>
+<div id="ref-michellQuantitativeScienceDefinition1997" class="csl-entry" role="listitem">
+Michell, J. (1997). Quantitative science and the definition of
+measurement in psychology. <em>British Journal of Psychology</em>,
+<em>88</em>(3), 355–383. <a href="https://doi.org/10.1111/j.2044-8295.1997.tb02641.x">https://doi.org/10.1111/j.2044-8295.1997.tb02641.x</a>
+</div>
+<div id="ref-michellNormalSciencePathological2000" class="csl-entry" role="listitem">
+Michell, J. (2000). Normal science, pathological science and
+psychometrics. <em>Theory &amp; Psychology</em>, <em>10</em>(5),
+639–667. <a href="https://doi.org/10.1177/0959354300105004">https://doi.org/10.1177/0959354300105004</a>
+</div>
+<div id="ref-michellQualitativeResearchMeets2011" class="csl-entry" role="listitem">
+Michell, J. (2011). Qualitative research meets the ghost of
+<span>Pythagoras</span>. <em>Theory &amp; Psychology</em>,
+<em>21</em>(2), 241–259. <a href="https://doi.org/10.1177/0959354310391351">https://doi.org/10.1177/0959354310391351</a>
+</div>
+<div id="ref-millerTypicalPhysicsPhD2019" class="csl-entry" role="listitem">
+Miller, C. W., Zwickl, B. M., Posselt, J. R., Silvestrini, R. T., &amp;
+Hodapp, T. (2019). Typical physics <span class="nocase">Ph.D.
+admissions</span> criteria limit access to underrepresented groups but
+fail to predict doctoral completion. <em>Science Advances</em>,
+<em>5</em>(1), eaat7550. <a href="https://doi.org/10.1126/sciadv.aat7550">https://doi.org/10.1126/sciadv.aat7550</a>
+</div>
+<div id="ref-molenaarManifestoPsychologyIdiographic2004" class="csl-entry" role="listitem">
+Molenaar, P. C. M. (2004). A manifesto on psychology as idiographic
+science: Bringing the person back into scientific psychology, this time
+forever. <em>Measurement: Interdisciplinary Research and
+Perspectives</em>, <em>2</em>(4), 201–218. <a href="https://doi.org/10.1207/s15366359mea0204_1">https://doi.org/10.1207/s15366359mea0204_1</a>
+</div>
+<div id="ref-nasemReproducibilityReplicability2019" class="csl-entry" role="listitem">
+National Academies of Sciences, Engineering, and Medicine. (2019).
+<em>Reproducibility and replicability in science</em>. National
+Academies Press. <a href="https://doi.org/10.17226/25303">https://doi.org/10.17226/25303</a>
+</div>
+<div id="ref-naspPrinciplesProfessionalEthics2020" class="csl-entry" role="listitem">
+National Association of School Psychologists. (2020). <em>The
+professional standards of the <span class="nocase">National Association
+of School Psychologists</span>: Principles for professional ethics</em>.
+National Association of School Psychologists. <a href="https://www.nasponline.org/assets/Documents/Standards%20and%20Certification/Standards/2020_Professional_Standards_Web.pdf">https://www.nasponline.org/assets/Documents/Standards%20and%20Certification/Standards/2020_Professional_Standards_Web.pdf</a>
+</div>
+<div id="ref-nimonAssumptionReliableInstrument2012" class="csl-entry" role="listitem">
+Nimon, K., Zientek, L. R., &amp; Henson, R. K. (2012). The assumption of
+a reliable instrument and other pitfalls to avoid when considering the
+reliability of data. <em>Frontiers in Psychology</em>, <em>3</em>, 102.
+<a href="https://doi.org/10.3389/fpsyg.2012.00102">https://doi.org/10.3389/fpsyg.2012.00102</a>
+</div>
+<div id="ref-novickAxiomsPrincipalResults1966" class="csl-entry" role="listitem">
+Novick, M. R. (1966). The axioms and principal results of classical test
+theory. <em>Journal of Mathematical Psychology</em>, <em>3</em>(1),
+1–18.
+</div>
+<div id="ref-obelsAnalysisOpenData2020" class="csl-entry" role="listitem">
+Obels, P., Lakens, D., Coles, N. A., Gottfried, J., &amp; Green, S. A.
+(2020). Analysis of open data and computational reproducibility in
+registered reports in psychology. <em>Advances in Methods and Practices
+in Psychological Science</em>, <em>3</em>(2), 229–237. <a href="https://doi.org/10.1177/2515245920918872">https://doi.org/10.1177/2515245920918872</a>
+</div>
+<div id="ref-panterHandbookEthicsQuantitative2011" class="csl-entry" role="listitem">
+Panter, A. T., &amp; Sterba, S. K. (Eds.). (2011). <em>Handbook of
+ethics in quantitative methodology</em>. Routledge. <a href="https://doi.org/10.4324/9780203840023">https://doi.org/10.4324/9780203840023</a>
+</div>
+<div id="ref-peirceHowMakeOur1878" class="csl-entry" role="listitem">
+Peirce, C. S. (1878). How to make our ideas clear. <em>Popular Science
+Monthly</em>, <em>12</em>, 286–302.
+</div>
+<div id="ref-peirceIssuesPragmaticism1905" class="csl-entry" role="listitem">
+Peirce, C. S. (1905). Issues of pragmaticism. <em>The Monist</em>,
+<em>15</em>(4), 481–499.
+</div>
+<div id="ref-pfadtTutorialEstimatingPrecision2026" class="csl-entry" role="listitem">
+Pfadt, J. M., Molenaar, D., Hurks, P., &amp; Sijtsma, K. (2026). A
+tutorial on estimating the precision of individual test scores for
+anyone constructing and using psychological tests.
+<em>Psychometrika</em>. <a href="https://doi.org/10.1017/psy.2026.10081">https://doi.org/10.1017/psy.2026.10081</a>
+</div>
+<div id="ref-raykovThanksCoefficientAlpha2019" class="csl-entry" role="listitem">
+Raykov, T., &amp; Marcoulides, G. A. (2019). Thanks coefficient alpha,
+we still need you! <em>Educational and Psychological Measurement</em>,
+<em>79</em>(1), 200–210. <a href="https://doi.org/10.1177/0013164417725127">https://doi.org/10.1177/0013164417725127</a>
+</div>
+<div id="ref-regierDSM5FieldTrials2013" class="csl-entry" role="listitem">
+Regier, D. A., Narrow, W. E., Clarke, D. E., Kraemer, H. C., Kuramoto,
+S. J., Kuhl, E. A., &amp; Kupfer, D. J. (2013). <span>DSM-5</span> field
+trials in the <span>United States</span> and <span>Canada</span>,
+<span>Part II</span>: Test-retest reliability of selected categorical
+diagnoses. <em>American Journal of Psychiatry</em>, <em>170</em>(1),
+59–70. <a href="https://doi.org/10.1176/appi.ajp.2012.12070999">https://doi.org/10.1176/appi.ajp.2012.12070999</a>
+</div>
+<div id="ref-frontiersRetraction2020" class="csl-entry" role="listitem">
+Retraction: <span>When</span> words hurt: <span>Affective</span> word
+use in daily news coverage impacts mental health. (2020). <em>Frontiers
+in Psychology</em>, <em>11</em>, 630044. <a href="https://doi.org/10.3389/fpsyg.2020.630044">https://doi.org/10.3389/fpsyg.2020.630044</a>
+</div>
+<div id="ref-robinPROC2011" class="csl-entry" role="listitem">
+Robin, X., Turck, N., Hainard, A., Tiberti, N., Lisacek, F., Sanchez,
+J.-C., &amp; Müller, M. (2011). <span class="nocase">pROC</span>: An
+open-source package for <span>R</span> and <span>S</span>+ to analyze
+and compare <span>ROC</span> curves. <em>BMC Bioinformatics</em>,
+<em>12</em>, 77. <a href="https://doi.org/10.1186/1471-2105-12-77">https://doi.org/10.1186/1471-2105-12-77</a>
+</div>
+<div id="ref-robinsonRetraction2026" class="csl-entry" role="listitem">
+Robinson, M., Hanna, D., Bloch, N., &amp; Armour, C. (2026). Factor
+validation of the <span>International Trauma Questionnaire</span> in a
+sample of trauma-exposed <span>Colombian</span> adults in the
+<span>MI-VIDA</span> study – <span>RETRACTION</span>. <em>BJPsych
+Open</em>, <em>12</em>(1), e3. <a href="https://doi.org/10.1192/bjo.2025.10928">https://doi.org/10.1192/bjo.2025.10928</a>
+</div>
+<div id="ref-rothIntelligenceSchoolGrades2015" class="csl-entry" role="listitem">
+Roth, B., Becker, N., Romeyke, S., Schäfer, S., Domnick, F., &amp;
+Spinath, F. M. (2015). Intelligence and school grades: A meta-analysis.
+<em>Intelligence</em>, <em>53</em>, 118–137. <a href="https://doi.org/10.1016/j.intell.2015.09.002">https://doi.org/10.1016/j.intell.2015.09.002</a>
+</div>
+<div id="ref-sackettSnNOut1991" class="csl-entry" role="listitem">
+Sackett, D. L., Haynes, R. B., Guyatt, G. H., &amp; Tugwell, P. (1991).
+<em>Clinical epidemiology: A basic science for clinical medicine</em>
+(2nd ed.). Little, Brown.
+</div>
+<div id="ref-salgadoCorrectionsCriterionReliability2016" class="csl-entry" role="listitem">
+Salgado, J. F., Moscoso, S., &amp; Anderson, N. (2016). Corrections for
+criterion reliability in validity generalization: The consistency of
+<span>Hermes</span>, the utility of <span>Midas</span>. <em>Journal of
+Work and Organizational Psychology</em>, <em>32</em>(1), 17–23. <a href="https://doi.org/10.1016/j.rpto.2015.12.001">https://doi.org/10.1016/j.rpto.2015.12.001</a>
+</div>
+<div id="ref-sijtsmaRecognizeValueSum2024" class="csl-entry" role="listitem">
+Sijtsma, K., Ellis, J. L., &amp; Borsboom, D. (2024). Recognize the
+value of the sum score, psychometrics’ greatest accomplishment.
+<em>Psychometrika</em>, <em>89</em>(1), 84–117. <a href="https://doi.org/10.1007/s11336-024-09964-7">https://doi.org/10.1007/s11336-024-09964-7</a>
+</div>
+<div id="ref-sijtsmaPartIIUse2021" class="csl-entry" role="listitem">
+Sijtsma, K., &amp; Pfadt, J. M. (2021). Part <span>II</span>: On the
+use, the misuse, and the very limited usefulness of <span class="nocase">Cronbach’s</span> alpha: Discussing lower bounds and
+correlated errors. <em>Psychometrika</em>, <em>86</em>(4), 843–860. <a href="https://doi.org/10.1007/s11336-021-09789-8">https://doi.org/10.1007/s11336-021-09789-8</a>
+</div>
+<div id="ref-siopPrinciplesValidationUse2018" class="csl-entry" role="listitem">
+Society for Industrial and Organizational Psychology. (2018). Principles
+for the validation and use of personnel selection procedures (5th ed.).
+<em>Industrial and Organizational Psychology</em>, <em>11</em>(S1),
+1–97. <a href="https://doi.org/10.1017/iop.2018.195">https://doi.org/10.1017/iop.2018.195</a>
+</div>
+<div id="ref-spearmanGeneralIntelligence1904" class="csl-entry" role="listitem">
+Spearman, C. (1904a). <span>“<span>General</span>
+<span>Intelligence</span>,”</span> objectively determined and measured.
+<em>The American Journal of Psychology</em>, <em>15</em>(2), 201–292. <a href="https://doi.org/10.2307/1412107">https://doi.org/10.2307/1412107</a>
+</div>
+<div id="ref-spearmanProofMeasurementAssociation1904" class="csl-entry" role="listitem">
+Spearman, C. (1904b). The proof and measurement of association between
+two things. <em>The American Journal of Psychology</em>, <em>15</em>(1),
+72–101. <a href="https://doi.org/10.2307/1412159">https://doi.org/10.2307/1412159</a>
+</div>
+<div id="ref-stanleyComedyMeasurementErrors2024" class="csl-entry" role="listitem">
+Stanley, D. J., &amp; Spence, J. R. (2024). The comedy of measurement
+errors: Standard error of measurement and standard error of estimation.
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<em>7</em>(4). <a href="https://doi.org/10.1177/25152459241285885">https://doi.org/10.1177/25152459241285885</a>
+</div>
+<div id="ref-stevensTheoryScalesMeasurement1946" class="csl-entry" role="listitem">
+Stevens, S. S. (1946). On the theory of scales of measurement.
+<em>Science</em>, <em>103</em>(2684), 677–680. <a href="https://doi.org/10.1126/science.103.2684.677">https://doi.org/10.1126/science.103.2684.677</a>
+</div>
+<div id="ref-streinerSTARDing2016" class="csl-entry" role="listitem">
+Streiner, D. L., Sass, D. A., Meijer, R. R., &amp; Furr, R. M. (2016).
+<span>STARDing</span> again: Revised guidelines for reporting
+information in studies of diagnostic test accuracy. <em>Journal of
+Personality Assessment</em>, <em>98</em>(6), 559–562. <a href="https://doi.org/10.1080/00223891.2016.1202708">https://doi.org/10.1080/00223891.2016.1202708</a>
+</div>
+<div id="ref-swaminathanDetectingDifferentialItem1990" class="csl-entry" role="listitem">
+Swaminathan, H., &amp; Rogers, H. J. (1990). Detecting
+<span>Differential Item Functioning Using Logistic Regression
+Procedures</span>. <em>J Educational Measurement</em>, <em>27</em>(4),
+361–370. <a href="https://doi.org/10.1111/j.1745-3984.1990.tb00754.x">https://doi.org/10.1111/j.1745-3984.1990.tb00754.x</a>
+</div>
+<div id="ref-tolmanDeterminersBehaviorChoice1938" class="csl-entry" role="listitem">
+Tolman, E. C. (1938). The determiners of behavior at a choice point.
+<em>Psychological Review</em>, <em>45</em>(1), 1–41. <a href="https://doi.org/10.1037/h0062733">https://doi.org/10.1037/h0062733</a>
+</div>
+<div id="ref-torgersonTheoryMethodsScaling1958" class="csl-entry" role="listitem">
+Torgerson, W. S. (1958). <em>Theory and methods of scaling</em>. Wiley.
+</div>
+<div id="ref-torresirribarraPragmaticPerspectiveMeasurement2021" class="csl-entry" role="listitem">
+Torres Irribarra, D. (2021). <em>A pragmatic perspective of
+measurement</em>. Springer. <a href="https://doi.org/10.1007/978-3-030-74025-2">https://doi.org/10.1007/978-3-030-74025-2</a>
+</div>
+<div id="ref-vachGwetsAC1Not2023" class="csl-entry" role="listitem">
+Vach, W., &amp; Gerke, O. (2023). <span class="nocase">Gwet’s AC1</span>
+is not a substitute for <span class="nocase">Cohen’s</span> kappa: A
+comparison of basic properties. <em>MethodsX</em>, <em>10</em>, 102212.
+<a href="https://doi.org/10.1016/j.mex.2023.102212">https://doi.org/10.1016/j.mex.2023.102212</a>
+</div>
+<div id="ref-vandermaasDynamicalModelGeneral2006" class="csl-entry" role="listitem">
+van der Maas, H. L. J., Dolan, C. V., Grasman, R. P. P. P., Wicherts, J.
+M., Huizenga, H. M., &amp; Raijmakers, M. E. J. (2006). A dynamical
+model of general intelligence: The positive manifold of intelligence by
+mutualism. <em>Psychological Review</em>, <em>113</em>(4), 842–861. <a href="https://doi.org/10.1037/0033-295X.113.4.842">https://doi.org/10.1037/0033-295X.113.4.842</a>
+</div>
+<div id="ref-vanderheydenUniversalScreening2013" class="csl-entry" role="listitem">
+VanDerHeyden, A. M. (2013). Universal screening may not be for everyone:
+Using a threshold model as a smarter way to determine risk. <em>School
+Psychology Review</em>, <em>42</em>(4), 402–414. <a href="https://doi.org/10.1080/02796015.2013.12087462">https://doi.org/10.1080/02796015.2013.12087462</a>
+</div>
+<div id="ref-vellemanNominalOrdinalInterval1993" class="csl-entry" role="listitem">
+Velleman, P. F., &amp; Wilkinson, L. (1993). Nominal, ordinal, interval,
+and ratio typologies are misleading. <em>The American Statistician</em>,
+<em>47</em>(1), 65–72. <a href="https://doi.org/10.1080/00031305.1993.10475938">https://doi.org/10.1080/00031305.1993.10475938</a>
+</div>
+<div id="ref-watkinsLongTermStability2022" class="csl-entry" role="listitem">
+Watkins, M. W., Canivez, G. L., Dombrowski, S. C., McGill, R. J.,
+Pritchard, A. E., Holingue, C. B., &amp; Jacobson, L. A. (2022).
+Long-term stability of <span>Wechsler Intelligence Scale</span> for
+<span>Children-Fifth Edition</span> scores in a clinical sample.
+<em>Applied Neuropsychology: Child</em>, <em>11</em>(3), 422–428. <a href="https://doi.org/10.1080/21622965.2021.1875827">https://doi.org/10.1080/21622965.2021.1875827</a>
+</div>
+<div id="ref-weissmanGREScoresHelp2020" class="csl-entry" role="listitem">
+Weissman, M. B. (2020). Do <span>GRE</span> scores help predict getting
+a physics <span>Ph.D.</span>? <span>A</span> comment on a paper by
+<span>Miller</span> et al. <em>Science Advances</em>, <em>6</em>(23),
+eaax3787. <a href="https://doi.org/10.1126/sciadv.aax3787">https://doi.org/10.1126/sciadv.aax3787</a>
+</div>
+<div id="ref-westrickValiditySAT2019" class="csl-entry" role="listitem">
+Westrick, P. A., Marini, J. P., Young, L., Ng, H., Shmueli, D., &amp;
+Shaw, E. J. (2019). <em>Validity of the <span>SAT</span> for predicting
+first-year grades and retention to the second year</em>. College Board.
+<a href="https://satsuite.collegeboard.org/media/pdf/national-sat-validity-study.pdf">https://satsuite.collegeboard.org/media/pdf/national-sat-validity-study.pdf</a>
+</div>
+<div id="ref-widamanThinkingThriceSum2023" class="csl-entry" role="listitem">
+Widaman, K. F., &amp; Revelle, W. (2023). Thinking thrice about sum
+scores, and then some more about measurement and analysis. <em>Behavior
+Research Methods</em>, <em>55</em>(2), 788–806. <a href="https://doi.org/10.3758/s13428-022-01849-w">https://doi.org/10.3758/s13428-022-01849-w</a>
+</div>
+<div id="ref-wilkinsonFAIR2016" class="csl-entry" role="listitem">
+Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., et al. (2016). The
+<span>FAIR Guiding Principles</span> for scientific data management and
+stewardship. <em>Scientific Data</em>, <em>3</em>, 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>
+</div>
+<div id="ref-youdenIndex1950" class="csl-entry" role="listitem">
+Youden, W. J. (1950). Index for rating diagnostic tests.
+<em>Cancer</em>, <em>3</em>(1), 32–35. <a href="https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3">https://doi.org/10.1002/1097-0142(1950)3:1&lt;32::AID-CNCR2820030106&gt;3.0.CO;2-3</a>
+</div>
+<div id="ref-youngstromROC2014" class="csl-entry" role="listitem">
+Youngstrom, E. A. (2014). A primer on receiver operating characteristic
+analysis and diagnostic efficiency statistics for pediatric psychology:
+We are ready to <span>ROC</span>. <em>Journal of Pediatric
+Psychology</em>, <em>39</em>(2), 204–221. <a href="https://doi.org/10.1093/jpepsy/jst062">https://doi.org/10.1093/jpepsy/jst062</a>
+</div>
+<div id="ref-youngstromEBAVoyage2017" class="csl-entry" role="listitem">
+Youngstrom, E. A., Van Meter, A., Frazier, T. W., Hunsley, J.,
+Prinstein, M. J., Ong, M., &amp; Youngstrom, J. K. (2017).
+Evidence-based assessment as an integrative model for applying
+psychological science to guide the voyage of treatment. <em>Clinical
+Psychology: Science and Practice</em>, <em>24</em>(4), 331–363. <a href="https://doi.org/10.1111/cpsp.12207">https://doi.org/10.1111/cpsp.12207</a>
+</div>
+<div id="ref-zyphurQuantitativeResearchEthical2017" class="csl-entry" role="listitem">
+Zyphur, M. J., &amp; Pierides, D. C. (2017). Is quantitative research
+ethical? Tools for ethically practicing, evaluating, and using
+quantitative research. <em>Journal of Business Ethics</em>,
+<em>143</em>(1), 1–16. <a href="https://doi.org/10.1007/s10551-017-3549-8">https://doi.org/10.1007/s10551-017-3549-8</a>
+</div>
+</div>
+
+
+<!-- -->
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapters/chapter_qmp_test_evaluation.html" class="pagination-link" aria-label="Was This Measure Worth Using?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Was This Measure Worth Using?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/chapter_software_guide.html" class="pagination-link" aria-label="Software Guide">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Software Guide</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>:::</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Measurement Theory and Psychometrics</em> by Ryan Farmer, PhD</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/rlfarmer27/psyc7304-resources/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlfarmer27/psyc7304-resources">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,3 +1,9 @@
-# Confirmatory Factor Analysis: Part 2
+# Confirmatory Factor Analysis: Part 2 {#sec-cfa-part2}
 
-This chapter is in development.
+This chapter is in development. Until it is posted, use the CFA slides on the [course resources page](https://rlfarmer27.github.io/psyc7304-resources/).
+
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 7** goes with this chapter. It asks whether the Weekly 6 model fits, whether to change it, and whether it works the same way in two groups. Data: [academic_stress_cfa.csv](../data/academic_stress_cfa.csv). SPSS (without Amos) and FACTOR cannot run it. You can use any program. @sec-weekly-code has the R code.
+:::

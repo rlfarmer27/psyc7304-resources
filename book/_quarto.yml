@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - "data/*.csv"
 
 book:
   title: "Measurement Theory and Psychometrics"
@@ -15,31 +17,28 @@ book:
 
   chapters:
     - index.qmd
-    - part: "Foundations"
+    - part: "Scores and What They Mean"
       chapters:
         - chapters/chapter_philosophy.qmd
-        - chapters/chapter_ethics_data.qmd
-    - part: "Classical Measurement Theory"
-      chapters:
+        - chapters/chapter_statistical_foundations.qmd
         - chapters/chapter_ctt_latent_variables.qmd
         - chapters/chapter_reliability.qmd
         - chapters/chapter_validity.qmd
-    - part: "Factor Analytic Methods"
+    - part: "Models That Connect Items to Attributes"
       chapters:
         - chapters/chapter_efa.qmd
         - chapters/chapter_cfa_part1.qmd
         - chapters/chapter_cfa_part2.qmd
-    - part: "Applied Measurement Topics"
+        - chapters/chapter_scale_development.qmd
+        - chapters/chapter_irt.qmd
+    - part: "Using Scores Fairly and Well"
       chapters:
         - chapters/chapter_bias_fairness.qmd
         - chapters/chapter_diagnostic_accuracy.qmd
-        - chapters/chapter_scale_development.qmd
-    - part: "Evaluation and Integration"
-      chapters:
         - chapters/chapter_qmp_test_evaluation.qmd
-        - chapters/chapter_irt.qmd
-        - chapters/chapter_integration.qmd
     - references.qmd
+  appendices:
+    - chapters/chapter_software_guide.qmd
 
   page-footer:
     left: |
@@ -72,6 +71,7 @@ format:
     out-width: "85%"
     df-print: kable
     html-math-method: mathjax
+    link-external-newwindow: true
     embed-resources: false
 
 execute:

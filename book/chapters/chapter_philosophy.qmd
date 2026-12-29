@@ -1,13 +1,13 @@
 # What Are We Doing When We Measure? {#sec-philosophy}
 
-## Philosophy of Measurement and Statistical Foundations {.unnumbered .unlisted}
+## Philosophy of Science and Ethics in Measurement {.unnumbered .unlisted}
 
 ```{r setup, include=FALSE}
 library(tidyverse)
 library(knitr)
 library(kableExtra)
 
-# Palette shared with the rest of the book
+# Palette shared with the rest of the resource
 col_primary <- "#2E4057"
 col_accent  <- "#E07B39"
 col_success <- "#3A7D44"
@@ -15,183 +15,230 @@ col_success <- "#3A7D44"
 set.seed(7304)
 ```
 
-<!-- DRAFT 2026-10-04. Comments marked VERIFY flag quotes or claims whose page
-     numbers or details need checking against the source before release. -->
-
-> Whatever exists at all exists in some amount. To know it thoroughly involves knowing its quantity as well as its quality.
->
-> E. L. Thorndike [-@thorndikeNaturePurposesGeneral1918, p. 16]
-<!-- VERIFY: Thorndike page number (commonly cited as p. 16). -->
+<!-- DRAFT 7, 2026-12-28. Ethics section written. Draft 6, same day, split: Part II is now chapter_statistical_foundations.qmd, and the ethics
+     material that used to have its own placeholder chapter belongs here. The file before the split is
+     drafts_for_review/chapter_philosophy_draft5_before_split.qmd.
+     Comments marked VERIFY need a source check before formal publication. -->
 
 ::: {.callout-note}
 ## Learning goals
 
 After this chapter you should be able to:
 
-1. State the pragmatic definition of measurement and apply its four components to a test you use.
-2. Explain how the classical, operational, and representational theories each answer the question "what is measurement?", and what each gets wrong for psychology.
-3. Explain the quantity objection, and why "is this scale interval?" is an empirical question about a particular instrument used for a particular purpose.
-4. Recognize that strong reliability and factor analytic results do not by themselves establish that anything is being measured.
-5. Interpret z-scores, standard scores, covariance, correlation, standard errors, confidence intervals, and a correlation matrix, and produce them in R.
+1. State what a score report claims, and explain why larger claims need more evidence.
+2. Apply the working definition of measurement to a test you use.
+3. Distinguish realist, instrumentalist, and pragmatist views of a construct.
+4. Explain what it means to treat scores as interval, and what evidence that takes for a given instrument, population, and use.
+5. Explain what reliability and factor analytic results can and cannot show about what a test measures.
+6. Explain how the interpretation and the use of test scores can each go wrong, and what professional codes ask of the people who use them.
 :::
 
-## Why This Matters
+## Why This Matters {#sec-phil-matters}
 
-Every score you will compute in this course invites arithmetic. The question this chapter asks is whether the thing being measured supports that arithmetic, and what we are entitled to conclude when it does not.
+Consider three people who each have to draw a conclusion from scores. A clinician tracks a client's answers to a depression questionnaire. At intake the client scores 14. After eight sessions she scores 7. The clinician writes in the progress note that her depression has been "cut in half."
 
-Consider three situations.
+A school district rates teachers on a rubric with five levels, from 1 (Unsatisfactory) to 5 (Distinguished). It averages each teacher's ratings, ranks the teachers, and assigns coaching to the bottom 10%. The average treats the step from 1 to 2 as the same size as the step from 4 to 5. The rubric's authors never claimed that.
 
-A clinician tracks a client's scores on a depression questionnaire. At intake the client scores 14; after eight sessions she scores 7. The clinician writes in the progress note that symptoms have been "cut in half." The arithmetic is correct. Whether depression itself has been halved is a different claim, and it depends on whether the questionnaire's scale has a meaningful zero and equal intervals.
+An organization surveys employee engagement before and after a leadership program. The mean on a 1 to 5 scale rises from 3.6 to 3.8, and the program is renewed. The change could mean that people are more engaged. It could also mean that a few of them have become more willing to choose "Strongly agree."
 
-A school district rates teachers on a rubric with five levels, from 1 (Unsatisfactory) to 5 (Distinguished). It averages each teacher's ratings across domains, ranks the teachers, and uses the bottom 10% to assign coaching. The ranking treats the step from 1 to 2 as the same size as the step from 4 to 5. The rubric's authors never claimed that.
+In all three cases the arithmetic is right and the conclusion goes further than the arithmetic does.
 
-An organization runs an engagement survey before and after a leadership program. The mean on a 1 to 5 agreement scale rises from 3.6 to 3.8, and the program is renewed. If most employees were already near the top of the scale, the small change in the mean could understate a real change, or a change in a few people's willingness to choose "Strongly agree" could produce it without any change in engagement.
+Some psychometricians would skip a chapter on philosophy, because practitioners need methods that work. The methods in this resource do work, but every one of them assumes something. Averaging ratings assumes that the steps between categories are comparable. Treating a high reliability coefficient as evidence that a test measures anxiety assumes that consistent scores must be about anxiety. When an assumption like this is wrong, the software still prints a number. This chapter is meant to help you notice what you are assuming and decide what would count as evidence for it.
 
-None of these professionals did anything unusual. Each took a number produced by a measurement procedure and treated it as if it had properties that were never established. The rest of this chapter is about what measurement is, what it licenses, and how we decide.
+## What Are You Claiming When You Report a Score? {#sec-score-claims}
 
-### Why spend a chapter on philosophy?
+> I'll believe anything, no matter how wild and ridiculous, if there is evidence for it. The wilder and more ridiculous something is, however, the firmer and more solid the evidence will have to be.
+>
+> Isaac Asimov [-@asimovRovingMind1983, p. 43]
 
-Some psychometricians would skip this chapter. Measurement theory, the argument goes, is for philosophers; practitioners need methods that work. That position deserves a direct answer, because the methods in this book do work, often very well.
+<!-- VERIFY: Asimov (1983), p. 43. Wording and page are from Wikiquote, not from the book. -->
 
-The answer is that every method carries a philosophy whether or not you examine it. Averaging rating-scale items assumes the response categories are evenly spaced with respect to something. Reporting a reliability coefficient as evidence that a test measures anxiety assumes that consistency implies content. Treating an operational definition as the construct assumes the procedure exhausts the concept. When these assumptions hold, nothing is lost by leaving them unexamined. When they fail, the methods keep producing numbers, and nothing in the output warns you.
+A claim does not have to be wild to need strong evidence. It only has to say more than the scores do. Return to the clinician. "Her score went from 14 to 7" describes two scores, collected at two points in time. However, we are inclined to interpret it as considerably more than that. @tbl-claims lays out four things the clinician might say and what each one depends on.
 
-The chapter has three practical payoffs. You will be able to say what a score licenses you to conclude, which is the question behind every interpretation you write. You will understand why "is this scale interval?" is answered by evidence about an instrument and its use, not by its response format. And you will see why reliability and factor structure, necessary as they are, cannot by themselves show that a test measures what it claims to. Each of these returns in a later chapter as a concrete analytic decision.
-
-## What Do You Think Measurement Is?
-
-Before reading further, write down your own definition of measurement in one or two sentences. Keep it. You will compare it with four answers that have shaped psychology.
-
-Psychological measurement has a long and specific history. @tbl-timeline lists a few landmarks. You do not need to memorize it. Its purpose is to show that the methods in this course were invented to solve particular problems, and that the arguments about what they mean are as old as the methods.
-
-```{r tbl-timeline}
-#| tbl-cap: "Selected events in the history of psychological measurement."
-timeline <- tribble(
-  ~Year,        ~Event,
-  "1869–1888",  "Galton develops the statistical ideas behind regression and correlation.",
-  "1904",       "Spearman introduces factor analysis and the idea of a general factor.",
-  "1905–1911",  "Binet and Simon publish the first practical intelligence scales.",
-  "1920",       "Campbell sets out the conditions for fundamental measurement in physics.",
-  "1928",       "Thurstone argues that attitudes can be measured.",
-  "1940",       "A British committee fails to agree on whether sensations can be measured.",
-  "1946",       "Stevens proposes nominal, ordinal, interval, and ratio scales.",
-  "1951",       "Cronbach publishes coefficient alpha, generalizing formulas by Kuder and Richardson (1937) and Guttman (1945). Others later attach his name to it.",
-  "1955",       "Cronbach and Meehl introduce construct validity.",
-  "1960",       "Rasch publishes his probabilistic measurement model.",
-  "1964",       "Luce and Tukey publish the theory of conjoint measurement.",
-  "1968",       "Lord and Novick formalize classical test theory.",
-  "1969",       "Jöreskog develops confirmatory factor analysis.",
-  "1989",       "Messick presents validity as a unified concept that includes consequences.",
-  "1992–2013",  "Kane develops the argument-based approach to validation."
+```{r tbl-claims}
+#| tbl-cap: "Four claims based on the same two scores, and what would have to be true for the scores to support each one."
+claims <- tribble(
+  ~Claim,                                      ~`What would have to be true`,
+  "1. Her score fell from 14 to 7.",           "The questionnaire was given and scored correctly both times.",
+  "2. She is less depressed than she was.",    "Everything in claim 1. The scores also reflect depression, so that a lower score means less of it. The drop is larger than we would expect from measurement error alone, and her answers changed because her depression did, not because she wanted to please the clinician.",
+  "3. Her depression has been cut in half.",   "Everything in claims 1 and 2. The steps between scores are also equal, so that each point stands for the same amount of depression, and a score of 0 means no depression.",
+  "4. She can stop treatment.",                "She is less depressed, clients who stop at this point tend to stay well, and the cost of being wrong is acceptable."
 )
-kable(timeline) |>
-  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
+kable(claims) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE) |>
+  column_spec(1, width = "35%")
 ```
 
-::: {.callout-warning}
-## The history behind the timeline
+**The first claim is about the scores.** If the questionnaire was given and scored correctly both times, the claim is true. It requires the fewest assumptions, and it says nothing yet about depression.
 
-@tbl-timeline is a history of methods. It is not a neutral one. Several of the people and programs in it were tied to eugenics and racial hierarchy, and their methods were used to justify harm.
+**The second claim is about the client.** It assumes that the scores reflect depression, and it needs evidence about change. Because we are comparing two scores from the same person, it is not sufficient to show that the questionnaire separates more depressed people from less depressed people. That is a finding about differences *between* people. We would need evidence that the questionnaire picks up change *within* one person [see @borsboomTheoreticalStatusLatent2003].
 
-Galton, who developed the statistics behind correlation, also coined the word *eugenics* and promoted the selective breeding of human beings. In the early twentieth century, American psychologists adapted Binet's scales, which Binet intended for identifying children who needed educational support, into tools for ranking people and groups by a supposedly fixed, inherited intelligence. Henry Goddard used them to label immigrants arriving at Ellis Island as "feeble-minded." During the First World War, nearly two million soldiers took the Army Alpha and Beta tests. Carl Brigham's analysis of those results argued that recent immigrants from southern and eastern Europe were less intelligent than native-born Americans [@brighamStudyAmericanIntelligence1923], and claims like his helped build support for the restrictive Immigration Act of 1924. In the same period, intelligence testing was used to support compulsory sterilization laws, which the U.S. Supreme Court upheld in *Buck v. Bell* (1927).
+**The third claim is about amounts.** It asks more of the questionnaire, and the clinician does not need it. Consider a questionnaire with three items, each rated from 0 (*not at all*) to 3 (*nearly every day*):
 
-These were measurement failures as well as moral ones. Tests given in English to people who did not speak English, and interpreted against people unlike those being tested, could not support the conclusions drawn from them. Brigham himself later conceded that his analysis had ignored language and schooling, writing that "that study with its entire hypothetical superstructure of racial differences collapses completely" [@brighamIntelligenceTestsImmigrant1930].
-<!-- VERIFY: page number of the Brigham (1930) quotation. -->
+- I have trouble sleeping, or I sleep too much.
+- I am in a depressed mood.
+- I have thoughts of harming or killing myself.
 
-The harms did not end in the 1920s. In *Larry P. v. Riles* (1979), a federal court found that California's use of IQ tests to place Black children in classes for students with intellectual disabilities was discriminatory. In 2021 the American Psychological Association formally apologized for psychology's role in promoting racism and human hierarchy, including through psychological testing [@apaApologyPeopleColor2021].
-<!-- VERIFY: Larry P. v. Riles details and citation; APA (2021) wording on testing. -->
+The total counts each item equally, but the items are not equal in their severity or in what they tell us about depression. Arguably, depressed mood is more relevant than trouble sleeping, and suicidal thoughts carry a significant weight of their own. Suppose a client rates the first two items 3 and the last item 0, for a total of 6. Eight weeks later, she rates the first two items 0 and the last item 3, for a total of 3. Her score has been cut in half, and no reasonable clinician would say that her depression has been. A reasonable clinician would also respond to the last item whatever the total was.
 
-The pragmatic definition developed later in this chapter gives a way to name what went wrong. Measurement serves a goal, and when the goal is to rank human worth, the measurement serves that goal. Ethics and fairness are part of measurement, not additions to it. @sec-ethics-data and @sec-bias-fairness return to these questions.
+This is an extreme example, but the point holds for a drop from 14 to 7. The items behind the two scores may not be the same, so half the points does not have to mean half the depression. Zero is a problem too. A client who scores 0 on these three items may have lost interest in everything she used to enjoy, and no item asked about it.
+
+**The fourth claim is a decision.** It builds on the second claim and skips the third, because the clinician needs to know that the client is better and does not need to know by what fraction. It also depends on things the scores cannot show, such as whether clients who stop at this point tend to stay well.
+
+Asking what each claim needs is the core of Michael Kane's argument-based approach to validation [@kaneArgumentbasedApproachValidity1992; @kaneValidatingInterpretationsUses2013]. Three of its ideas run through this resource.
+
+**We validate an interpretation and a use, not a test.** The questionnaire and the scores are the same in every row of @tbl-claims. What changes is what the clinician wants to conclude or do. The scores can support "she is less depressed" and fail to support "she can stop treatment," so it makes no sense to call the questionnaire itself valid or invalid. A depression questionnaire might work well as a screener and poorly for tracking change, or suit mild and moderate depression and run out of room when depression is severe. Cronbach and Meehl made a similar point decades earlier: "One does not validate a test, but only a principle for making inferences" [-@cronbachConstructValidityPsychological1955, p. 297].
+
+**The claim has to be stated before it can be evaluated.** Kane asks us to write out the proposed interpretation and use as an argument that shows each step from the score to the conclusion, and what each step assumes. "This scale is valid" gives a critic nothing to examine. "Scores on this scale show whether an adult outpatient has improved over eight weeks" does, because it tells us to look for evidence of change within a person.
+
+**The evidence has to match the claim.** More ambitious claims need more support, and modest claims need less. The first claim needs a careful check of the scoring. The second needs evidence that the scores reflect depression and pick up change. The third needs evidence about equal steps and a true zero, which few psychological tests have. The fourth needs evidence about what happens to clients who stop. You do not have to settle every question about depression before you can say that a client is doing better.
+
+<!-- Sources: Kane (2013, JEM, 1-73) was checked against its abstract, which states all three points. VERIFY: internal page
+     numbers, if any are wanted. The abstract does not use the word "challenged." -->
+
+@sec-validity turns these ideas into a method, with names for the steps and the kinds of evidence. For now, build one habit. Before you ask whether a score is good, ask what someone wants to conclude from it and what they plan to do next.
+
+::: {.callout-tip}
+## Try it yourself
+
+Choose the teacher ratings or the engagement survey from @sec-phil-matters. Write three claims someone might make from those scores, from the most modest to the most ambitious. For each one, name something that would have to be true.
 :::
 
-The four answers we take up are the classical theory, operationism, representationalism, and a pragmatic theory. The order is roughly historical, and each was a response to problems with the one before it. This chapter draws heavily on @torresirribarraPragmaticPerspectiveMeasurement2021 and @briggsHistoricalConceptualFoundations2021, both of which are worth reading in full.
+## A Working Definition of Measurement {#sec-pragmatic-definition}
 
-## Measurement as Discovery: The Classical Theory
+We also need a definition of measurement that fits with Kane's approach. Torres Irribarra [-@torresirribarraPragmaticPerspectiveMeasurement2021] offers one. Measurement is
 
-The oldest answer treats measurement as finding out something that is already there. In @torresirribarraPragmaticPerspectiveMeasurement2021's summary of the classical theory, objects in the world have properties, some of those properties are quantities, and measurement is the activity of discovering and studying those quantitative properties.
-<!-- VERIFY: Torres Irribarra (2021) p. 2 for a direct quotation of this summary if one is wanted. -->
+1. an activity of classification, ordination, or quantification of a set of elements,
+2. according to a model,
+3. of a relevant attribute,
+4. in service of a larger goal.
 
-### Realism
+The elements are the people or things being measured. We take the components from last to first.
 
-The classical theory rests on realism. Michell, its most prominent modern defender, puts the commitment this way: a proposition is true "if and only if things are as proposed" [@michellLogicMeasurementRealist2005, p. 286]. Two claims follow. Metaphysical realism holds that the world exists and has structure. Epistemological realism holds that this structure does not depend on whether anyone observes it.
+<!-- Checked against the abstract of chapter 4 of the 2021 book and his 2016 dissertation (pp. 3, 55). VERIFY: page in the 2021 book.
+     He uses "assessment" as a name for the broader activity, not in the definition itself. -->
 
-For measurement, realism means that a person's working memory capacity, if it is a quantity at all, has a definite size before any test is given. The test does not create the quantity. At best, it estimates it.
+### In service of a larger goal
 
-### Magnitude and ratio
+We measure for a reason, and the reason does two things. It limits what we should conclude from the scores, and it sets the standard for judging them.
 
-The classical theory defines measurement through two ideas. A **magnitude** is a particular level of a quantitative attribute, such as a specific length. Magnitudes of the same attribute stand in **ratios** to one another: one rod can be exactly 2.5 times as long as another.
+Suppose a university wants to measure college readiness. If the goal is to admit only students who are ready, readiness works like a category with a cutoff. If the goal is to support the students it admits, readiness is a set of separate skills, each of which a student may or may not have. If the goal is to fill every seat, all that matters is the order of the applicants. The goal does not change how prepared anyone is. It changes what the university needs to know.
 
-Michell's definition follows directly: "Scientific measurement is properly defined as the estimation or discovery of the ratio of some magnitude of a quantitative attribute to a unit of the same attribute" [@michellQuantitativeScienceDefinition1997, p. 358]. When you report that a board is 2.5 meters long, you are reporting the ratio of its length to the length of the meter.
+This is where the definition meets Kane, and Kane has made the connection himself. In a commentary on Torres Irribarra's book, he describes its emphasis on intended use as akin to validity theory [@kaneTorresIrribarraPerspective2024]. An intended interpretation and use is a goal stated precisely enough to argue about. Kane's approach is a way to find out whether the scores serve it.
 
-Michell separates two tasks. The **scientific task** is to find out whether an attribute is quantitative in the first place. The **instrumental task** is to build procedures that estimate its magnitudes. Psychology, he argues, skipped the first task and went straight to the second.
+Keep two questions apart, though. Does the evidence support the interpretation? Is the decision justified, given what it costs and who bears the cost? An accurate score does not settle the second question.
 
-### Not every attribute is a quantity
+<!-- VERIFY: Kane's commentary (Integrative Psychological and Behavioral Science, 58, 1480-1489; online 2022) was checked
+     against its abstract only. -->
 
-The classical theory does not claim that everything can be measured. @michellAlfredBinetConcept2012 distinguishes three kinds of attributes, summarized in @tbl-attribute-types. Only the third supports measurement in the classical sense.
+### Of a relevant attribute
 
-```{r tbl-attribute-types}
-#| tbl-cap: "Michell's three kinds of attributes and their rough correspondence to Stevens' scale types."
-attr_types <- tribble(
-  ~`Attribute type`,      ~`Differences between levels`,              ~`Example`,                                  ~`Rough Stevens analog`,
-  "Classificatory",       "Categories differ in kind, with no order",  "Diagnostic category; job family",            "Nominal",
-  "Heterogeneous order",  "Levels are ordered, but the steps differ in kind", "Stages of reading development",     "Ordinal",
-  "Quantitative",         "Steps are the same kind and can be added",  "Length; reaction time",                     "Interval and ratio"
-)
-kable(attr_types) |>
-  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
-```
+Many attributes that psychologists care about are not natural kinds in the way that mass is. Mathematics achievement and college readiness exist because people organized schools and admissions in particular ways. Torres Irribarra, drawing on Goodman [-@goodmanWordsWorksWorlds1975], argues that an attribute only has to be relevant: worth understanding, changing, or planning around. We still have to show that the attribute is described clearly and that our instrument responds to it.
 
-The middle category matters most for psychology. Binet, Michell argues, thought of intelligence as a heterogeneous order: a child at a higher level can do things a child at a lower level cannot, but the difference between levels is not a fixed amount of one homogeneous stuff [@michellAlfredBinetConcept2012]. On the classical view, ordered attributes are real and worth studying. They are just not measurable.
+### According to a model
 
-### The quantity objection
+A **measurement model** can be implicit or explicit [@bollenIndicatorMethodology2001, p. 7283]. It specifies how our observations (the indicators) are related to what they are supposed to tell us about (in most models, a construct represented by a latent variable). Specifying one takes many decisions: whether the latent variable *causes* differences in the items (a reflective model) or the items *contribute to* the latent variable (a formative model), what kind of variable the latent variable is, and whether there is more than one of them.
 
-This leads to the most serious challenge to psychological measurement. Early critics argued that sensations are not built out of smaller sensations the way a long rod is built out of shorter ones. A bright light does not contain a dim light as a part [@boringStimuluserror1921]. If that is true, the attribute has order but no additive structure.
+A measurement model rests on how we suppose the thing we want to measure works, and that affects how we design the measurement task. Suppose we want to measure happiness. We might assume that happiness is continuous, with many degrees and a true zero that means "not happy at all." In that case sadness is something else, and it needs its own scale. Or we might assume that happiness and sadness are two ends of one continuum. Then zero is a neutral point in the middle, and negative values are possible. The first assumption leads to items that run from "not at all happy" to "extremely happy." The second leads to items that run from "very sad" to "very happy." These ideas about what happiness is come from a **substantive theory**, and the measurement model is how we connect our theory to the items and scoring that we hope to use.
 
-Michell states the modern version directly:
+### An activity of classification, ordination, or quantification
 
-> There is no evidence that the attributes that psychometricians aspire to measure (such as abilities, attributes, attitudes, and personality traits) are quantitative. [@michellQualitativeResearchMeets2011, p. 245]
-<!-- VERIFY: wording taken from the course deck; check against Michell (2011, p. 245). -->
+Assigning a child to an eligibility category is measurement under this definition. So is ranking applicants, and so is recording a reaction time. A claim that a score reflects an *amount* of something goes further than a claim about order, and each needs its own evidence (@sec-quantity-objection).
 
-This is the **quantity objection**. It does not say psychological attributes are unimportant or that we cannot study them. It says that if they are ordered but not quantitative, then treating test scores as measurements of amounts is a category mistake. We return to how psychometricians have answered it in @sec-quantity-objection.
+### Why call this pragmatic?
 
-## Measurement as Procedure: Operationism
+*Pragmatic* does not mean "whatever works." Pragmatism is a philosophical tradition that began with Charles Sanders Peirce, who proposed this rule for making an idea clear:
 
-The second answer came from physics. Percy Bridgman, writing after Einstein had shown that ordinary concepts of length and time break down at extreme speeds, proposed that a concept should be tied to the operations used to measure it: "We mean by any concept nothing more than a set of operations; the concept is synonymous with the corresponding set of operations" [@bridgmanLogicModernPhysics1927, p. 5].
+> Consider what effects, which might conceivably have practical bearings, we conceive the object of our conception to have. Then, our conception of these effects is the whole of our conception of the object. [@peirceHowMakeOur1878, p. 293]
 
-@dingleTheoryMeasurement1950 pushed the idea further, proposing that a measurement is simply any precisely specified operation that yields a number. On this view there is nothing behind the operation to be discovered. The ruler defines length. A tape measure, strictly speaking, defines a different length.
+Put simply, to say what a claim means, say what we should expect to observe in the real world, and what we would do differently, if it were true. "She is less depressed" means, among other things, that she should report fewer symptoms on a different questionnaire and that people close to her should notice a change. It also gives us a reason to consider spacing out her sessions, though it does not settle that decision. If nothing followed from the claim, we would not know what we were claiming, and it would not be worth claiming.
 
-### What psychology inherited
+Kane's approach fits this rule well, because it asks what a claim commits us to and what evidence bears on it. But be careful about calling Kane a pragmatist. The philosophy in this chapter is my reading of his approach.
 
-Operationism arrived in psychology in the 1930s and left a lasting mark. The **operational definition** in a methods section ("anxiety was defined as the total score on the GAD-7") is its descendant. So is the habit of treating a construct as nothing more than whatever a particular test produces.
+<!-- VERIFY: Kane (2013, JEM, 115-122), p. 120, for "with a small p." Known here only through Stone and Zumbo (2016, p. 554, fn. 1).
+     Stone and Zumbo (p. 565) also conclude that Kane's practice fits pragmatist principles without claiming that pragmatists influenced him. -->
 
-The trouble shows up as soon as you have two tests. If the concept is synonymous with the operation, two different anxiety questionnaires measure two different anxieties. Torres Irribarra notes that a strict operationism erases the line between defining a concept and measuring it, and in principle allows any property to be "measured" regardless of its structure [@torresirribarraPragmaticPerspectiveMeasurement2021]. It also makes convergent validity incoherent. There is no common attribute for two measures to converge on.
-<!-- VERIFY: Torres Irribarra (2021) p. 17 if the direct quotation from the deck is restored. -->
+### Does this definition let anything count?
 
-### A more careful reading
+No, because two of its components can fail. The model makes predictions about items and scores, and data can contradict them. The goal sets a standard outside the test. A screener that is supposed to find students who need a full evaluation either finds most of them or does not. @sec-diagnostic-accuracy will dive into how to quantify that outcome.
 
-Psychology's version of operationism was cruder than Bridgman's, who had great respect for theory. @feestOperationismPsychologyEpistemology2025 argues that operational definitions in psychology are better understood as exploratory tools. A researcher who operationalizes "working memory" as performance on a span task is not claiming the task is the concept. She is fixing a starting point so that investigation can begin, with the expectation that the concept will be revised as evidence comes in.
+::: {.callout-important}
+## The working definition used in this resource
 
-That reading is the one to carry forward. An operational definition is where measurement starts. It is not what measurement is.
+Measurement is an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal [shortened from @torresirribarraPragmaticPerspectiveMeasurement2021].
 
-## Measurement as Representation: Campbell, Stevens, and Scale Types
+@sec-validity asks what has to be true for scores to serve that goal, and @sec-qmp-test-evaluation uses the question to evaluate a test as a whole.
+:::
 
-The third answer separates numbers from the things they describe. In the classical view, numbers are found in the world as ratios of magnitudes. In the representational view, numbers are tools we assign to objects to represent relations among them. @nagelMeasurement1931 described measurement as the correlation of numbers with entities that are not numbers.
+## What Is a Construct, and Is It Real? {#sec-constructs}
 
-### Campbell and the concatenation requirement
+A **construct** is the attribute a test is meant to tell you about, as some theory describes it. Depression, reading comprehension, and job engagement are constructs. The scores are evidence about the construct, not the construct itself. What we say *about* a construct is a third thing. That reading comprehension exists, that it is one skill and not several, and that a program improves it are all hypotheses, and any of them can be wrong.
 
-The physicist Norman Campbell defined measurement as "the assignment of numerals to represent properties" [@campbellPhysicsElements1920, p. 267]. Not every property qualifies. What makes a property measurable is that we can show, by experiment, that it has order and that it is additive.
-<!-- VERIFY: Campbell (1920) p. 267. -->
+Most measurement models in this course are **reflective**: they assume that the attribute produces the responses, which is why the items should be correlated. In a **formative** or composite model, the indicators make up the variable. Socioeconomic status is often built this way from income, education, and occupation, which do not have to be correlated [@bollenConventionalWisdomMeasurement1991]. Methodologists disagree about whether formative indicators are measures at all [@bollenDefenseCausalformativeIndicators2017].
 
-Additivity in Campbell's sense requires **concatenation**: a physical way of combining objects so that the combination has the sum of their magnitudes. Lay two rods end to end and the combined length is the sum of the lengths. Put two weights on one pan of a balance and they balance their combined weight. Properties with a concatenation operation support **fundamental measurement**. Properties without one, such as density, can still support **derived measurement** if they can be computed from fundamental measurements (mass divided by volume).
+When you say that a student has strong reading comprehension, are you naming something that exists in the student? You will meet three positions, and they overlap more than the labels suggest.
 
-There is no concatenation operation for anxiety, reading comprehension, or job satisfaction. You cannot lay two people's anxieties end to end.
+**Realism** says yes. The attribute exists whether or not anyone measures it, and a good test responds to it. Borsboom and colleagues build validity on this idea: a test is valid for measuring an attribute if and only if the attribute exists and differences in it cause differences in the scores [@borsboomConceptValidity2004, p. 1061].
 
-### The British committee
+**Instrumentalism** treats the construct as a tool. If the idea of comprehension helps us predict who will struggle in a history class, we need not ask whether it exists. Instrumentalist models still make predictions about new observations, and those predictions can fail.
 
-In 1932 the British Association for the Advancement of Science formed a committee of physicists and psychologists to decide whether sensory intensities could be measured. After several years the committee reported that it could not agree, largely because its members did not agree on what "measurement" meant. The physicists, following Campbell, held that without concatenation there was no measurement. Several psychologists disagreed [@fergusonQuantitativeEstimatesSensory1940].
+**Pragmatism**, as this resource uses it, treats what we say about a construct as a hypothesis. To propose that comprehension lies behind a set of scores is to say that there is something there, and to say what should follow if there is. We hold it provisionally, and judge it by the range of evidence it accounts for and by how it does against its rivals.
 
-### Stevens' answer
+Pragmatism and realism can go together. You can hold that attributes exist independently of our tests, and also hold that whatever we say about a particular attribute is provisional. Peirce came to hold both views, and this resource does too. On the question of what exists, then, our position looks a lot like a cautious realism. What pragmatism adds is a demand about meaning: a claim about a construct has to say what we should expect to observe.
 
-S. S. Stevens wrote his 1946 paper in direct response to that stalemate. His solution was to widen the definition: measurement is "the assignment of numerals to objects or events according to rules" [@stevensTheoryScalesMeasurement1946, p. 677]. Different rules produce different kinds of scales, and each kind of scale permits some mathematical operations and not others. @tbl-scale-types summarizes the result, which you have probably seen in a statistics course.
+### The realist's objection
+
+Realists have a serious objection to instrumentalism, and pragmatists have to answer it too. You can be wrong about whether John is a better reader than Jane only if there is a fact about who is better [@borsboomTheoreticalStatusLatent2003, p. 209]. If comprehension is only a useful device, there is nothing to be wrong about.
+
+We accept this point, and so did Peirce. He defined the real as whatever is so regardless of what any of us thinks about it [@peirceHowMakeOur1878, p. 298]. He also corrected himself on a related example. In 1878 he suggested that whether an untested diamond is hard is only a matter of how we use words. In 1905 he said this was a mistake: the diamond's hardness is real, because it is true that the diamond *would* resist scratching if someone tried [@peirceIssuesPragmaticism1905, pp. 495--496]. We can think about constructs the same way. To say that a student comprehends well is to say how she would do with passages no one has given her yet, and that is true or false whether or not we test her.
+
+The disagreement that remains is about validity. For Borsboom and colleagues, validity is a fact about a test: either the attribute exists and causes the scores, or it does not [-@borsboomConceptValidity2004, pp. 1061--1063]. For Kane, validity depends on how well the evidence supports an interpretation or a use. The two views come apart when the evidence is strong and the conclusion is wrong. Chemists once had strong evidence for their measurements of phlogiston, a substance that does not exist. Borsboom and Markus [-@borsboomTruthEvidenceValidity2013] ask whether Kane would have to call those interpretations valid. Kane, in reply, declined to put truth ahead of justification [@kaneValidationPragmaticScientific2013].
+
+They also differ about use. Kane counts the use as part of what is validated, so bad consequences can count against it. Borsboom and colleagues treat consequences as important but separate from validity.
+
+This resource keeps truth as the aim and treats evidence as our only way to judge how close we are. A model that fits does not establish that an attribute exists [@borsboomTheoreticalStatusLatent2003, p. 206], and neither does a useful result. So we can use a construct, defend what we say about it, and still leave its final status open. Kane's view allows this. He accepts that a latent attribute may cause responses, as long as the claim can be justified [@kanePraisePluralismComment2006, pp. 441--443]. @sec-validity returns to the disagreement.
+
+<!-- Sources: Borsboom et al. (2003, 2004) and Peirce (1878, 1905) checked at the pages cited. Borsboom and Markus (2013, 110-114) and Kane (2013, 115-122) were checked against their abstracts only.
+     Borsboom et al. (2004) on consequences: about pp. 1069-1070, page not confirmed. Kane (2013, 1-73) on consequences: abstract.
+     VERIFY both before formal publication. Applying the diamond example to constructs is our idea, not Peirce's.
+     Torres Irribarra's own pragmatism follows Rorty, who gives up truth as the aim of inquiry (2016 dissertation, p. 63).
+     This chapter borrows his definition and follows Peirce on truth. -->
+
+### Where hypotheses come from, and how they fail {#sec-abduction}
+
+Suppose that scores on a vocabulary test, an inference test, and a retelling task rise and fall together across students. That pattern is what we would expect if the students differed in reading comprehension, so we have a reason to take comprehension seriously as an explanation. Peirce called this kind of reasoning **abduction**. In abduction, we reason from a pattern to a hypothesis that would explain it [see @haigAbductiveTheoryScientific2005, p. 377].
+
+Abduction tells you what is worth testing. It does not tell you that the hypothesis is true, because other hypotheses would explain the same pattern. The three tests might all depend on decoding, or they might share a format that some students handle better than others. @sec-efa treats exploratory factor analysis as this kind of reasoning.
+
+Testing the hypothesis is the next step, and a failed test needs interpretation too. Suppose a program designed to teach comprehension does not raise the scores. The theory behind it may be wrong. But the test may be too short to detect the change, the lessons may not have been delivered, or the study may have been too small. A prediction depends on a whole set of assumptions, and when it fails, we know only that something in the set is wrong [@meehlTheoreticalRisksTabular1978, p. 818]. So check the other assumptions separately. If we blamed the test every time, no evidence could count against the theory.
+
+<!-- VERIFY: Haig (2005, Psychological Methods), p. 377 (machine-read; could be p. 376). Cronbach and Meehl (1955, p. 295) list the test, the
+     theory, and the study design as the three places to look after a negative result. -->
+
+## Three Older Answers {#sec-older-answers}
+
+Three earlier accounts of measurement still shape how psychologists talk, and each got something right. Briggs [-@briggsHistoricalConceptualFoundations2021] tells the history in full.
+
+**Measurement as discovery.** In the classical theory, quantities are already in the world and measurement finds them. To say that a board is 2.5 meters long is to report the ratio of its length to the length of a meter. Joel Michell, the best-known modern defender of this view, separates two tasks [-@michellQuantitativeScienceDefinition1997, pp. 358--359]. The **scientific task** is to find out whether an attribute is a quantity. The **instrumental task** is to build procedures that measure it. Psychology, he argues, has worked on the second and neglected the first. He is right that the first matters, and that a more reliable test does not answer it. On his definition, though, little of what psychologists do counts as measurement.
+
+**Measurement as procedure.** Operationism ties a concept to the steps used to measure it. The physicist Percy Bridgman wrote that "the concept is synonymous with the corresponding set of operations" [-@bridgmanLogicModernPhysics1927, p. 5]. The operational definition in a methods section descends from this idea, and it makes us say exactly what we did. Taken strictly, it means that two anxiety questionnaires measure two different anxieties, and asking whether they agree makes no sense. Operational definitions do better as tools for starting an investigation [@feestOperationismPsychologyEpistemology2025].
+
+**Measurement as representation.** On this view we assign numbers so that relations among the numbers match relations among the things measured. S. S. Stevens gave the version most students learn: "the assignment of numerals to objects or events according to rules" [-@stevensTheoryScalesMeasurement1946, p. 677]. Read quickly, it lets any numbered response format count as a scale, which Torgerson [-@torgersonTheoryMethodsScaling1958] called measurement *by fiat*.
+
+The working definition keeps the question about structure, the explicit procedure, and the idea that numbers represent something. It adds a purpose.
+
+<!-- VERIFY: Bridgman (1927, p. 5) and Michell (2011, p. 245, cited in the next section) were confirmed only through
+     secondary sources. Feest (2025) was checked against the publisher's page only. -->
+
+## Are Psychological Attributes Quantities? {#sec-quantity-objection}
+
+The claim that depression was "cut in half" treats depression as a quantity. Michell objects that no one has shown that the abilities, attitudes, and traits we try to measure are quantities [-@michellQualitativeResearchMeets2011, p. 245], and that psychometrics assumed it and stopped asking [-@michellNormalSciencePathological2000]. A child at a later stage of reading development can do things a child at an earlier stage cannot, but the difference may not be an amount of anything.
+
+This resource treats quantity the way Kane treats any claim. It is one more thing that would have to be true, and it matters when the interpretation or the use depends on it.
+
+### Scale types
+
+@tbl-scale-types lists Stevens' four scale types, which describe how much the numbers claim.
 
 ```{r tbl-scale-types}
 #| tbl-cap: "Stevens' scale types, the transformations that preserve each, the statistics he considered appropriate, and examples from clinical, school, and organizational settings."
@@ -206,674 +253,216 @@ kable(scale_types) |>
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
 ```
 
-Stevens' framework let psychology claim measurement without concatenation. It also became the source of the familiar rule that you should not compute a mean on ordinal data.
+Suppose three people in Group A answer *low*, *low*, and *high*, and three people in Group B all answer *moderate*. Code *low*, *moderate*, and *high* as 1, 2, and 3, and Group B has the higher mean (2.0 against 1.7). Code them as 1, 2, and 10, which keeps the same order, and Group A has the higher mean (1, 1, and 10 average 4.0). When only the order means something, nothing in the data tells us which coding to believe.
 
-### Measurement by fiat
+The table is less helpful as a rule for choosing statistics. In a well-known parable by Frederic Lord [-@lordStatisticalTreatmentFootball1953], a statistician averages the numbers on football jerseys to find out whether one team was handed unusually low ones, and gets a useful answer. "The numbers don't remember where they came from," he says (p. 751). Velleman and Wilkinson [-@vellemanNominalOrdinalInterval1993] add that scale type depends on the question being asked. You can always compute a mean. Whether it tells you anything about the attribute is the question that needs evidence.
 
-Read quickly, Stevens' definition permits almost anything. Assign numbers by a rule and you have measured. @torgersonTheoryMethodsScaling1958 called this **measurement by fiat**, and noted that a large share of mental testing and personality assessment depends on it.
+### What the evidence could look like
 
-Stevens was more careful than his definition suggests. He also described measurement as assigning numbers so as to represent facts about the objects, which keeps a link to the structure of the attribute. But the short version is the one that spread, and with it the habit of treating any numbered response format as a measurement scale.
+Physical quantities such as length can be combined: lay two rods end to end and the lengths add. No one can lay two people's anxieties end to end. Luce and Tukey [-@luceSimultaneousConjointMeasurement1964] showed that quantity can be tested without combining anything, by checking whether two factors, such as a person's ability and an item's difficulty, work together in an orderly way. The Rasch model (@sec-irt) is closely related to this test and allows for error [@borsboomWhyPsychometricsNot2004]. But a good fit to the Rasch model does not settle Michell's objection by itself, as some of its defenders agree [@borsboomRaschModelConjoint2008].
 
-### The jersey problem
+The history of temperature suggests what to do in the meantime. Early instruments could show that one thing was hotter than another but not by how much. Instruments and theories then corrected each other over many years, a process Chang [-@changInventingTemperatureMeasurement2004] calls **epistemic iteration**. No one had to prove that temperature was a quantity before measuring it. We can work the same way if we keep our claims in line with our evidence.
 
-Here is a test of your intuitions. The average jersey number on a basketball roster is 22.3. Does that mean anything?
+## What Does a Total Score Assume? {#sec-total-score}
 
-Most people say no: jersey numbers are labels, so their mean is meaningless. Frederic Lord made the opposite point in a short and famous paper [@lordStatisticalTreatmentFootball1953]. In his story, a professor who has been told that jersey numbers are "only nominal" is asked whether a batch of freshman numbers is suspiciously low. He computes the mean, tests it, and answers the question. The statistic was useful because the question was about the numbers themselves, not about any attribute of the players. Lord's line was that "the numbers don't know where they came from."
-<!-- VERIFY: exact wording and page of Lord's quotation (p. 751). -->
+Most of the scores you will use are totals, made by adding up ratings or counting correct answers. The arithmetic is simple, but choosing to add is a measurement decision. It says that one number is enough to describe a person for our purpose, and that every point should count the same. That choice is part of the model in our working definition, and it can suit some uses and not others. Four questions help us decide.
 
-@vellemanNominalOrdinalInterval1993 extend the point. Scale type is not a fixed property of data. It depends on what question you are asking. A raffle ticket number is nominal if you want to know who won, ordinal if you want to know who arrived first, and close to ratio if you want to estimate attendance.
+**What went into the total?** Think back to the three-item depression questionnaire. A total of 3 could come from trouble sleeping nearly every day or from thoughts of suicide nearly every day. Over time, improvement on one item can cancel out worsening on another, and the total will not move. Totals also let a strength in one area make up for a weakness in another. That may be what we want from a course grade, but not from a test meant to show which skill a student needs help with.
 
-Both sides are right about something. Arithmetic on numbers is always possible. Whether the result tells you anything about the attribute you care about is a separate question, and it is a question about the attribute and the measurement procedure, not about the response format.
+The mix of items matters too. Suppose a 20-item reading test has 12 decoding items, 5 vocabulary items, and 3 comprehension items, each worth one point. Decoding can supply 60% of the points and comprehension only 15%, whether or not anyone meant to weight them that way. The effect also depends on who takes the test. If every student gets all 12 decoding items right, the differences between their totals come entirely from the other eight items. @sec-scale-development and @sec-efa return to what belongs in a score.
 
-## Can Psychological Attributes Be Quantitative? {#sec-quantity-objection}
+**Are the points equal amounts?** A 4-point drop may stand for more improvement at one end of the scale than in the middle. This is the quantity question again, asked about one test. We need equal points to say that two clients improved by the same amount. We may not need them to say that one client is more depressed than another. @sec-irt shows how total scores relate to the attribute.
 
-Stevens widened the definition of measurement, but he did not answer the quantity objection. He sidestepped it. If you want to claim that your scores reflect amounts of something, you still need a reason to believe the attribute has quantitative structure. This section sets out what that reason could look like.
+**Does the total mean the same thing for everyone?** Two people can have the same total and differ on the attribute if some items work differently for people with different languages, cultures, or ages. @sec-bias-fairness shows how to check.
 
-### What evidence of quantity would look like
+**How precise is the total for this person?** A test can separate people well in the middle of the scale and poorly at the ends. A single reliability coefficient does not show that. @sec-irt does.
 
-Campbell's concatenation requirement seemed to close the door on psychology. In 1964, Luce and Tukey showed that it does not have to [@luceSimultaneousConjointMeasurement1964]. Their theory of **conjoint measurement** shows that an attribute can be shown to be quantitative without physically combining anything, as long as it depends on two other factors in a sufficiently orderly way.
+These questions are not a case against totals. Factor scores and item response theory scores combine the items differently, but each one still reduces many responses to a single number, and most of the same questions apply. Methodologists disagree about how much justification a total needs [@mcneishThinkingTwiceSum2020; @widamanThinkingThriceSum2023], and some defend it as one of the field's most useful tools [@sijtsmaRecognizeValueSum2024]. A total is often a good choice. It is easy to compute and explain, and its weights do not change from one sample to the next. What we have to show is that it supports the interpretation and use we have in mind.
 
-The idea can be stated without the mathematics. Suppose performance on a set of items depends on two things: how able the person is and how hard the item is. If ability and difficulty combine additively, then the ordering of people should be the same on every item. Anyone who outperforms someone else on an easy item should also outperform them on a hard item. If the orderings flip from item to item, the two factors are not combining additively, and the evidence for a single quantitative attribute is weaker.
-
-@fig-conjoint shows the two patterns using item response curves, which you will meet again in @sec-irt.
-
-```{r fig-conjoint}
-#| fig-cap: "Two patterns of item response. Left: the curves never cross, so every item orders people the same way. This is the pattern conjoint measurement and the Rasch model require. Right: the curves cross, so which of two people does better depends on the item."
-#| fig-alt: "Two side-by-side line plots of probability of a correct response against the person's trait level. In the left panel, three S-shaped item curves are parallel and never cross. In the right panel, three S-shaped curves have different slopes and cross one another."
-#| fig-height: 4
-theta <- seq(-4, 4, length.out = 200)
-
-icc <- bind_rows(
-  tibble(theta = theta, item = "Item 1", p = plogis(theta + 1),       panel = "Curves never cross"),
-  tibble(theta = theta, item = "Item 2", p = plogis(theta - 0),       panel = "Curves never cross"),
-  tibble(theta = theta, item = "Item 3", p = plogis(theta - 1),       panel = "Curves never cross"),
-  tibble(theta = theta, item = "Item 1", p = plogis(0.5 * (theta + 1)), panel = "Curves cross"),
-  tibble(theta = theta, item = "Item 2", p = plogis(1.0 * (theta - 0)), panel = "Curves cross"),
-  tibble(theta = theta, item = "Item 3", p = plogis(2.5 * (theta - 1)), panel = "Curves cross")
-) |>
-  mutate(panel = factor(panel, levels = c("Curves never cross", "Curves cross")))
-
-ggplot(icc, aes(theta, p, color = item, linetype = item)) +
-  geom_line(linewidth = 1) +
-  facet_wrap(~ panel) +
-  scale_color_manual(values = c(col_primary, col_accent, col_success)) +
-  labs(x = "Trait level", y = "Probability of a correct response",
-       color = NULL, linetype = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "bottom")
-```
-
-The Rasch model, which you will study in @sec-irt, has exactly the structure on the left. @borsboomWhyPsychometricsNot2004 argue that this makes it a probabilistic version of conjoint measurement, so that fitting a Rasch model is a test, if an indirect one, of whether an attribute is quantitative.
-
-### The exchange
-
-@michellNormalSciencePathological2000 argued that psychometrics is a "pathological science." His charge was not that psychometricians are wrong about everything. It was that the field assumed its attributes were quantitative, never seriously tested the assumption, and then stopped noticing that it had not.
-
-@borsboomWhyPsychometricsNot2004 replied that the charge fits classical test theory better than modern latent variable models. Item response models make testable claims about structure, and when they fit, they provide evidence. They agreed with Michell that the evidence is indirect and that psychology rarely looks for it.
-
-You do not need to pick a winner. You need to see that both sides accept the same standard: whether an attribute is quantitative is an empirical question, and it can be investigated.
-
-### The coordination problem
-
-There is a deeper difficulty. To test whether an attribute is quantitative, you need to know how the attribute relates to what you observe. @kellenProblemCoordinationPursuit2021 call this the **problem of coordination**. Psychological theories rarely specify how a level of anxiety maps onto a choice between "Agree" and "Strongly agree." Without that link, the data cannot settle questions about the attribute's structure, because many different structures are consistent with the same responses.
-
-### A lesson from temperature
-
-Physics faced the same problem, and its history is encouraging. Early thermometers, or thermoscopes, could show that one thing was hotter than another but could not show by how much. People used them productively for more than a century before anyone could justify treating temperature as a quantity [@sherryThermoscopesThermometersFoundations2011].
-
-@changInventingTemperatureMeasurement2004 describes how that justification came about. Instruments, theories, and standards were refined together, each correcting the others, through what he calls **epistemic iteration**. No one first proved that temperature was quantitative and then built thermometers. The proof and the thermometers grew up together.
-
-That is a reasonable model for psychology. It takes Michell's question seriously, since the structure of an attribute matters. It also explains why it is sensible to keep measuring while the question is still open.
-
-### A demonstration: when sum scores mislead
-
-Most of the scores you will work with are sums of rating-scale items. Whether those sums behave like measures of an underlying quantity depends on more than the response format. @liddellAnalyzingOrdinalData2018 show that treating ordinal responses as interval data can shrink, inflate, or even reverse group differences, depending on where the response categories fall relative to the people responding.
-
-The simulation below makes the point with a deliberately simple case. Two groups differ on a normally distributed trait by half a standard deviation. Each person answers five items on a 5-point scale. We compare the group difference estimated from the 5-point sum scores with the difference we would see if responses had been recorded on a continuous scale. We do this under two conditions:
-
-- **Centered thresholds.** The response categories are spread evenly around the middle of the trait distribution.
-- **Ceiling.** The items are easy to endorse, so most people choose the top categories.
-
-```{r ordinal-sim}
-# Effect size (standardized mean difference) between groups
-cohens_d <- function(x, group) {
-  m <- tapply(x, group, mean)
-  v <- tapply(x, group, var)
-  unname((m["B"] - m["A"]) / sqrt(mean(v)))
-}
-
-sim_condition <- function(thresholds, label, n = 400, delta = 0.5,
-                          n_items = 5, reps = 200) {
-  map_dfr(seq_len(reps), function(r) {
-    theta <- c(rnorm(n, 0, 1), rnorm(n, delta, 1))
-    group <- rep(c("A", "B"), each = n)
-    y_star <- sapply(seq_len(n_items), function(i) theta + rnorm(2 * n, 0, 0.8))
-    y_cat  <- apply(y_star, 2, function(y) as.integer(cut(y, c(-Inf, thresholds, Inf))))
-    tibble(
-      condition = label,
-      rep       = r,
-      `Continuous responses` = cohens_d(rowSums(y_star), group),
-      `5-point sum score`    = cohens_d(rowSums(y_cat),  group)
-    )
-  })
-}
-
-ord_sims <- bind_rows(
-  sim_condition(c(-1.2, -0.4, 0.4, 1.2), "Centered thresholds"),
-  sim_condition(c(-2.5, -2.0, -1.5, -1.0), "Ceiling")
-) |>
-  pivot_longer(c(`Continuous responses`, `5-point sum score`),
-               names_to = "score", values_to = "d") |>
-  mutate(condition = factor(condition, levels = c("Centered thresholds", "Ceiling")),
-         score = factor(score, levels = c("Continuous responses", "5-point sum score")))
-
-ord_summary <- ord_sims |>
-  group_by(condition, score) |>
-  summarise(d = mean(d), .groups = "drop")
-
-get_d <- function(cond, sc) {
-  sprintf("%.2f", ord_summary$d[ord_summary$condition == cond & ord_summary$score == sc])
-}
-```
-
-```{r fig-ordinal-distortion}
-#| fig-cap: "Estimated group difference (Cohen's d) across 200 simulated samples. With centered thresholds, 5-point sum scores recover nearly the same difference as continuous responses. When most people choose the top categories, the sum scores understate the difference."
-#| fig-alt: "Box plots of Cohen's d for two scoring methods, continuous responses and 5-point sum scores, in two conditions. Under centered thresholds, both boxes sit at nearly the same height. Under the ceiling condition, the 5-point sum score box sits clearly lower than the continuous response box."
-#| fig-height: 4
-ggplot(ord_sims, aes(condition, d, fill = score)) +
-  geom_boxplot(outlier.alpha = 0.3, width = 0.6,
-               position = position_dodge(width = 0.7)) +
-  scale_fill_manual(values = c(col_primary, col_accent)) +
-  labs(x = NULL, y = "Estimated group difference (Cohen's d)", fill = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "bottom")
-```
-
-With centered thresholds, the 5-point sum scores give an average difference of `r get_d("Centered thresholds", "5-point sum score")`, against `r get_d("Centered thresholds", "Continuous responses")` from continuous responses. Treating the sum as interval costs almost nothing. Under the ceiling condition, the sum scores give `r get_d("Ceiling", "5-point sum score")` against `r get_d("Ceiling", "Continuous responses")`. The same trait difference looks smaller, because the response scale has run out of room for the higher-scoring group.
-
-Nothing about the response format changed between conditions. What changed was how the items related to the people answering them. This is the practical form of the quantity objection: whether a score can be treated as interval is a question about this instrument, in this population, for this purpose. The answer can differ for the same questionnaire used in a clinic and in a community sample.
+<!-- VERIFY: none of the three was read in full. McNeish and Wolf (2020) and Widaman and Revelle (2023) were checked against their abstracts and
+     excerpts, Sijtsma, Ellis, and Borsboom (2024) against a summary of the open full text. Sijtsma et al. defend the total mainly as a way to
+     order people, and grant that it can lose information when a task takes several skills. -->
 
 ::: {.callout-tip}
 ## Try it yourself
 
-The code below reproduces the core of the simulation. Change the thresholds to make the items hard to endorse (for example, `c(1, 1.5, 2, 2.5)`) and see what happens to the sum-score difference. Then give group B a larger standard deviation than group A and see whether you can make the sum-score difference shrink toward zero.
+Choose a test you use that gives a total score. Count how many items come from each content area. Then write two different sets of answers that produce the same total. Would you do the same thing for both people?
 :::
-
-```{r ordinal-code, eval=FALSE, echo=TRUE}
-library(tidyverse)
-set.seed(7304)
-
-n <- 400
-theta <- c(rnorm(n, 0, 1), rnorm(n, 0.5, 1))   # group B is 0.5 SD higher
-group <- rep(c("A", "B"), each = n)
-
-thresholds <- c(-2.5, -2.0, -1.5, -1.0)          # ceiling: easy items
-
-# Five items: continuous response, then cut into 5 categories
-y_star <- sapply(1:5, function(i) theta + rnorm(2 * n, 0, 0.8))
-y_cat  <- apply(y_star, 2, function(y) as.integer(cut(y, c(-Inf, thresholds, Inf))))
-
-cohens_d <- function(x, group) {
-  m <- tapply(x, group, mean)
-  v <- tapply(x, group, var)
-  unname((m["B"] - m["A"]) / sqrt(mean(v)))
-}
-
-cohens_d(rowSums(y_star), group)   # continuous responses
-cohens_d(rowSums(y_cat),  group)   # 5-point sum score
-```
-
-## Metrology's Definition
-
-Measurement scientists outside psychology have their own vocabulary, maintained by the international bodies responsible for weights and measures. The *International Vocabulary of Metrology* [@jcgmInternationalVocabularyMetrology2012] defines measurement as the process of experimentally obtaining one or more quantity values that can reasonably be attributed to a quantity. It treats nominal properties as outside measurement. It treats ordinal properties as a kind of quantity that can be ordered but not added.
-<!-- VERIFY: VIM clause numbers if direct quotations are added (measurement 2.1; quantity 1.1; ordinal quantity 1.26; nominal property 1.30). -->
-
-Two ideas from metrology are worth keeping.
-
-First, measurement presupposes a defined procedure and an intended use. A measurement result is meaningful only relative to a description of what is being measured that is good enough for the purpose at hand.
-
-Second, every measurement result carries **uncertainty**. A result is not a single true number but a value with a range of plausible alternatives. This idea becomes central in @sec-reliability, where the standard error of measurement puts a range around every score.
-
-@mariMeasurementSciencesDeveloping2023 develop a shared vocabulary for measurement across the physical and human sciences. Their book is open access and is the best next step if you want to see how psychological measurement looks from the metrologist's side.
-
-## A Pragmatic Definition {#sec-pragmatic-definition}
-
-The three theories so far each capture something important and each leaves psychology in a difficult position. The classical theory sets a standard that few psychological attributes have been shown to meet. Operationism makes measurement too easy and leaves no room for two instruments to measure the same thing. Representationalism, in its popular form, turns measurement into labeling.
-
-@torresirribarraPragmaticPerspectiveMeasurement2021 proposes a definition built around what measurement is for. Measurement is
-
-1. an activity of classification, ordination, or quantification,
-2. according to a model,
-3. of a relevant attribute,
-4. in service of a larger goal.
-<!-- VERIFY: page number for Torres Irribarra's definition before quoting it directly. -->
-
-"Pragmatic" here does not mean "practical" or "whatever works." It refers to the philosophical tradition of pragmatism founded by Charles Sanders Peirce, William James, and John Dewey. Its central idea is Peirce's pragmatic maxim: "Consider what effects, that might conceivably have practical bearings, we conceive the object of our conception to have. Then, our conception of these effects is the whole of our conception of the object" [@peirceHowMakeOur1878, p. 293]. Applied to measurement, the maxim says that the meaning of a claim such as "this score reflects depression severity" lies in what we should expect to observe, and what we would do differently, if the claim is true.
-
-This book adopts Torres Irribarra's definition as its working position. The rest of this section takes each component in turn.
-
-### An activity of classification, ordination, or quantification
-
-The first component accepts all three kinds of attribute in @tbl-attribute-types. Assigning a child to an eligibility category is measurement. So is placing applicants in rank order, and so is estimating a reaction time.
-
-This does not mean the distinctions disappear. A claim that a score reflects an amount of something still requires evidence that the attribute is quantitative. The pragmatic view simply does not make quantity the price of admission.
-
-### According to a model
-
-By a model, Torres Irribarra means a substantive theory of the attribute. The model says which objects can have the attribute, what kind of structure it has (categories, an order, or a quantity), and what we should expect to see if we manipulate it or measure it in different ways.
-
-You cannot observe without some theory of what you are looking at. Philosophers call this the **theory-ladenness** of measurement: the design of an instrument and the interpretation of its readings depend on theoretical assumptions throughout [@talOldNewProblems2013]. Allport warned long ago that attitudes were being measured more successfully than they were defined [@allportAttitudes1935]. A good reliability coefficient for a construct no one can describe is a warning sign, not an achievement.
-
-The latent variable models in this course are models in exactly this sense. Classical test theory (@sec-ctt-latent-variables), factor analysis, and item response theory each make a claim about how an attribute produces observed responses. Fitting them is one way of checking that claim.
-
-### Of a relevant attribute
-
-Many of the attributes psychologists care about are not natural kinds in the way that mass or charge are. Mathematics achievement, socioeconomic status, and college readiness exist because people organized schools, economies, and admissions systems in particular ways. Torres Irribarra, drawing on @goodmanWordsWorksWorlds1975, argues that "natural" is the wrong test. What matters is whether an attribute is **relevant**: worth understanding, changing, or planning around.
-
-This frees us from having to show that every construct carves nature at its joints. It does not free us from showing that the construct is coherent and that our instrument tracks it.
-
-::: {.callout-note}
-## Constructs and latent variables
-
-A **construct** is the attribute a test is meant to tell you about. @cronbachConstructValidityPsychological1955 defined it as "some postulated attribute of people, assumed to be reflected in test performance" (p. 283). One useful way to hold the idea is that a construct is something outside your dataset. Your data are responses to items. The construct is what you hope those responses tell you about. Scores are evidence about a construct, not the construct itself.
-
-That phrasing leans realist, so it is worth saying how far it commits you. A realist reading takes the construct to be a real attribute that produces the responses, which is how the latent variable models in this course are usually written [@borsboomTheoreticalStatusLatent2003]. A pragmatic reading treats the construct as a theoretical claim whose meaning lies in what it predicts. Both readings agree on the practical point: the construct is not the score, and the gap between them is what validity evidence has to bridge.
-
-Constructs also differ in how they relate to their indicators. For **reflective** constructs such as anxiety, the attribute is thought to produce the responses, so the items should correlate with one another. For **formative** constructs such as socioeconomic status, the indicators (income, education, occupation) combine to define the construct, and there is no reason they must correlate [@bollenConventionalWisdomMeasurement1991]. Most of the models in this course assume a reflective structure. @sec-validity takes up constructs in detail.
-:::
-
-### In service of a larger goal
-
-The last component is the one that does the most work. Measurement is done for a reason, and the reason does two things. It limits the scope of the inferences we should draw, and it sets the standard by which the measurement should be judged.
-
-The useful question is rarely "is this really measurement?" It is "is this a good enough measurement for this purpose?"
-
-### A worked example: college readiness
-
-Suppose a university wants to measure college readiness. Consider three possible goals:
-
-- **Select.** Admit only students who are ready, even if seats go unfilled.
-- **Support.** Identify each admitted student's needs and offer targeted support.
-- **Fill seats.** Rank applicants and admit from the top until the class is full.
-
-Each goal suggests a different model of the attribute. For selection, readiness behaves like a category with a cutoff. For support, it is several distinct skills, each of which a student may or may not have. For filling seats, it is a single continuum where only rank order matters.
-
-The goals do not change anyone's actual preparation for college. They change what we need to know, and so what kind of measurement will serve. Which model fits the data is still an empirical question.
-
-### Does the pragmatic definition let anything count?
-
-The pragmatic definition invites an obvious objection. Earlier sections criticized operationism and Stevens' popular definition for letting almost anything count as measurement. A definition built around usefulness for a goal might seem to do the same. It does not, for three reasons.
-
-First, the model component is a claim that can fail. Operationism has no model: the procedure is the concept, so there is nothing for the procedure to get wrong. Measurement by fiat has rules but makes no claim about the structure of the attribute. The pragmatic definition requires a substantive theory of what structure the attribute has and how it shows up in responses. That theory makes predictions about how items behave, how scores relate to other variables, and how groups differ, and data can contradict those predictions. Most of the methods in this book are ways of checking them.
-
-Second, the goal sets a standard outside the measure. A screener used to decide who receives a full evaluation is judged by how well it separates people who need the evaluation from people who do not. In any given setting that question has a right and a wrong answer, and @sec-diagnostic-accuracy shows how to find it. Under operationism a test cannot fail to measure what it defines. Under the pragmatic definition a test can fail its purpose, and we can find out that it has.
-
-Third, the definition does not grant quantitative claims for free. It counts classification and ordination as measurement, but the claim that a score reflects an amount of something is still a claim about quantitative structure. The pragmatic maxim turns that claim into a testable one, because it implies the orderly patterns described in @sec-quantity-objection.
-
-The strongest remaining objection comes from the realist side. Michell would say that the pragmatic view settles for usefulness where science should demand truth. The pragmatist reply, in Peirce's tradition, is that truth and consequences are not two things to be traded against each other: a claim that made no difference to anything we could ever observe would not be a claim about the world at all. You do not have to accept that reply to use this book. You do have to accept that every measurement claim should be stated in a form that evidence could contradict.
-
-::: {.callout-important}
-## The working definition used in this book
-
-Measurement is an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal [@torresirribarraPragmaticPerspectiveMeasurement2021].
-
-The fourth component is where validity begins. Once a measurement has a stated purpose, we can ask what has to be true for scores to serve that purpose. @sec-validity develops that question into Kane's interpretation and use argument [@kaneArgumentbasedApproachValidity1992], and @sec-integration uses it to bring the whole course together.
-:::
-
-A note on terms: Torres Irribarra uses "assessment" for part of this definition. This book avoids that word in the definition, because in applied psychology "assessment" usually means the whole process of gathering and integrating information about a person, of which measurement is only one part.
 
 ## What Good Numbers Cannot Tell You
 
-If measurement requires a model of the attribute, then statistics alone cannot establish it. A study by @maulRethinkingTraditionalMethods2017 makes this concrete.
+Maul [-@maulRethinkingTraditionalMethods2017] gave people a questionnaire about whether intelligence can change, with the word *intelligence* replaced by the nonsense word *gavagai*. He then used items made of filler text, and finally items with no text at all, only a number and response options. Each version had a coefficient alpha above .90, and the factor analyses looked good too. Later work suggests that most people give the nonsense word a meaning of their own [@ariasValidReliableMeasure2020], but the last set of items had nothing in it to interpret.
 
-Maul administered versions of a widely used mindset questionnaire to online samples. In some versions, the key content words in each item were replaced with nonsense words. In others, the items were stripped of almost all content. The altered versions still produced high internal consistency and factor structures that would pass the usual checks.
-<!-- VERIFY: details of Maul (2017) conditions and results against the article before release. -->
+Reliability and factor analysis still give us evidence. If a questionnaire is supposed to measure anxiety and depression separately, and a factor analysis cannot tell the two sets of items apart, that counts against the interpretation. But good results cannot establish by themselves what the responses are about. That takes a model of the attribute and an argument that the scores reflect it.
 
-The lesson is not that reliability coefficients and factor analyses are useless. You will spend much of this course learning to use them well. The lesson is that they are necessary and not sufficient. High alpha tells you that responses hang together. It does not tell you what they hang together around. That requires a model of the attribute and evidence that the instrument tracks it, which is the subject of @sec-validity and, from the critical side, @sec-qmp-test-evaluation [@flake2020].
+<!-- VERIFY: alpha values (.91, .96, .96) are from the summary of Maul (2017) in Arias et al. (2020, p. 2), not from Maul's article.
+     In the first study the factor analysis found two correlated factors, not one. -->
 
-## How This Book Fits Together
+A related distinction comes from metrology, the science of measurement. **Precision** is how closely repeated measurements agree with one another. **Accuracy** is how close a measurement is to the true value [@jcgmInternationalVocabularyMetrology2012, clauses 2.13 and 2.15]. A thermometer that reads two degrees high every time is precise and inaccurate. In psychology we can usually estimate precision, and @sec-ctt-latent-variables shows how. We rarely have a true value to compare with, so we have to argue for accuracy indirectly.
 
-Each later chapter addresses part of the pragmatic definition. @tbl-book-map is a map you can return to. The integration chapter at the end of the book revisits it.
+## Ethics in Measurement {#sec-ethics}
+
+### What scores have been used to claim
+
+The history of testing includes serious harm. Francis Galton, whose work led to the correlation coefficient, coined the word *eugenics* and promoted selective breeding of people. Carl Brigham [-@brighamStudyAmericanIntelligence1923] used Army test scores to argue that recent immigrants from southern and eastern Europe were less intelligent than native-born Americans, and arguments of this kind were used to support immigration restriction and compulsory sterilization. Brigham later wrote that his case for racial differences "collapses completely" [-@brighamIntelligenceTestsImmigrant1930, p. 165]. In *Larry P. v. Riles* (1979), a federal court found that California's use of IQ tests to place Black children in special classes was discriminatory. In 2021 the American Psychological Association apologized for its part in promoting racism, including through psychological tests [@apaApologyPeopleColor2021].
+
+A sweeping claim about inherited differences between peoples was drawn from scores that could not support it, and the use did lasting damage. The interpretation and the use can also fail separately. A test could measure a student's reading skill accurately and still be used to keep her out of a program she should be in. Kane's approach requires us to defend both. @sec-bias-fairness returns to these questions with tools for studying them.
+
+If you want more of this history, start with Briggs [-@briggsHistoricalConceptualFoundations2021], or with these podcast episodes:
+
+- *Quantitude*, [The History of Measurement: A Conversation with Derek Briggs](https://quantitude.org/s3e12-the-history-of-measurement-a-conversation-with-derek-briggs/), about his book and the people behind methods we still use
+- *Quantitude*, [A Poolside History of Quant, Part 1](https://quantitude.org/a-poolside-history-of-quant-part-i/), on the origins of statistics
+- *Quantitude*, [A Fireside History of Quant, Part 2](https://quantitude.org/a-fireside-history-of-quant-part-2/), on the history of measurement
+- *Quantitude*, [A Summer of Love History of Quant, Part 3](https://quantitude.org/a-summer-of-love-history-of-quant-part-3/), on multiple regression, path analysis, and confirmatory factor analysis
+- *Radiolab*, [The Miseducation of Larry P](https://radiolab.org/podcast/g-miseducation-larry-p), on the *Larry P. v. Riles* case, from a six-part series on intelligence testing called *G*
+
+<!-- VERIFY: Brigham (1930) p. 165 (from a secondary source). Larry P. v. Riles, 495 F. Supp. 926 (N.D. Cal. 1979): the statutory findings were
+     affirmed on appeal and the federal equal protection finding was reversed, 793 F.2d 969 (9th Cir. 1984, amended 1986).
+     Do not call the practice "unconstitutional." -->
+
+### What the codes ask of test users
+
+Professional codes ask for much of what this chapter has asked for: say what the scores mean, have evidence for it, and answer for how they are used. @tbl-ethics-codes draws on the APA Ethics Code [@apaEthicalPrinciplesPsychologists2017], the NASP *Principles for Professional Ethics* [@naspPrinciplesProfessionalEthics2020], and SIOP's guidance on employment testing [@siopPrinciplesValidationUse2018].
+
+```{r tbl-ethics-codes}
+#| tbl-cap: "What professional codes and guidelines ask of people who use test scores."
+codes <- tribble(
+  ~`What it asks`,                                  ~`Where`,                          ~`What it means for a score`,
+  "Use tests for purposes the evidence supports",   "APA 9.02(a); NASP II.3.3; SIOP, p. 4", "Evidence for one use does not automatically cover another.",
+  "Make sure the evidence and norms fit the person", "APA 9.02(b); NASP II.3.4",       "Norms should be representative, recent, and suitable for the person being tested. If the evidence does not cover people like this one, say so.",
+  "State the limits of your interpretation",        "APA 9.06",                        "Consider language, culture, and the testing situation, and report what they might have done to the score.",
+  "Do not rely on outdated tests or results",       "APA 9.08",                        "A score can be too old for the decision, even if it was a good score.",
+  "Answer for the software",                        "APA 9.09(c); NASP II.3.5",        "A computer-generated score or interpretation is your responsibility once you use it.",
+  "Protect the test",                               "APA 9.11; NASP II.5.1",           "If people have seen the items in advance, their scores may no longer mean what the norms assume."
+)
+kable(codes) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
+```
+
+The *Standards for Educational and Psychological Testing* are not an ethics code, but they spell out the technical side of these obligations. They call it incorrect to speak of "the validity of the test" without naming an interpretation and a use [@aeraStandardsEducationalPsychological2014, p. 11]. They also make the test user ultimately responsible for judging the evidence in the setting where the test is used, and they add that the evidence needed can depend on the stakes (p. 13). That last point adds to Kane's rule. Evidence has to match the size of the claim, and it also has to match what could happen to the person. A depression screener that leads to a conversation needs less support than one that decides who gets treatment. Samuel Messick went further and argued that the social consequences of using a test belong in the evaluation of its validity [@messickValidityPsychologicalAssessment1995].
+
+These obligations already cover artificial intelligence. If a program scores a protocol or drafts an interpretation, the psychologist who uses it is still responsible for it. Entering test items into a public AI tool can compromise the test, and entering a client's responses can violate confidentiality.
+
+<!-- Sources, checked 2026-12-28. APA Ethics Code: read at apa.org/ethics/code (2002, amended 2010 and 2017). It is still the current code. The
+     task force expects to finish reviewing comments in late 2026 or early 2027 and then release another draft, so check again before
+     each course cycle. NASP: read in the 2020 Professional Standards; cited by standard number because page numbers differ between
+     printings. Standards (2014): pp. 11 and 13, open access at testingstandards.net. SIOP: p. 4.
+     VERIFY: Messick (1995) was checked against excerpts only. -->
+
+### Ethics in the analysis {#sec-quant-ethics}
+
+Ethical questions also come up before anyone uses a score, because scoring and analysis involve choices that readers cannot see. Someone studying the clinician's questionnaire might drop an item, exclude clients who skipped a page, or choose between two cutoffs. Any of these can be defended. What cannot be defended is trying several and reporting only the one that worked. The American Statistical Association asks analysts to describe how data were processed, including how missing data were handled, to disclose multiple comparisons, and to separate the analyses they planned from the ones they chose afterward [@asaEthicalGuidelinesStatistical2022, Principle B]. Flake and Fried [-@flake2020] make a parallel argument about measurement, stating generally that when decisions about a measure go unreported, readers cannot judge the conclusions. @sec-qmp-test-evaluation takes this up.
+
+Work on ethics in quantitative methods asks for more than full reporting. A handbook on the topic treats choices about reliability and validity evidence as ethical choices, because people bear the cost when they are made badly [@panterHandbookEthicsQuantitative2011]. Zyphur and Pierides [-@zyphurQuantitativeResearchEthical2017] go further. They argue that following accepted "best practices" does not make a study ethical if no one has asked what it is for, and that methods should be judged partly by how well they connect to a purpose worth having. The working definition in this chapter leads to the same place. If measurement is done in service of a goal, then the goal is open to question too.
+
+If you want to hear more, *Quantitude* has an episode on [Ethics in Quantitative Research](https://quantitude.org/s2e15-ethics-in-quantitative-research/).
+
+<!-- Sources: ASA Guidelines (approved February 1, 2022), Principle B, items 1 to 3, read at amstat.org. Panter and Sterba (2011) is known from
+     the publisher's description only; the relevant chapter is Carrig and Hoyle, pp. 127-157. Zyphur and Pierides (2017) is known from
+     the abstract only. VERIFY both before formal publication. Powell (2019, Journal of Business Ethics, doi 10.1007/s10551-019-04196-7)
+     agrees with much of Zyphur and Pierides but questions using pragmatism to justify researchers' social agendas. -->
+
+::: {.callout-tip}
+## Try it yourself
+
+The school district in @sec-phil-matters used its rubric to assign coaching. Now it wants to use the same scores to decide which teachers to let go. Which rows of @tbl-ethics-codes apply? What evidence would you ask for that you did not need before?
+:::
+
+## How This Resource Fits Together
+
+@tbl-book-map shows which part of the working definition each later chapter addresses.
 
 ```{r tbl-book-map}
-#| tbl-cap: "How the chapters of this book relate to the components of the pragmatic definition of measurement."
+#| tbl-cap: "How the chapters of this resource relate to the working definition of measurement."
 book_map <- tribble(
-  ~Chapter,                                   ~`Component addressed`,              ~`Question the chapter answers`,
-  "Ethics in Measurement and Data Management", "Goal",                           "What do we owe the people we measure?",
-  "Classical Test Theory and Latent Variables", "Model",                         "How do observed scores relate to the attribute?",
-  "Reliability",                               "Activity",                       "How consistent are the results across occasions, forms, and raters?",
-  "Validity",                                  "Goal and attribute",             "What has to be true for scores to serve their purpose?",
-  "Exploratory and confirmatory factor analysis", "Model",                       "Does the structure of responses match the theory of the attribute?",
-  "Test Bias, Fairness, and DIF",              "Attribute",                      "Is the same attribute measured in the same way across groups?",
-  "Diagnostic Accuracy",                       "Goal",                           "Does the measurement support the decision it is used for?",
-  "Scale Development",                         "All four",                       "How do we build a measure on purpose?",
-  "Questionable Measurement Practices",        "All four",                       "How do measurement claims go wrong, and how do we check them?",
-  "Item Response Theory",                      "Model and activity",             "Can we model items and people on a common scale?",
-  "Integration",                               "All four",                       "How do the pieces form one validity argument?"
+  ~Chapter,                                    ~`Component addressed`,   ~`Question the chapter answers`,
+  "Statistical Foundations and Data Management", "Model",                "What do our basic statistics assume, and what can they tell us about scores?",
+  "Classical Test Theory and Latent Variables", "Model",                 "How do observed scores relate to true scores, and what do latent variables add?",
+  "Reliability",                               "Activity",               "How consistent are the results across occasions, forms, and raters?",
+  "Validity",                                  "Goal and attribute",     "What has to be true for scores to serve their purpose?",
+  "Exploratory and confirmatory factor analysis", "Model",               "Does the structure of responses match the theory of the attribute?",
+  "Scale Development",                         "All four",               "How do we build a measure on purpose?",
+  "Item Response Theory",                      "Model and activity",     "Can we model items and people on a common scale?",
+  "Test Bias, Fairness, and DIF",              "Attribute",              "Is the same attribute measured in the same way across groups?",
+  "Diagnostic Accuracy",                       "Goal",                   "Does the measurement support the decision it is used for?",
+  "Questionable Measurement Practices and Test Evaluation", "All four",  "How do measurement claims go wrong, and how do we weigh all the evidence for one use?"
 )
 kable(book_map) |>
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
 ```
 
----
-
-## Part II: Statistical Foundations {.unnumbered}
-
-The second half of this chapter reviews the statistics that measurement models are built from. Most of it will be familiar from earlier coursework. The difference is the emphasis: each tool is presented in terms of what it assumes about the attribute and where you will use it later.
-
-The examples use a small simulated dataset: 300 adults who completed a six-item anxiety screener, each item scored 0 to 3. It is a placeholder for the shared dataset that later chapters will use.
-<!-- TODO: replace with the shared item bank once data_gen.R exists (see book_completion_plan.md). -->
-
-```{r stats-data}
-n_people <- 300
-anxiety  <- rnorm(n_people)   # latent trait, not observed
-
-make_item <- function(trait, loading, thresholds) {
-  y_star <- loading * trait + rnorm(length(trait), 0, sqrt(1 - loading^2))
-  as.integer(cut(y_star, c(-Inf, thresholds, Inf))) - 1L   # scored 0-3
-}
-
-screener <- tibble(
-  anx1 = make_item(anxiety, 0.75, c(-0.5, 0.4, 1.2)),
-  anx2 = make_item(anxiety, 0.70, c(-0.3, 0.6, 1.4)),
-  anx3 = make_item(anxiety, 0.65, c(-0.8, 0.1, 1.0)),
-  anx4 = make_item(anxiety, 0.60, c(-0.2, 0.7, 1.5)),
-  anx5 = make_item(anxiety, 0.55, c(-0.6, 0.3, 1.1)),
-  anx6 = make_item(anxiety, 0.45, c(-0.4, 0.5, 1.3))
-) |>
-  mutate(total = rowSums(across(anx1:anx6)))
-```
-
-## Scores and Standardization
-
-A raw score means little on its own. A total of 9 on the screener is high or low only relative to something: other people, a criterion, or the same person on another occasion.
-
-The **z-score** expresses a score as its distance from the mean in standard deviation units:
-
-$$z = \frac{X - \bar{X}}{s}$$
-
-A z of 1.5 means one and a half standard deviations above the mean. In the simulated screener, the mean total is `r sprintf("%.1f", mean(screener$total))` with a standard deviation of `r sprintf("%.1f", sd(screener$total))`, so a total of 9 corresponds to z = `r sprintf("%.2f", (9 - mean(screener$total)) / sd(screener$total))`.
-
-Applied tests report standardized scores on other metrics that are linear transformations of z. @fig-score-metrics lines them up. IQ-style standard scores use a mean of 100 and SD of 15; T-scores use 50 and 10; subtest scaled scores use 10 and 3. Percentile ranks are not a linear transformation: they are compressed in the middle and stretched in the tails.
-
-```{r fig-score-metrics}
-#| fig-cap: "Common score metrics aligned under the normal curve. Standard scores, T-scores, and scaled scores are linear transformations of z. Percentile ranks are not."
-#| fig-alt: "A bell-shaped normal curve with vertical lines at z-scores from -3 to 3. Below the curve, five rows of labels show the equivalent values: z from -3 to 3, T-scores from 20 to 80, standard scores from 55 to 145, scaled scores from 1 to 19, and percentile ranks from 0.1 to 99.9."
-#| fig-height: 4.5
-curve_df <- tibble(z = seq(-3.5, 3.5, length.out = 400), density = dnorm(z))
-
-metric_rows <- tibble(z = -3:3) |>
-  mutate(`z-score`        = as.character(z),
-         `T-score`        = as.character(50 + 10 * z),
-         `Standard score` = as.character(100 + 15 * z),
-         `Scaled score`   = as.character(10 + 3 * z),
-         `Percentile rank`= sprintf("%g", round(pnorm(z) * 100, 1))) |>
-  pivot_longer(-z, names_to = "metric", values_to = "label") |>
-  mutate(metric = factor(metric, levels = c("z-score", "T-score", "Standard score",
-                                            "Scaled score", "Percentile rank")),
-         y = -0.06 * as.integer(metric))
-
-metric_names <- metric_rows |> distinct(metric, y)
-
-ggplot() +
-  geom_area(data = curve_df, aes(z, density), fill = col_primary, alpha = 0.15) +
-  geom_line(data = curve_df, aes(z, density), color = col_primary, linewidth = 1) +
-  geom_segment(data = tibble(z = -3:3), aes(x = z, xend = z, y = 0, yend = dnorm(z)),
-               color = col_primary, linetype = "dotted") +
-  geom_text(data = metric_rows, aes(z, y, label = label), size = 3.5) +
-  geom_text(data = metric_names, aes(x = -3.6, y = y, label = metric),
-            hjust = 1, size = 3.5, fontface = "bold") +
-  coord_cartesian(xlim = c(-4.8, 3.5), clip = "off") +
-  theme_void(base_size = 12)
-```
-
-Notice what the linear metrics assume. Converting a raw score to a T-score treats the distance from 40 to 50 as equal to the distance from 60 to 70. That is an interval claim, which brings us straight back to @sec-quantity-objection. Standard scores make interval assumptions convenient. They do not make them true.
-
-**Norm-referenced** interpretation compares a person with a reference group, which is what z-scores, standard scores, and percentiles do. **Criterion-referenced** interpretation compares performance with a standard, such as "reads 90 words correctly per minute." A score can support one kind of interpretation without supporting the other.
-
-## Covariance and Correlation
-
-**Covariance** describes how two variables move together. When people who score high on one item tend to score high on another, the covariance is positive. Its size depends on the units of both variables, which makes it hard to interpret on its own.
-
-**Correlation** rescales covariance to fall between −1 and 1 by dividing by both standard deviations:
-
-$$r_{XY} = \frac{\text{cov}(X, Y)}{s_X \, s_Y}$$
-
-Two cautions about correlation will come up repeatedly in this course.
-
-### Correlation is not agreement
-
-Correlation tracks whether two sets of scores rise and fall together, not whether they are the same. Suppose two clinicians rate the same 100 clients on a 0 to 100 severity scale, and the second clinician consistently rates about 8 points higher.
-
-```{r agreement-data}
-true_sev <- rnorm(100, 60, 10)
-raters <- tibble(
-  rater1 = true_sev + rnorm(100, 0, 3),
-  rater2 = true_sev + 8 + rnorm(100, 0, 3)
-)
-r_raters    <- cor(raters$rater1, raters$rater2)
-mean_gap    <- mean(raters$rater2 - raters$rater1)
-```
-
-```{r fig-agreement}
-#| fig-cap: "Two raters whose scores correlate highly but who do not agree. The dashed line marks perfect agreement; nearly every point falls above it."
-#| fig-alt: "Scatterplot of rater 2 scores against rater 1 scores for 100 clients. Points form a tight upward band, showing a high correlation, but the band sits above a dashed diagonal line of perfect agreement by about 8 points."
-#| fig-height: 4.2
-ggplot(raters, aes(rater1, rater2)) +
-  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey40") +
-  geom_point(color = col_primary, alpha = 0.7) +
-  coord_equal() +
-  labs(x = "Rater 1 severity rating", y = "Rater 2 severity rating") +
-  theme_minimal(base_size = 12)
-```
-
-The correlation between the raters is `r sprintf("%.2f", r_raters)`, but rater 2's scores average `r sprintf("%.1f", mean_gap)` points higher. If a severity cutoff of 70 determines eligibility for services, the two raters will disagree about many clients despite the high correlation. @sec-reliability introduces indices built to capture agreement rather than association.
-
-### Restriction of range
-
-Correlations depend on how much the scores vary in the sample. Suppose an organization's selection test correlates .50 with later job performance among all applicants, but only the top 30% are hired. Performance is observed only for those hired.
-
-```{r range-data}
-n_app <- 1000
-selection <- tibble(
-  test        = rnorm(n_app),
-  performance = 0.5 * test + rnorm(n_app, 0, sqrt(1 - 0.5^2))
-) |>
-  mutate(hired = test > quantile(test, 0.70))
-
-r_full       <- cor(selection$test, selection$performance)
-r_restricted <- with(filter(selection, hired), cor(test, performance))
-```
-
-```{r fig-range-restriction}
-#| fig-cap: "Restriction of range. Among all applicants the test predicts performance moderately well. Among the hired applicants only, the correlation is much weaker."
-#| fig-alt: "Scatterplot of job performance against selection test score for 1000 applicants. Points to the right of a vertical cutoff line are marked as hired and points to the left as not hired. The full cloud shows a clear upward trend; the hired subgroup alone shows a much flatter, weaker trend."
-#| fig-height: 4.2
-ggplot(selection, aes(test, performance, color = hired, shape = hired)) +
-  geom_point(alpha = 0.6) +
-  geom_vline(xintercept = quantile(selection$test, 0.70), linetype = "dashed") +
-  scale_color_manual(values = c(`FALSE` = "grey60", `TRUE` = col_accent),
-                     labels = c("Not hired", "Hired")) +
-  scale_shape_manual(values = c(`FALSE` = 1, `TRUE` = 16),
-                     labels = c("Not hired", "Hired")) +
-  labs(x = "Selection test score (z)", y = "Job performance (z)",
-       color = NULL, shape = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "bottom")
-```
-
-Among all applicants, r = `r sprintf("%.2f", r_full)`. Among those hired, r = `r sprintf("%.2f", r_restricted)`. The test has not become less useful. The sample has become less varied. Validity studies conducted only on selected employees, admitted students, or referred clients routinely underestimate how well a measure works in the full population. A related problem, **attenuation**, arises because measurement error also lowers correlations. You will see how to estimate its effect in @sec-reliability.
-
-### What correlation cannot tell you
-
-There is an old quip among psychometricians, of uncertain origin, that the greatest trick the field ever played was convincing psychology that correlation is all that matters. It exaggerates, but it points at something real. Reliability coefficients, validity coefficients, and factor loadings are all built from correlations, and for much of the twentieth century a test's quality was summarized almost entirely by them.
-
-Correlation answers one question: do two sets of scores rise and fall together? Many of the questions that matter in practice are different. You have already seen two examples. The raters in @fig-agreement correlate highly but disagree, because correlation ignores differences in level. The selection test in @fig-range-restriction has a correlation that depends on who was sampled, not only on how good the test is.
-
-Several later chapters are built around questions that correlation cannot answer.
-
-- **Diagnostic accuracy** (@sec-diagnostic-accuracy) asks how often a decision based on a score is right for the people it is applied to. The answer depends on the cutoff and on the base rate of the condition in the setting. The same test can perform well in a specialty clinic and produce mostly false positives in community screening, without any change in its correlation with the diagnosis.
-- **Agreement** (@sec-reliability) asks whether two raters or two occasions give the same score, not merely scores in the same order.
-- **Predictive bias** (@sec-bias-fairness) asks whether the same score predicts the same outcome for different groups. Two groups can show identical correlations between a test and a criterion while one group is systematically underpredicted.
-- **Item response theory** (@sec-irt) asks how precisely a test measures at each level of the trait, which a single correlation-based coefficient averages away.
-
-Correlation remains indispensable, and you will use it in nearly every chapter. The point is to know which question it answers, and to reach for a different tool when your question is about decisions, agreement, or individual scores.
-
-## Regression as Prediction
-
-Regression uses one variable to predict another. In the full applicant sample, the regression of performance on the selection test has an intercept of `r sprintf("%.2f", coef(lm(performance ~ test, data = selection))[1])` and a slope of `r sprintf("%.2f", coef(lm(performance ~ test, data = selection))[2])`: each standard deviation increase in test score predicts about half a standard deviation increase in performance.
-
-Each person's **residual** is the difference between their actual and predicted performance. The **standard error of estimate** is the standard deviation of those residuals, `r sprintf("%.2f", sigma(lm(performance ~ test, data = selection)))` here. It tells you how far off a typical prediction is.
-
-Regression returns in @sec-bias-fairness, where the question is whether a single regression line predicts equally well for different groups.
-
-## Sampling Error, Standard Errors, and Confidence Intervals
-
-Every statistic in this chapter was computed from one sample. A different sample of 300 adults would give a slightly different mean, a different correlation, and a different regression slope. **Sampling error** is this variation from sample to sample. It is not a mistake. It is what happens whenever a sample stands in for a population.
-
-The **standard error** of a statistic is the standard deviation of that statistic across repeated samples. You rarely draw repeated samples, so the standard error is estimated from the one sample you have. For a mean, it is the standard deviation divided by the square root of the sample size, which is why larger samples give more stable estimates.
-
-```{r sampling-sim}
-pop_mean <- 50
-pop_sd   <- 10
-
-samp_means <- map_dfr(c(25, 100), function(n) {
-  tibble(n = n, mean = replicate(1000, mean(rnorm(n, pop_mean, pop_sd))))
-}) |>
-  mutate(size = factor(paste("Samples of n =", n),
-                       levels = c("Samples of n = 25", "Samples of n = 100")))
-
-se_25  <- sd(samp_means$mean[samp_means$n == 25])
-se_100 <- sd(samp_means$mean[samp_means$n == 100])
-```
-
-@fig-sampling-distribution shows the idea. It draws 1,000 samples from a population of T-scores (mean 50, SD 10) and plots the mean of each sample.
-
-```{r fig-sampling-distribution}
-#| fig-cap: "Sampling distributions of the mean for 1,000 samples of 25 and 1,000 samples of 100 drawn from a population with mean 50 and SD 10. The spread of each distribution is the standard error."
-#| fig-alt: "Two stacked histograms of sample means. Both are centered on 50, marked by a dashed line. The top histogram, for samples of 25, spreads from about 44 to 56. The bottom histogram, for samples of 100, is about half as wide, spreading from about 47 to 53."
-#| fig-height: 4.5
-ggplot(samp_means, aes(mean)) +
-  geom_histogram(binwidth = 0.5, fill = col_primary, color = "white") +
-  geom_vline(xintercept = pop_mean, linetype = "dashed") +
-  facet_wrap(~ size, ncol = 1) +
-  labs(x = "Sample mean", y = "Number of samples") +
-  theme_minimal(base_size = 12)
-```
-
-Both distributions center on the population mean. With samples of 25, the sample means have a standard deviation of `r sprintf("%.2f", se_25)`, close to the formula's value of 10 / √25 = 2. With samples of 100, it falls to `r sprintf("%.2f", se_100)`, close to 10 / √100 = 1. Quadrupling the sample size halves the standard error.
-
-A **confidence interval** uses the standard error to put a range around an estimate. A 95% confidence interval comes from a procedure that captures the population value in 95% of samples. It does not mean there is a 95% probability that this particular interval contains the true value; any given interval either does or does not. In practice, a wide interval tells you an estimate is imprecise, and a narrow one tells you it is stable.
-
-Confidence intervals matter throughout this course. A reliability coefficient, a factor loading, a correlation, or a sensitivity estimate from a validation study is a sample statistic with a standard error. A sensitivity of .90 estimated from 20 cases is far less informative than the same value estimated from 500, and @sec-diagnostic-accuracy shows how to tell the difference.
-
-### Sampling error is not measurement error
-
-Sampling error concerns which people ended up in your sample. **Measurement error** concerns how accurately each person's score reflects their standing on the attribute. The two are easy to confuse, because both are described with standard errors.
-
-A larger sample shrinks the sampling error in your estimate of a group mean. It does nothing to make any individual's score more accurate. A screener with a lot of measurement error will give an imprecise score for each client whether it was normed on 200 people or 20,000. @sec-reliability introduces the standard error of measurement, which describes that person-level imprecision and puts a range around an individual score.
-
-## Reading a Correlation Matrix
-
-Most of the models in this course work with a **correlation matrix** or **covariance matrix** rather than with raw scores. @tbl-cor-matrix shows the correlations among the six screener items.
-
-```{r tbl-cor-matrix}
-#| tbl-cap: "Correlations among the six simulated anxiety screener items."
-cor_mat <- cor(select(screener, anx1:anx6))
-cor_tbl <- round(cor_mat, 2)
-cor_tbl[upper.tri(cor_tbl)] <- NA
-options(knitr.kable.NA = "")
-kable(cor_tbl) |>
-  kable_styling(bootstrap_options = c("condensed"), full_width = FALSE)
-```
-
-Reading a correlation matrix is a skill you will use constantly. All of the correlations here are positive and moderate, which is what you would expect if one attribute influences all six items. Items with stronger correlations (anx1 with anx2, for example) are the ones most closely tied to that attribute.
-
-Behind most of the models in this course sits **matrix algebra**: a set of rules for adding, multiplying, and inverting whole tables of numbers at once. A factor model, for example, claims that a large correlation matrix can be reproduced from a much smaller set of numbers, and that claim is written as a matrix equation. This course does not require you to do matrix algebra. Software does the computation, and the chapters on factor analysis (@sec-efa, @sec-cfa-part1) explain the models in words and diagrams. You will still see matrix notation in the readings and in software documentation, and a full understanding of what is under the hood of factor analysis and structural equation modeling requires it. The mathematical background reading at the end of this chapter is a good place to start if you want to learn it.
-
-## Getting Started in R
-
-The labs use R with Quarto. If you have not used R before, set it up before the first lab and work through the short example below.
-
-1. Install R and an editor (Positron or RStudio).
-2. Create a project folder for the course with subfolders for `data/` and `labs/`.
-3. Install the packages used throughout the course.
-
-```{r r-setup, eval=FALSE, echo=TRUE}
-install.packages(c("tidyverse", "knitr", "kableExtra", "psych",
-                   "lavaan", "difR", "pROC", "plotly"))
-```
-
-The code below reproduces the main results of this section from a data file. Each line is worth running and inspecting before moving to the next.
-
-```{r r-walkthrough, eval=FALSE, echo=TRUE}
-library(tidyverse)
-
-screener <- read_csv("data/anxiety_screener.csv")   # placeholder file name
-
-# Descriptive statistics
-summary(screener)
-
-# Total score and z-scores
-screener <- screener |>
-  mutate(total   = rowSums(across(anx1:anx6)),
-         total_z = as.numeric(scale(total)),
-         total_T = 50 + 10 * total_z)
-
-# Correlation matrix
-cor_mat <- cor(select(screener, anx1:anx6))
-round(cor_mat, 2)
-
-# Heat map of the correlation matrix
-cor_mat |>
-  as_tibble(rownames = "item1") |>
-  pivot_longer(-item1, names_to = "item2", values_to = "r") |>
-  ggplot(aes(item1, item2, fill = r)) +
-  geom_tile() +
-  geom_text(aes(label = sprintf("%.2f", r)), size = 3) +
-  scale_fill_gradient(low = "white", high = "#2E4057", limits = c(0, 1)) +
-  labs(x = NULL, y = NULL) +
-  theme_minimal()
-```
+::: {.callout-tip}
+## Weekly assignment
+
+**Weekly 2** goes with this chapter and with @sec-scores in the next one. Data: [anxiety_screener.csv](../data/anxiety_screener.csv). @sec-weekly-code has the R code.
+:::
 
 ## Summary
 
-Measurement is not simply assigning numbers. The classical theory treats it as discovering quantities that already exist, and asks psychology to show that its attributes are quantitative before claiming to measure them. Operationism ties concepts to procedures, which is useful as a starting point and incoherent as a definition. Representationalism, in Stevens' popular form, widened measurement to include any rule-based assignment of numbers, which let psychology proceed without settling whether its attributes have quantitative structure.
+A score supports some conclusions and not others. Following Kane, we state the interpretation and the use we have in mind, ask what would have to be true, and look for evidence that matches the size of the claim. Measurement is an activity, done according to a model, of a relevant attribute, and in service of a goal.
 
-That question has not gone away. Conjoint measurement and the Rasch model offer ways to investigate it, and the history of temperature shows that useful measurement can come before the question is settled. The practical lesson is that whether a score behaves like an interval measure depends on the instrument, the population, and the purpose, not on the response format.
+What we say about a construct is a hypothesis. We can use the construct and defend what we say about it without claiming to have proved that it exists, and we should be able to say what would change our minds.
 
-This book adopts a pragmatic definition: measurement is an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal. The goal component connects measurement to validity. Good reliability and factor results are necessary but not sufficient, because they cannot show what the scores are about.
+The idea that an attribute is a quantity is one of those hypotheses. Reliability and factor results are evidence, but they cannot show by themselves what the scores are about.
 
-The statistical tools reviewed here (standard scores, correlation, regression, standard errors and confidence intervals, and correlation matrices) are the raw material of every model in the course. Each carries assumptions about the attribute, and each returns in a later chapter.
-
-> ...measures of a quantity are not so much "true" or "false" as they are more or less informative about the phenomena which they are supposed to be indices of.
->
-> E. W. Adams [-@adamsNaturePurposeMeasurement1966]
-<!-- VERIFY: page number for the Adams (1966) quotation. -->
+The people who use scores are responsible for how they use them. The professional codes ask for evidence that fits the purpose, the person, and the stakes, and the same honesty applies to the analysis behind the scores.
 
 ### Key terms
 
-Classical theory of measurement
-: Measurement as the discovery of ratios between magnitudes of quantitative attributes that exist independently of observation.
+Abduction
+: Reasoning from a pattern to a hypothesis that would explain it. It gives a reason to test the hypothesis, not proof of it.
 
-Confidence interval
-: A range around an estimate, produced by a procedure that captures the population value in a stated percentage of samples.
-
-Conjoint measurement
-: A method for testing whether an attribute is quantitative by examining how it depends jointly on two other factors, without requiring physical concatenation.
+Accuracy
+: How close a measurement is to the true value. Compare *precision*.
 
 Construct
-: The attribute a test is meant to tell you about. Scores are evidence about a construct, not the construct itself.
+: The attribute a test is meant to tell you about, as some theory describes it.
+
+Instrumentalism
+: The view that a construct or theory is a tool for prediction and organization, whether or not it describes something real.
+
+Measurement model
+: An account, implicit or explicit, of how scores or responses arise. It connects a theory of the attribute to the items and scoring, but it is not itself that theory.
 
 Operational definition
-: The specification of a concept through the procedure used to measure it. Useful as a starting point for inquiry, misleading as a definition of the concept.
-
-Pragmatic definition of measurement
-: Measurement as an activity of classification, ordination, or quantification, according to a model, of a relevant attribute, in service of a larger goal.
+: A concept specified by the procedure used to measure it.
 
 Pragmatic maxim
-: Peirce's principle that the meaning of a concept lies in the conceivable practical consequences of its being true.
+: Peirce's rule that the meaning of an idea lies in the effects, with conceivable practical bearings, that we would expect if it were true.
+
+Precision
+: How closely repeated measurements agree with one another.
 
 Quantity objection
-: The argument that psychological attributes have order but not quantitative structure, and so cannot be measured in the classical sense.
+: The argument that psychological attributes have not been shown to be quantities, so scores should not be treated as amounts.
 
-Representational theory of measurement
-: Measurement as the assignment of numbers to objects so that relations among the numbers represent relations among the objects.
-
-Restriction of range
-: The reduction of a correlation that occurs when a sample has less variability than the population of interest.
-
-Sampling error
-: Variation in a statistic from one sample to another, arising because a sample stands in for a population.
-
-Standard error
-: The standard deviation of a statistic across repeated samples; an index of how precisely a sample estimates a population value.
+Realism
+: The view that attributes exist whether or not anyone measures them.
 
 ## Further Reading
 
+**Start here**
+
+Kane, M. T. (2013). The argument-based approach to validation. *School Psychology Review*, *42*(4), 448–457. https://doi.org/10.1080/02796015.2013.12087465
+
+Kane, M. T. (2024). Torres Irribarra's perspective on measurement: A commentary. *Integrative Psychological and Behavioral Science*, *58*(4), 1480–1489. https://doi.org/10.1007/s12124-021-09650-8
+
+**Two sides of the argument about constructs**
+
+Borsboom, D., Mellenbergh, G. J., & van Heerden, J. (2004). The concept of validity. *Psychological Review*, *111*(4), 1061–1071. https://doi.org/10.1037/0033-295X.111.4.1061
+
+Kane, M. (2006). In praise of pluralism: A comment on Borsboom. *Psychometrika*, *71*(3), 441–445. https://doi.org/10.1007/s11336-006-1491-2
+
 **History and philosophy of measurement**
-
-Briggs, D. C. (2021). *Historical and conceptual foundations of measurement in the human sciences: Credos and controversies*. Routledge.
-
-Mari, L., Wilson, M., & Maul, A. (2023). *Measurement across the sciences: Developing a shared concept system for measurement* (2nd ed.). Springer. https://doi.org/10.1007/978-3-031-22448-5
-
-Torres Irribarra, D. (2021). *A pragmatic perspective of measurement*. Springer. https://doi.org/10.1007/978-3-030-74025-2
-
-**The debate over whether psychological attributes are quantitative**
-
-Borsboom, D., & Mellenbergh, G. J. (2004). Why psychometrics is not pathological: A comment on Michell. *Theory & Psychology*, *14*(1), 105–120. https://doi.org/10.1177/0959354304040200
 
 Chang, H. (2004). *Inventing temperature: Measurement and scientific progress*. Oxford University Press. https://doi.org/10.1093/0195171276.001.0001
 
 Michell, J. (1997). Quantitative science and the definition of measurement in psychology. *British Journal of Psychology*, *88*(3), 355–383. https://doi.org/10.1111/j.2044-8295.1997.tb02641.x
 
-**Consequences for how scores are analyzed**
+Torres Irribarra, D. (2021). *A pragmatic perspective of measurement*. Springer. https://doi.org/10.1007/978-3-030-74025-2
 
-Liddell, T. M., & Kruschke, J. K. (2018). Analyzing ordinal data with metric models: What could possibly go wrong? *Journal of Experimental Social Psychology*, *79*, 328–348. https://doi.org/10.1016/j.jesp.2018.08.009
+**Ethics**
 
-Velleman, P. F., & Wilkinson, L. (1993). Nominal, ordinal, interval, and ratio typologies are misleading. *The American Statistician*, *47*(1), 65–72. https://doi.org/10.1080/00031305.1993.10475938
+American Psychological Association. (2017). *Ethical principles of psychologists and code of conduct* (2002, amended effective June 1, 2010, and January 1, 2017). https://www.apa.org/ethics/code
 
-**Mathematical background**
-
-Fox, J. (2020). *A mathematical primer for social statistics* (2nd ed.). Sage.
-<!-- VERIFY: Sage lists the 2nd edition as 2020; some catalogs give 2021 (ISBN 9781071833209). Quantitative Applications in the Social Sciences series. -->
+Panter, A. T., & Sterba, S. K. (Eds.). (2011). *Handbook of ethics in quantitative methodology*. Routledge. https://doi.org/10.4324/9780203840023

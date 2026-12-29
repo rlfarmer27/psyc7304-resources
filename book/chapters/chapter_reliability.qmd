@@ -5,9 +5,16 @@ library(tidyverse)
 library(knitr)
 library(kableExtra)
 
+# Palette shared with the rest of the book
+col_primary <- "#2E4057"
+col_accent  <- "#E07B39"
+
+set.seed(7304)
+
 # Formatting helpers
 f1 <- function(x) sprintf("%.1f", x)
 f2 <- function(x) sprintf("%.2f", x)
+nz <- function(x, d = 2) sub("^(-?)0\\.", "\\1.", sprintf(paste0("%.", d, "f"), x))
 pc <- function(x) paste0(round(100 * x), "%")
 
 # Running example from the classical test theory chapter
@@ -17,11 +24,364 @@ rel <- 0.95
 obs <- 72
 sem     <- SD * sqrt(1 - rel)               # standard error of measurement
 int_obs <- obs   + c(-1.96, 1.96) * sem
+true_maya <- 75                             # true score of the simulated student
 ```
 
-This chapter is in development. So far it has three sections, on what to do with a reliability coefficient when you are working with one person. For the rest, read [Reliability](https://isaactpetersen.github.io/Principles-Psychological-Assessment/reliability.html) (second half) in Petersen's *Principles of Psychological Assessment*.
+::: {.callout-note}
+## Learning goals
 
-## Two Ways to Build a Score Interval {#sec-two-intervals}
+After this chapter you should be able to:
+
+1. Explain why reliability has to be estimated, and what different approaches count as error.
+2. Choose a coefficient that fits how scores will be used, and say what it leaves out.
+3. Calculate a standard error of measurement, put an interval around a score, and say what the interval means and assumes.
+4. Judge whether a change in one person's score is larger than error.
+5. Explain what unreliability does to correlations, and when to correct for it.
+6. Explain what unreliability does to decisions about individuals.
+7. Decide whether scores are reliable enough for a purpose, and defend the decision.
+:::
+
+@sec-reliability-variance defined reliability as the share of the variance in observed scores that belongs to true scores. This chapter is about how to estimate that share and what to do with the estimate.
+
+## Estimating Something We Cannot See {#sec-estimating-reliability}
+
+We never observe true scores, so we have to estimate this share. One way is to measure people twice. If the two sets of scores are parallel and their errors are unrelated, the correlation between them equals the reliability. What counts as "twice" is the question from @sec-replication. We might give the same form on two occasions, or give two alternate forms. Other approaches need only one administration, including split-half correlations, Cronbach's alpha, and McDonald's omega. These approaches make different assumptions and count different things as error. Alpha from a single testing, for example, cannot pick up changes from one week to the next. A coefficient of .85 from one approach is therefore not interchangeable with .85 from another.
+
+The assumptions these different approaches make are critical. If everyone scores exactly 10 points higher the second time, the correlation between the two testings is 1.00, although no one got the same score twice. The testings were not parallel, and the correlation cannot tell you that, because it ignores a shift that is the same for everyone. Compare the means as well, and plot the scores. Side-by-side box plots or overlapping distributions (such as a ridgeline chart) will show whether the whole group moved. A scatterplot of the first scores against the second, with a diagonal line for equal scores, will also show whether individuals kept their places.
+
+Reliability also depends on how much people differ. Suppose a questionnaire has an error variance of 25 in two settings. In a specialty clinic, where everyone has serious symptoms, the total variance is 100, so reliability is `r nz(1 - 25/100)`. In a mixed community sample the total variance is 400, so reliability is `r nz(1 - 25/400)`. The scores contain the same amount of error in both places. The coefficient differs because it compares that error with the differences among people. "The test is reliable" therefore leaves out what you need to know: for which scores, in which group. This is why it's critical for us to understand how a test (and really, the score you obtain from the test) will be used.
+
+## One Kind of Score, Three Coefficients {#sec-which-coefficient}
+
+Supervisors' ratings of job performance show how much the approach matters. Averaged across many studies, their reliability is .86 when we ask about consistency across items, .81 across time, and .52 across two supervisors rating the same employee [@salgadoCorrectionsCriterionReliability2016]. The three averages come from different sets of studies, but each one is a reliability coefficient. If you read only the first, you would think these ratings contain little error. If you are about to be rated by a new supervisor, the third tells you more.
+
+<!-- Source: Salgado et al. (2016), reporting Viswesvaran, Ones, and Schmidt (1996), which was not read directly. -->
+
+None of the three is the "real" reliability. Each answers a different version of the same question: consistent across *what*? @tbl-coefficients lists the usual answers.
+
+| Scores should be consistent across | What you do | What counts as error | Usual coefficient |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| Items | Give the test once | Differences between items | Alpha or omega |
+| Occasions | Give the same test twice | Changes in the person, practice, and chance | Test-retest correlation |
+| Forms | Give two versions, on the same day or later | Different items, plus occasions if there is a delay | Alternate-form correlation |
+| Raters | Have two or more raters judge the same people | Disagreement between raters | Intraclass correlation for numbers, kappa for categories |
+| Raters and occasions together | Use several raters on several occasions | Each source, estimated separately | Generalizability coefficient |
+
+: What each approach to reliability counts as error. {#tbl-coefficients .striped tbl-colwidths="[22,26,28,24]"}
+
+Start with how the score will be used, and work back to the coefficient. A score that places a student in a reading group until June should be consistent across time. A rating that any of three classroom aides might make should be consistent across aides.
+
+## Consistency Across Items {#sec-across-items}
+
+### Coefficient alpha
+
+Most of our measures add up several items, and most people take them once. The most commonly reported coefficient therefore asks about items: how consistent would total scores be if we swapped these items for others like them? This is often called **internal consistency**, and the usual estimate is **coefficient alpha**.
+
+You have already seen the idea behind it. @sec-variance-of-total split the variance of a total into two parts, the items' own variances and the covariances among them. Alpha takes the share that comes from the covariances and adjusts it for the number of items, $k$:
+
+$$\alpha = \frac{k}{k - 1}\left(1 - \frac{\sum \sigma^2_{\text{item}}}{\sigma^2_X}\right)$$
+
+```{r screener-alpha}
+screener_items <- read.csv("../data/anxiety_screener.csv") |> select(anx1:anx6)
+cov_items      <- cov(screener_items)
+k_screen       <- ncol(cov_items)
+cov_share      <- 1 - sum(diag(cov_items)) / sum(cov_items)
+alpha_screen   <- k_screen / (k_screen - 1) * cov_share
+
+# Spearman-Brown: reliability when a test is made k times as long
+spearman_brown <- function(r, k) k * r / (1 + (k - 1) * r)
+```
+
+For the six-item anxiety screener, the covariances make up `r pc(cov_share)` of the variance in the total. Alpha is 6/5 of that share, or `r nz(alpha_screen)`.
+
+Length matters too. The **Spearman-Brown formula** gives the reliability we should expect if we made a test $k$ times as long by adding items like the ones it has:
+
+$$r_{\text{new}} = \frac{k\,r_{XX'}}{1 + (k - 1)\,r_{XX'}}$$
+
+Doubling the screener to 12 items should raise its reliability from `r nz(alpha_screen)` to about `r nz(spearman_brown(alpha_screen, 2))`. This works because each item's own error counts for less as more items are added together. It also means that a long scale can have a high alpha even when its items are only loosely related.
+
+### What alpha assumes
+
+Alpha equals the reliability of a total score when three things hold: the items share one dimension, each item reflects that dimension to the same degree, and the items' errors are unrelated. If some items reflect the dimension more strongly than others, alpha comes out too low, often by very little. If two items overlap for another reason, such as nearly identical wording, and we count that overlap as error, alpha can come out too high. A very high alpha is therefore worth a second look, because asking the same question six ways will produce one.
+
+Alpha does not show that the items measure one thing [@sijtsmaPartIIUse2021]. @fig-same-alpha shows two scales with eight items each.
+
+```{r same-alpha-data}
+# Correlation matrix for 8 items in two groups of 4
+make_r <- function(within, between, k = 8) {
+  group <- rep(1:2, each = k / 2)
+  m <- ifelse(outer(group, group, "=="), within, between)
+  diag(m) <- 1
+  m
+}
+alpha_from_r <- function(m) nrow(m) / (nrow(m) - 1) * (1 - sum(diag(m)) / sum(m))
+
+one_group  <- make_r(.35, .35)
+two_groups <- make_r(.60, .1625)
+
+lab_one <- paste0("Scale A: one group of items (alpha = ", nz(alpha_from_r(one_group)), ")")
+lab_two <- paste0("Scale B: two groups of items (alpha = ", nz(alpha_from_r(two_groups)), ")")
+
+to_long <- function(m, label) {
+  tibble(row_item = rep(1:8, times = 8),
+         col_item = rep(1:8, each = 8),
+         r        = as.vector(m),
+         scale    = label)
+}
+two_scales <- bind_rows(to_long(one_group, lab_one), to_long(two_groups, lab_two)) |>
+  mutate(on_diagonal = row_item == col_item,
+         text_color  = ifelse(!on_diagonal & r > 0.5, "white", "black"))
+```
+
+```{r fig-same-alpha}
+#| fig-cap: "Correlations among the items of two constructed eight-item scales with the same alpha. In Scale A, every pair of items correlates .35. In Scale B, items 1 to 4 correlate .60 with each other, as do items 5 to 8, but items from different groups correlate only .16."
+#| fig-alt: "Two square grids of item correlations, side by side. In Scale A every cell off the diagonal is the same medium shade and shows .35. In Scale B two dark blocks, items 1 to 4 and items 5 to 8, show .60, and the cells between the blocks are very light and show .16. Both titles give an alpha of .81."
+#| fig-width: 9
+#| fig-height: 4.8
+ggplot(two_scales, aes(col_item, row_item)) +
+  geom_tile(data = filter(two_scales, !on_diagonal), aes(fill = r),
+            color = "white", linewidth = 1) +
+  geom_tile(data = filter(two_scales, on_diagonal), fill = "grey94",
+            color = "white", linewidth = 1) +
+  geom_text(data = filter(two_scales, !on_diagonal),
+            aes(label = nz(r), color = text_color), size = 3.2) +
+  scale_color_identity() +
+  scale_fill_gradient(low = "#F4F7FB", high = col_primary, limits = c(0.1, 0.65), guide = "none") +
+  scale_x_continuous(breaks = 1:8, position = "bottom") +
+  scale_y_reverse(breaks = 1:8) +
+  facet_wrap(~ scale) +
+  coord_equal() +
+  labs(x = "Item", y = "Item") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank())
+```
+
+Alpha is `r nz(alpha_from_r(one_group))` for both. In Scale B, though, the items form two groups that have little to do with each other, and two people with the same total could have very different answers. Look at how the items relate to one another before you interpret alpha. @sec-efa shows how.
+
+### Omega {#sec-omega}
+
+**Omega** asks the same question as alpha and drops one of its assumptions. It starts from a factor model like the one at the end of @sec-beyond-true-score, in which one latent variable is related to every item. The model estimates a **loading** for each item, a number that says how strongly the item reflects what the items share. Because each item gets its own loading, the items do not have to be equally strong.
+
+When the loadings are similar, alpha and omega will be close. An article that argues for replacing alpha reports an alpha of .74 and an omega of .75 in its main example [@mcneishThanksCoefficientAlpha2018]. Others reply that alpha works well when its assumptions are plausible, and that those assumptions can be checked [@raykovThanksCoefficientAlpha2019]. The two differ most when a scale is short and its items are very uneven.
+
+Omega keeps the other two assumptions. If one factor is not enough, or if the items' errors are related, omega can be too high as well [@bellImpactMeasurementModel2024]. Switching from alpha to omega does not fix a scale that measures two things. I suggest checking the structure first and then reporting omega, although alpha is fine when the loadings are similar. Several different coefficients go by the name omega, so say which one you used: "omega from a one-factor model."
+
+## Consistency Across Time {#sec-across-time}
+
+Alpha and omega come from one sitting. If a student slept badly the night before, every answer may suffer, and the items will still agree with one another. To see that kind of error, you have to test people again. The correlation between the two sets of scores is the **test-retest reliability**, sometimes called *stability*.
+
+### How long to wait
+
+There is no standard interval. Choose one short enough that the attribute should not have changed and long enough that people will not simply remember their answers, and report the interval you chose. For a questionnaire about depression in the past week, that might be a few days. If an applicant's conscientiousness score will stay on file for a year, you need to know how well it holds up over a year. You also need a shorter retest, because a low value over a year has two possible explanations: people changed, or the scores contain a lot of error.
+
+Two testings cannot separate those explanations. A short interval helps, because little should have changed. A low correlation after two weeks counts against a measure of something that should be stable. A high correlation after two weeks and a low one after a year suggests that people changed.
+
+### An example: the WISC-V
+
+Watkins et al. [-@watkinsLongTermStability2022] retested 225 children from an outpatient neuropsychology clinic on the WISC-V, an average of 2.6 years after the first testing. @tbl-wisc-retest shows the results.
+
+```{r tbl-wisc-retest}
+#| tbl-cap: "WISC-V scores for 225 clinic-referred children tested twice, an average of 2.6 years apart (Watkins et al., 2022)."
+tribble(
+  ~Score,                 ~`First mean`, ~`Second mean`, ~Correlation, ~`Changed by more than 15 points`,
+  "Full Scale IQ",        "90.0", "90.0", ".86", "9%",
+  "Verbal Comprehension", "93.3", "94.0", ".84", "11%",
+  "Visual Spatial",       "95.7", "95.3", ".82", "10%",
+  "Processing Speed",     "86.5", "86.2", ".77", "14%",
+  "Working Memory",       "88.4", "89.2", ".74", "14%",
+  "Fluid Reasoning",      "95.4", "94.8", ".69", "16%"
+) |>
+  kable(align = "lcccc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
+```
+
+The group averages barely moved, but some of the individual children did. About one child in six had a Fluid Reasoning score that differed by more than 15 points, a full standard deviation. This was a clinical sample and a long interval, so some of that may be real change. Either way, a single index score from two or three years ago is weak evidence about where a child stands today.
+
+### Practice
+
+Taking a test can raise the next score. Across 50 studies of cognitive ability tests, retesting raised scores by an average of about a quarter of a standard deviation [@hausknechtRetestingSelectionMetaanalysis2007], or about 4 points on an IQ scale. If everyone gains the same amount, the correlation does not change at all, which is another reason to compare the means. Before you call a small gain an improvement, find out whether the person has taken the test before.
+
+## Agreement Between Raters {#sec-raters}
+
+When a score depends on someone's judgment, the person making the judgment is a source of error.
+
+### When the ratings are numbers {#sec-icc}
+
+```{r icc-calc}
+# Expected values for two raters like those in the statistical foundations chapter:
+# SD of true severity = 10, SD of rating error = 3, second rater 8 points higher
+v_person <- 10^2
+v_error  <- 3^2
+v_rater  <- 8^2 / 2
+icc_cons  <- v_person / (v_person + v_error)
+icc_agree <- v_person / (v_person + v_rater + v_error)
+```
+
+The two clinicians in @fig-agreement ranked their clients in nearly the same order, but one of them rated about 8 points higher. Whether that counts as error depends on what you will do with the ratings. The **intraclass correlation (ICC)** lets you choose. An ICC for *consistency* ignores the gap. For two raters like these we would expect about `r nz(icc_cons)`. An ICC for *absolute agreement* counts the gap as error, and we would expect about `r nz(icc_agree)`.
+
+Choose absolute agreement when the score itself matters, such as when it will be compared with a cutoff or a norm table. Choose consistency when only the order matters. If the same two interviewers rate every applicant and the top five move on, it does no harm that one interviewer is stricter.
+
+The second choice is whether you want the reliability of *one rater* or of an *average* of several. Averaging helps, for the same reason that adding items does. If one supervisor's ratings have a reliability of .52, the average of two should have a reliability of about `r nz(spearman_brown(.52, 2))`, and the average of four about `r nz(spearman_brown(.52, 4))`. Report the version that matches the scores you will use. If two people score 20% of the files as a check and one person scores the rest, the scores in use are single ratings, so the single-rater ICC is the right one.
+
+Your program may also ask whether the model is one-way or two-way, and whether raters are random or fixed. Use two-way when the same raters judged everyone, and one-way when different people had different raters. The choice between random and fixed raters does not change the number. It changes the claim: random raters stand in for others like them, and fixed raters are the only ones you care about [@kooGuidelineSelectingReporting2016].
+
+### When the ratings are categories {#sec-kappa}
+
+```{r kappa-calc}
+kappa_stats <- function(both_yes, only_a, only_b, both_no) {
+  n  <- both_yes + only_a + only_b + both_no
+  po <- (both_yes + both_no) / n
+  pe <- ((both_yes + only_a) * (both_yes + only_b) +
+         (only_b + both_no) * (only_a + both_no)) / n^2
+  list(agree = po, kappa = (po - pe) / (1 - pe))
+}
+common <- kappa_stats(90, 10, 10, 90)
+rare   <- kappa_stats(4, 10, 10, 176)
+```
+
+Suppose two reviewers read the same 200 files, and each one decides whether the student meets criteria for a condition. The simplest summary is **percent agreement**. The trouble is that two people who guessed would agree some of the time. **Cohen's kappa** compares the observed agreement, $p_o$, with the agreement we would expect by chance, $p_e$:
+
+$$\kappa = \frac{p_o - p_e}{1 - p_e}$$
+
+A kappa of 1 is perfect agreement, and 0 is no better than chance. @tbl-kappa shows two sets of 200 files with the same percent agreement.
+
+```{r tbl-kappa}
+#| tbl-cap: "Two constructed examples in which two reviewers judge the same 200 files. Percent agreement is the same, but kappa is not."
+tibble(
+  ` ` = c("Both said yes", "Only Reviewer A said yes", "Only Reviewer B said yes",
+          "Both said no", "Percent agreement", "Kappa"),
+  `Common condition` = c("90", "10", "10", "90",  pc(common$agree), nz(common$kappa)),
+  `Rare condition`   = c("4",  "10", "10", "176", pc(rare$agree),   nz(rare$kappa))
+) |>
+  kable(align = "lcc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
+```
+
+With the rare condition, each reviewer flagged 14 files, but they flagged the same file only 4 times. Nearly all of their agreement is about files that neither would have flagged. Kappa picks this up, and percent agreement hides it. Some authors see this sensitivity as a flaw in kappa and prefer other indices. I agree with those who see it as correct: when almost everyone is a "no," there is little to tell apart, and reviewers have to do well on the few who remain [@vachGwetsAC1Not2023]. Report kappa, percent agreement, and the table of counts, so that readers can see how common each category was.
+
+Real values can be sobering. In the DSM-5 field trials, two clinicians interviewed each patient separately. Kappa was .67 for posttraumatic stress disorder in adults and .61 for ADHD in children, but only .28 for major depressive disorder in adults [@regierDSM5FieldTrials2013]. Because the interviews took place on separate occasions, those values include differences between occasions as well as between clinicians.
+
+## When Scores Depend on More Than One Thing {#sec-g-theory}
+
+Those kappas raise a question that none of the coefficients so far can answer: how much of the disagreement came from the clinicians, and how much from the day? **Generalizability theory**, or G theory, estimates several sources of error at the same time.
+
+Hill et al. [-@hillWhenRaterReliability2012] had nine raters score three mathematics lessons from each of eight teachers. One of the scores was for the richness of the mathematics. Only about 43% of the variance in single ratings reflected differences between teachers. Another 11% came from differences among a teacher's lessons, 6% from some raters being harsher than others, and 8% from raters who saw particular teachers differently. The remaining 33% could not be separated further.
+
+```{r d-study}
+# Percentages of variance, Hill et al. (2012), Table 1, average richness score
+g_rel <- function(raters, lessons) {
+  42.5 / (42.5 + 10.5 / lessons + 7.8 / raters + 33 / (raters * lessons))
+}
+d_study <- expand_grid(raters = c(1, 2, 4), lessons = 1:20) |>
+  mutate(g = g_rel(raters, lessons),
+         label = factor(paste(raters, ifelse(raters == 1, "rater", "raters")),
+                        levels = c("4 raters", "2 raters", "1 rater")))
+```
+
+The value of these percentages is that they let you compare designs before you pay for one, as in @fig-d-study.
+
+```{r fig-d-study}
+#| fig-cap: "Projected reliability for ranking teachers on the richness of their mathematics lessons, by the number of raters and lessons. Calculated from the variance percentages in Hill et al. (2012). Values past three lessons are projections."
+#| fig-alt: "Line graph with number of lessons from 1 to 20 on the horizontal axis and projected reliability on the vertical axis. Three curves rise quickly and then level off. The curve for one rater goes from .45 to .81, the curve for two raters from .58 to .89, and the curve for four raters from .67 to .94. The points for one rater with twenty lessons and four raters with five lessons are marked with large dots."
+#| fig-height: 4.4
+ggplot(d_study, aes(lessons, g, color = label, linetype = label)) +
+  geom_line(linewidth = 1.1) +
+  annotate("point", x = c(20, 5), y = c(g_rel(1, 20), g_rel(4, 5)), size = 3.5, color = "grey20") +
+  annotate("text", x = 20, y = g_rel(1, 20) - 0.05, hjust = 1, size = 3.6,
+           label = paste0("1 rater, 20 lessons: ", nz(g_rel(1, 20)))) +
+  annotate("text", x = 5.4, y = g_rel(4, 5) + 0.07, hjust = 0.5, size = 3.6,
+           label = paste0("4 raters, 5 lessons: ", nz(g_rel(4, 5)))) +
+  scale_color_manual(values = c("4 raters" = col_primary, "2 raters" = "#3A7D44",
+                                "1 rater" = col_accent)) +
+  scale_y_continuous(limits = c(0.4, 1), breaks = seq(0.4, 1, 0.1), labels = function(x) nz(x, 1)) +
+  labs(x = "Lessons observed per teacher", y = "Projected reliability",
+       color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom", legend.key.width = unit(1.4, "cm"))
+```
+
+One rater watching one lesson gives `r nz(g_rel(1, 1))`. Suppose you can afford twenty ratings per teacher. If one rater watches twenty lessons, the projected reliability is `r nz(g_rel(1, 20))`. If four raters each watch the same five lessons, it is `r nz(g_rel(4, 5))`. More lessons cannot remove one rater's particular view of a teacher. The same reasoning applies whenever you plan classroom observations or behavior ratings, although the best mix will differ, because behavior that changes from day to day may call for more occasions.
+
+These values are for ranking teachers. If the score itself matters, harshness counts as error too, and the values are lower. That is the difference between consistency and agreement again. G theory can only show the sources of error that a study allowed to vary, and estimates from eight teachers are rough.
+
+::: {.callout-tip}
+## Try it yourself
+
+For each use, say what the scores should be consistent across, and choose a coefficient from @tbl-coefficients.
+
+1. A hospital has whichever nurse is on duty rate each patient's pain behavior.
+2. A district uses a September reading score to assign tutoring for the whole year.
+3. A researcher writes ten new items to measure burnout and gives them once to 300 teachers.
+:::
+
+## Error in One Person's Score {#sec-sem}
+
+A reliability coefficient describes a group, and it does not tell you how precise one person's score is. For that we need error in score points. If reliability is the true-score share of the variance, the rest is error variance, and its square root is the **standard error of measurement**, or SEM:
+
+$$SEM = SD\sqrt{1 - r_{XX'}}$$
+
+Take an ability test with a mean of 100, a standard deviation of 15, and a reliability of .95. The SEM is 15 × √.05, or `r f1(sem)` points. If one person took the test many times without changing, the scores would typically vary by about that much around the person's true score. At a reliability of .80 the SEM would be `r f1(SD * sqrt(1 - .80))` points. The drop from .95 to .80 sounds small, but the error has doubled. We'll revisit this idea in @sec-decision-consistency and discuss its impact on diagnostic decisions.
+
+The coefficient you put into the formula decides what counts as error. One from a single testing leaves out day-to-day change, so its SEM will usually be too small if you want to know how the person might score next month. (@sec-reliable-change shows how to judge whether a difference between two scores is larger than error.)
+
+### An interval around the score {#sec-score-interval}
+
+Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student in @sec-ctt-latent-variables who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70.
+
+::: {.callout-note}
+## Why do we assume that errors are normal?
+
+CTT does not require it. In CTT, errors average zero and are uncorrelated with true scores, and they could have any shape that fits those rules. We add the assumption of a normal curve because it makes calculation easier.
+
+It is often a reasonable assumption. The error in one score is usually the sum of many small, unrelated influences: a lucky guess here, a misread question there, a noise in the hall. Some push the score up and others push it down. When many small influences add together, the total tends to follow a normal curve.
+
+It is less reasonable when a test has only a few items, or when a score is near the lowest or highest possible. Someone who scores close to zero on a symptom checklist has little room to score lower, so the errors cannot be symmetrical.
+:::
+
+The 95% works the same way as in the confidence interval for a mean in @sec-statistical-foundations. Suppose Maya, the student in the last chapter whose true score we set at 75, could be tested over and over, and we built an interval around each score. About 95% of those intervals would contain her true score. @fig-repeated-intervals shows 40 of them.
+
+```{r repeated-intervals-sim}
+rep_int <- tibble(testing = 1:40, score = rnorm(40, true_maya, sem)) |>
+  mutate(low    = score - 1.96 * sem,
+         high   = score + 1.96 * sem,
+         result = factor(ifelse(low <= true_maya & high >= true_maya,
+                                "Contains the true score", "Misses the true score"),
+                         levels = c("Contains the true score", "Misses the true score")))
+n_miss <- sum(rep_int$result == "Misses the true score")
+```
+
+```{r fig-repeated-intervals}
+#| fig-cap: "Intervals of plus and minus 1.96 SEM around 40 scores from the same person. The vertical line marks her true score of 75. Over many testings, about 5% of intervals built this way miss it."
+#| fig-alt: "Forty horizontal line segments stacked vertically, each with a point in the middle showing one observed score. A vertical line marks the true score of 75. Nearly all of the segments cross the line. Any that do not are drawn in a different color with a triangle instead of a circle."
+#| fig-height: 5
+ggplot(rep_int, aes(y = testing, color = result, shape = result)) +
+  geom_vline(xintercept = true_maya, linewidth = 1, color = "grey30") +
+  geom_segment(aes(x = low, xend = high, yend = testing), linewidth = 0.7) +
+  geom_point(aes(x = score), size = 2) +
+  scale_color_manual(values = c("Contains the true score" = col_primary,
+                                "Misses the true score"   = col_accent), drop = FALSE) +
+  scale_shape_manual(values = c("Contains the true score" = 16,
+                                "Misses the true score"   = 17), drop = FALSE) +
+  labs(x = "Score", y = "Testing", color = NULL, shape = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+```
+
+In this run, `r n_miss` of the 40 intervals `r ifelse(n_miss == 1, "misses", "miss")` the true score. In practice you have one interval and no way to know which kind it is.
+
+::: {.callout-warning}
+## Two common misreadings of an SEM-based interval
+
+**"There is a 95% chance that the true score is in this interval."** The 95% describes the procedure over many testings. It is not the probability for this one interval.
+
+**"If she took the test again, there is a 95% chance her score would fall in this interval."** A second score contains its own error, so it misses more often than the true score does. If errors are normal, unrelated, and equally large on both testings, a retest score lands inside the first interval about `r pc(2 * pnorm(1.96 / sqrt(2)) - 1)` of the time, averaged over many pairs of testings.
+:::
+
+A good sentence for a report puts no probability on this one interval: "Scores on this test contain some error. Her score of 72 is consistent with a true score anywhere from about 65 to about 79."
+
+Some test reports, including those for the WISC-V, build the interval a different way. @sec-two-intervals compares the two.
+
+### Two ways to build a score interval {#sec-two-intervals}
 
 In @sec-score-interval, a student scored 72 on a test with a mean of 100, a standard deviation of 15, and a reliability of .95, and the cutoff for a service was 70. We built an interval around her observed score. Some reports build the interval differently. The WISC-V [sample report](https://www.pearsonclinical.ca/content/dam/school/global/clinical/us/assets/wisc-v/wisc-v-score-report.pdf) uses the **standard error of estimation**, and its intervals are not centered on the observed score. That method starts from everyone who got the same score. More of the people who scored 72 have true scores above 72 than below it, because there are more people near the middle of a normal distribution than at its edges. The best straight-line estimate of the true score is therefore a little closer to the mean. @tbl-which-interval compares the two [see also @stanleyComedyMeasurementErrors2024].
 
@@ -47,6 +407,32 @@ tribble(
 
 Both are defensible, and here both include the cutoff. What you should not do is center the interval on one score and use the other's standard error.
 
+### Is error the same size for everyone? {#sec-conditional-error}
+
+You will often read that CTT assumes the amount of error is the same for everyone. It does not. The squared SEM is the average of people's error variances [@pfadtTutorialEstimatingPrecision2026]. The assumption enters when we take that average and apply it to every score.
+
+<!-- Source: Pfadt et al. (2026), Equation 4, confirmed in an outside review. -->
+
+The average can be a poor guide. Suppose two people could take the same test many times. One knows most of the material, and her scores vary around her true score with a standard deviation of 2 points. The other guesses on many items, and his vary with a standard deviation of 6. Averaging their error variances, 4 and 36, gives an SEM of about `r f1(sqrt((2^2 + 6^2) / 2))`. That is too large for her and too small for him.
+
+The *Standards for Educational and Psychological Testing* ask developers to report error at several score levels where that is feasible, and near any cutoff used for decisions [@aeraStandardsEducationalPsychological2014, Standard 2.14]. When you read a manual, look for the error at the scores where you make decisions. @sec-irt returns to this question.
+
+::: {.callout-note collapse="true"}
+## Running this in R
+
+Any program that gives you a standard deviation and a reliability coefficient is enough, and so is a calculator. In R:
+
+```{r sem-code, eval=FALSE, echo=TRUE}
+SD  <- 15
+rel <- 0.95
+x   <- 72
+
+sem <- SD * sqrt(1 - rel)
+sem
+x + c(-1.96, 1.96) * sem     # 95% interval around the observed score
+```
+:::
+
 ## Did This Person Change? {#sec-reliable-change}
 
 A clinician tracks a client with a symptom questionnaire. Last month the client scored 14. This month she scored 11. Is that a change, or error?
@@ -62,6 +448,42 @@ So the evidence does not show that she changed. It also does not show that she s
 Passing the rule answers one question only, which is whether the score moved by more than error would ordinarily explain. It does not say that the change matters in the client's life, or that treatment caused it. People often start treatment when their symptoms are at their worst, and extreme scores tend to be followed by less extreme ones whether or not anything was done.
 
 The choice of coefficient matters as well. A test-retest correlation ignores any shift that is the same for everyone, so check whether the means changed. There are several ways to calculate reliable change, and Blampied [-@blampiedReliableChangeReliable2022] reviews them.
+
+## What Unreliability Does {#sec-unreliability}
+
+### Correlations move toward zero
+
+If two tests both contain random error, their scores will be less strongly related than their true scores are. This is **attenuation**, the problem that led Spearman to these ideas [@spearmanProofMeasurementAssociation1904]. In a population:
+
+$$r_{\text{observed}} = r_{\text{true}} \times \sqrt{r_{XX'} \, r_{YY'}}$$
+
+@tbl-attenuation shows what happens to a true-score correlation of .50.
+
+```{r tbl-attenuation}
+#| tbl-cap: "The observed correlation to expect when the true-score correlation is .50, by the reliability of each measure."
+atten <- tibble(rx = c(.90, .80, .70, .90), ry = c(.90, .80, .70, .60)) |>
+  mutate(ro = .50 * sqrt(rx * ry))
+atten |>
+  transmute(`Reliability of X`              = nz(rx),
+            `Reliability of Y`              = nz(ry),
+            `Expected observed correlation` = nz(ro)) |>
+  kable(align = "ccc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
+```
+
+In any one sample the observed correlation can land above or below the value the formula gives. The formula also assumes that the errors on one test are unrelated to the errors, and to the true scores, on the other. In applied work they often are related. Two questionnaires completed by the same tired parent on the same evening share a source of error, and shared error can push a correlation up instead of down [@nimonAssumptionReliableInstrument2012].
+
+### Correcting for it
+
+Turned around, the formula estimates what the correlation would be without random error:
+
+$$\hat{r}_{\text{true}} = \frac{r_{\text{observed}}}{\sqrt{r_{XX'} \, r_{YY'}}}$$
+
+Whether to use this **correction for attenuation** depends on your question. If you want to know how strongly two sets of true scores are related, or whether two studies disagree only because one used a less reliable measure, it helps. If you want to know how well a score will predict something for the applicant in front of you, it gives the wrong answer, because you will be deciding with the score you have, error included. A meta-analysis of intelligence and school grades found an average correlation of .44, which became .54 after correction for error in the intelligence tests and for restricted range [@rothIntelligenceSchoolGrades2015]. Rather than reporting only the attenuation-corrected correlation, it is better to report both and to make clear what was being adjusted by the calculation [@aeraStandardsEducationalPsychological2014, Standard 1.21].
+
+The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble: a small sample, a reliability estimate that is too low, or errors that were related after all.
+
+Unreliability also affects decisions about individuals. @sec-decision-consistency shows how often the same person would get a different decision on a second testing.
 
 ## Decisions About Individuals Become Unstable {#sec-decision-consistency}
 
@@ -98,13 +520,61 @@ Overall agreement hides this. At the lower cutoff, the two testings agree about 
 
 This is a question of **decision consistency**: would the same person get the same decision again? **Decision accuracy** asks whether the decision was right. A screener that asks the wrong questions can refer the same wrong students every time.
 
+## How Much Reliability Is Enough? {#sec-how-much}
+
+You will often hear that reliability should be at least .70. That number is usually traced to Nunnally, who offered it in 1978 for the *early stages* of research. In the same book he asked for .80 in basic research, and for at least .90, and preferably .95, when important decisions about a person depend on the score. In the 1967 edition, his value for early research had been .50 or .60 [@lanceSourcesFourCommonly2006]. These were one author's judgments, and he revised them.
+
+<!-- VERIFY: Nunnally's values are taken from Lance et al. (2006, p. 205 and footnote 3). Neither edition of Nunnally was read directly. -->
+
+They are still useful as prompts to look more closely. The decision itself is better made with three questions, and this chapter has given you what you need to answer them.
+
+**How wide is the interval?** @tbl-interval-width shows that a reliability of .70, on a scale like IQ, leaves about 16 points of uncertainty in each direction.
+
+```{r tbl-interval-width}
+#| tbl-cap: "Points to add and subtract for a 95% interval around an observed score, by reliability. Calculated as 1.96 SEMs, with the same amount of error at every score."
+width_rel <- c(.60, .70, .80, .90, .95)
+tibble(
+  Reliability                      = nz(width_rel),
+  `Standard scores (SD = 15)`      = paste0("± ", f1(1.96 * 15 * sqrt(1 - width_rel))),
+  `T scores (SD = 10)`             = paste0("± ", f1(1.96 * 10 * sqrt(1 - width_rel)))
+) |>
+  kable(align = "ccc") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
+```
+
+**How often would the decision change?** @tbl-flagged-again answers this for two common cutoffs.
+
+**What does a wrong decision cost, and can it be undone?** A screener that sends a few extra students for a second look can tolerate more error than a score that decides who qualifies for a service. @sec-qmp-test-evaluation returns to this idea of evidence that is "good enough" for a purpose.
+
+So a score with a reliability of .65 is not useless. It can help compare large groups, or serve as one source among several. It should not decide anything important about one person by itself. If a test has no reliability evidence for the way you plan to use it, do not interpret the score that way.
+
+One caution before we go on. Everything in this chapter is about consistency, and a test can be very consistent about the wrong thing. Whether the scores mean what we say they mean is the subject of @sec-validity.
+
+::: {.callout-tip}
+## Try it yourself
+
+Two tests of reading comprehension each have a reliability of .90. Their scores correlate .72.
+
+1. Estimate the correlation between their true scores.
+2. A school wants to know how well a student's score on the first test predicts the student's score on the second. Which correlation should it use, and why?
+:::
+
 ::: {.callout-tip}
 ## Weekly assignment
 
-**Weekly 4** goes with this chapter. It looks at consistency across items, agreement between raters, and whether one person changed. Data: [curmudgeon_internal_consistency.csv](../data/curmudgeon_internal_consistency.csv) and [curmudgeon_interrater.csv](../data/curmudgeon_interrater.csv). You can use any program. @sec-weekly-code has the R code.
+**Weekly 4** goes with this chapter. It looks at consistency across items, agreement between raters, how much error is in one person's score, and whether that person changed. Data: [curmudgeon_internal_consistency.csv](../data/curmudgeon_internal_consistency.csv), [curmudgeon_interrater.csv](../data/curmudgeon_interrater.csv), and [curmudgeon_testretest.csv](../data/curmudgeon_testretest.csv) from Weekly 3. You can use any program. @sec-weekly-code has the R code.
 :::
 
 ### Key terms
+
+Coefficient alpha
+: An estimate of consistency across items from one testing, based on the share of a total score's variance that comes from the covariances among items.
+
+Cohen's kappa
+: Agreement between two raters on categories, beyond the agreement expected by chance.
+
+Correction for attenuation
+: An estimate of the correlation between two sets of true scores, found by dividing the observed correlation by the square root of the product of the reliabilities.
 
 Decision accuracy
 : Whether a classification matches the person's actual status.
@@ -112,8 +582,26 @@ Decision accuracy
 Decision consistency
 : Whether a person would get the same classification if measured again.
 
+Generalizability theory
+: An approach that estimates several sources of error, such as raters and occasions, at the same time.
+
+Internal consistency
+: How consistent scores are across the items of a test. It does not show that the items measure one thing.
+
+Intraclass correlation (ICC)
+: A reliability coefficient for numeric ratings. It can count a difference in the raters' averages as error (absolute agreement) or ignore it (consistency).
+
+Loading
+: In a factor model, a number that says how strongly an item reflects the latent variable.
+
+Omega
+: An estimate of consistency across items that comes from a factor model and does not require the items to be equally strong.
+
 Reliable change
 : A change larger than measurement error would ordinarily produce, usually at least 1.96 standard errors of a difference.
+
+Spearman-Brown formula
+: The reliability to expect if a test were made longer or shorter with similar items, or if more raters were averaged.
 
 Standard error of a difference
 : The spread of differences between two scores from the same person that comes from measurement error alone.
@@ -121,8 +609,26 @@ Standard error of a difference
 Standard error of estimation
 : The spread of true scores among people who have the same observed score, assuming it is the same at every score.
 
+Standard error of measurement (SEM)
+: The spread of observed scores around true scores, in score points. Its square is the average error variance across people.
+
+Test-retest reliability
+: The correlation between scores from two testings of the same people.
+
 ## Further Reading
 
 Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? *The Cognitive Behaviour Therapist*, *15*, e50. https://doi.org/10.1017/S1754470X22000484
 
+Hallgren, K. A. (2012). Computing inter-rater reliability for observational data: An overview and tutorial. *Tutorials in Quantitative Methods for Psychology*, *8*(1), 23–34. https://doi.org/10.20982/tqmp.08.1.p023
+
+Harvill, L. M. (1991). Standard error of measurement. *Educational Measurement: Issues and Practice*, *10*(2), 33–41. https://doi.org/10.1111/j.1745-3992.1991.tb00195.x
+
+Hill, H. C., Charalambous, C. Y., & Kraft, M. A. (2012). When rater reliability is not enough: Teacher observation systems and a case for the generalizability study. *Educational Researcher*, *41*(2), 56–64. https://doi.org/10.3102/0013189X12437203
+
+Nimon, K., Zientek, L. R., & Henson, R. K. (2012). The assumption of a reliable instrument and other pitfalls to avoid when considering the reliability of data. *Frontiers in Psychology*, *3*, 102. https://doi.org/10.3389/fpsyg.2012.00102
+
+Raykov, T., & Marcoulides, G. A. (2019). Thanks coefficient alpha, we still need you! *Educational and Psychological Measurement*, *79*(1), 200–210. https://doi.org/10.1177/0013164417725127
+
 Stanley, D. J., & Spence, J. R. (2024). The comedy of measurement errors: Standard error of measurement and standard error of estimation. *Advances in Methods and Practices in Psychological Science*, *7*(4). https://doi.org/10.1177/25152459241285885
+
+Watkins, M. W., Canivez, G. L., Dombrowski, S. C., McGill, R. J., Pritchard, A. E., Holingue, C. B., & Jacobson, L. A. (2022). Long-term stability of Wechsler Intelligence Scale for Children-Fifth Edition scores in a clinical sample. *Applied Neuropsychology: Child*, *11*(3), 422–428. https://doi.org/10.1080/21622965.2021.1875827

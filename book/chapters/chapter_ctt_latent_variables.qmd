@@ -7,7 +7,7 @@ library(tidyverse)
 library(knitr)
 library(kableExtra)
 
-# Palette shared with the rest of the book
+# Palette shared with the rest of the resource
 col_primary <- "#2E4057"
 col_accent  <- "#E07B39"
 col_success <- "#3A7D44"
@@ -26,14 +26,11 @@ SD  <- 15
 rel <- 0.95
 obs <- 72
 sem     <- SD * sqrt(1 - rel)               # standard error of measurement
-int_obs <- obs   + c(-1.96, 1.96) * sem
 ```
 
-<!-- DRAFT 5, 2026-12-28. Ryan's edits, copyedited. The Wechsler interval and decision
-     sections moved to chapter_reliability.qmd. Philosophy of science topics
-     moved out, to be handled when chapter_philosophy.qmd is revised. Reliable change is
-     now in chapter_reliability.qmd. Comments marked VERIFY need a source check before
-     release. Worked examples avoid the Weekly 3 data on purpose. -->
+<!-- DRAFT 6, 2026-12-29. Most of the reliability material moved to chapter_reliability.qmd: how to estimate it, score intervals, conditional
+     error, and correcting correlations. A summary and an agenda for that chapter stay here. The rest is draft 5, unchanged. Comments marked
+     VERIFY need a source check before release. Worked examples avoid the Weekly 3 data on purpose. -->
 
 ::: {.callout-note}
 ## Learning goals
@@ -42,9 +39,9 @@ After this chapter you should be able to:
 
 1. Define a true score, and explain why it is not, by definition, a person's standing on an attribute.
 2. Separate what classical test theory defines from what it assumes.
-3. Interpret a reliability coefficient as a share of score variance.
-4. Calculate a standard error of measurement, put an interval around a score, and say what the interval means and assumes.
-5. Explain what unreliability does to correlations, and when to correct for it.
+3. Interpret a reliability coefficient as a share of score variance, and say what it leaves out.
+4. Explain what a standard error of measurement tells you about one person's score.
+5. Explain why random error weakens correlations.
 6. Distinguish a true score, a latent variable, and a construct.
 :::
 
@@ -114,7 +111,7 @@ The first two rows show how narrow the claim is. CTT does claim something: a sco
 
 CTT makes claims that data can contradict only when we add assumptions. Suppose we say that two forms of a test are **parallel**, meaning that each person has the same true score on both forms and the forms have equal error variances. Then the two forms should have the same mean and the same variance. If they do not, the assumption is wrong. If they do, it may still be wrong in ways that two forms cannot show.
 
-Notice that CTT does not claim that errors follow a normal curve, or that everyone's scores contain the same amount of error. CTT requires neither. Some of the ways we use it do, and the chapter will say so when they come up.
+Notice that CTT does not claim that errors follow a normal curve, or that everyone's scores contain the same amount of error. CTT requires neither. Some of the ways we use it do, and @sec-reliability will say so when they come up.
 
 ### What counts as a repetition {#sec-replication}
 
@@ -167,7 +164,7 @@ kable(error_types) |>
 
 The first three rows are *systematic error*, and only the last is *random error*. The difference matters because reliability coefficients can miss systematic error entirely. Comparing means or plotting the scores will reveal the second row, where one observer rates lower than the other. The first and third rows leave no trace in the scores themselves. Finding them takes other evidence, such as checking the scoring key, examining how people respond to the items, or comparing the scores with a different kind of measure.
 
-## Reliability as a Share of Variance {#sec-reliability-variance}
+## What CTT Says About Reliability {#sec-reliability-variance}
 
 So far we have looked at one person. Reliability is a property of the scores of a group. People's observed scores differ for two reasons: they have different true scores, and each score contains some error. Because error is uncorrelated with true scores, the two sources add up:
 
@@ -213,142 +210,36 @@ ggplot(share_plot, aes(observed, true)) +
 
 Look at the shaded column, which marks people with observed scores near 85. In the left panel, their true scores are spread over a wide range. In the right panel the range is much narrower.
 
-### Estimating something we cannot see
+### What a reliability coefficient tells you
 
-We never observe true scores, so we have to estimate this share. One way is to measure people twice. If the two sets of scores are parallel and their errors are unrelated, the correlation between them equals the reliability. What counts as "twice" is the question from @sec-replication. We might give the same form on two occasions, or give two alternate forms. Other approaches need only one administration, including split-half correlations, Cronbach's alpha, and McDonald's omega. These approaches make different assumptions and count different things as error. Alpha from a single testing, for example, cannot pick up changes from one week to the next. A coefficient of .85 from one approach is therefore not interchangeable with .85 from another. @sec-reliability takes up these differences.
+A reliability coefficient tells you how much of the difference among people's scores reflects a difference in their true scores. It leaves out two things that are easy to read into it.
 
-The assumptions these different approaches make are critical. If everyone scores exactly 10 points higher the second time, the correlation between the two testings is 1.00, although no one got the same score twice. The testings were not parallel, and the correlation cannot tell you that, because it ignores a shift that is the same for everyone. Compare the means as well, and plot the scores. Side-by-side box plots or overlapping distributions (such as a ridgeline chart) will show whether the whole group moved. A scatterplot of the first scores against the second, with a diagonal line for equal scores, will also show whether individuals kept their places.
+It does not say that the scores are accurate, or that they are about the attribute we care about. Anything the test gets wrong every time is part of the true score, so it counts toward reliability. Ana's math test could have a high coefficient and still understate her math.
 
-Reliability also depends on how much people differ. Suppose a questionnaire has an error variance of 25 in two settings. In a specialty clinic, where everyone has serious symptoms, the total variance is 100, so reliability is `r nz(1 - 25/100)`. In a mixed community sample the total variance is 400, so reliability is `r nz(1 - 25/400)`. The scores contain the same amount of error in both places. The coefficient differs because it compares that error with the differences among people. "The test is reliable" therefore leaves out what you need to know: for which scores, in which group. This is why it's critical for us to understand how a test (and really, the score you obtain from the test) will be used.
+It also does not describe the test by itself. Reliability compares error with the differences among people, so the same amount of error gives a lower coefficient in a group whose members are much alike. "The test is reliable" leaves out what you need to know: for which scores, and in which group.
 
-## Error in One Person's Score {#sec-sem}
+### How it can be used
 
-A reliability coefficient describes a group, and it does not tell you how precise one person's score is. For that we need error in score points. If reliability is the true-score share of the variance, the rest is error variance, and its square root is the **standard error of measurement**, or SEM:
+**To judge one person's score.** A share of variance is hard to apply to one person, but it can be turned into score points. The **standard error of measurement**, or SEM, is roughly how far a person's scores would typically fall from the true score:
 
 $$SEM = SD\sqrt{1 - r_{XX'}}$$
 
-Take an ability test with a mean of 100, a standard deviation of 15, and a reliability of .95. The SEM is 15 × √.05, or `r f1(sem)` points. If one person took the test many times without changing, the scores would typically vary by about that much around the person's true score. At a reliability of .80 the SEM would be `r f1(SD * sqrt(1 - .80))` points. The drop from .95 to .80 sounds small, but the error has doubled. We'll revisit this idea in @sec-decision-consistency and discuss its impact on diagnostic decisions.
+Return to the student who scored 72 when the cutoff was 70. If the test has a standard deviation of 15 and a reliability of .95, which is high, the SEM is `r f1(sem)` points. Her two-point margin is smaller than the error we would ordinarily expect, so the score alone cannot settle whether her true score is above or below the cutoff.
 
-The coefficient you put into the formula decides what counts as error. One from a single testing leaves out day-to-day change, so its SEM will usually be too small if you want to know how the person might score next month. (@sec-reliable-change shows how to judge whether a difference between two scores is larger than error.)
+**To understand relationships between measures.** Random error makes scores on two tests look less strongly related than the true scores are. This is **attenuation**, the problem that led Spearman to these ideas [@spearmanProofMeasurementAssociation1904]. A weak correlation can mean that two attributes have little to do with each other, or that one of them was measured poorly.
 
-### An interval around the score {#sec-score-interval}
+**To decide whether scores are good enough for a purpose.** Comparing the averages of two large groups can tolerate more error than deciding whether one student gets a service.
 
-Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70.
+### Where we go from here
 
-::: {.callout-note}
-## Why do we assume that errors are normal?
+CTT tells us what reliability is. It does not hand us the number, because no one can observe a true score. @sec-reliability picks up there and asks:
 
-CTT does not require it. In CTT, errors average zero and are uncorrelated with true scores, and they could have any shape that fits those rules. We add the assumption of a normal curve because it makes calculation easier.
-
-It is often a reasonable assumption. The error in one score is usually the sum of many small, unrelated influences: a lucky guess here, a misread question there, a noise in the hall. Some push the score up and others push it down. When many small influences add together, the total tends to follow a normal curve.
-
-It is less reasonable when a test has only a few items, or when a score is near the lowest or highest possible. Someone who scores close to zero on a symptom checklist has little room to score lower, so the errors cannot be symmetrical.
-:::
-
-The 95% works the same way as in the confidence interval for a mean in @sec-philosophy. Suppose Maya could be tested over and over, and we built an interval around each score. About 95% of those intervals would contain her true score. @fig-repeated-intervals shows 40 of them.
-
-```{r repeated-intervals-sim}
-rep_int <- tibble(testing = 1:40, score = rnorm(40, true_maya, sem)) |>
-  mutate(low    = score - 1.96 * sem,
-         high   = score + 1.96 * sem,
-         result = factor(ifelse(low <= true_maya & high >= true_maya,
-                                "Contains the true score", "Misses the true score"),
-                         levels = c("Contains the true score", "Misses the true score")))
-n_miss <- sum(rep_int$result == "Misses the true score")
-```
-
-```{r fig-repeated-intervals}
-#| fig-cap: "Intervals of plus and minus 1.96 SEM around 40 scores from the same person. The vertical line marks her true score of 75. Over many testings, about 5% of intervals built this way miss it."
-#| fig-alt: "Forty horizontal line segments stacked vertically, each with a point in the middle showing one observed score. A vertical line marks the true score of 75. Nearly all of the segments cross the line. Any that do not are drawn in a different color with a triangle instead of a circle."
-#| fig-height: 5
-ggplot(rep_int, aes(y = testing, color = result, shape = result)) +
-  geom_vline(xintercept = true_maya, linewidth = 1, color = "grey30") +
-  geom_segment(aes(x = low, xend = high, yend = testing), linewidth = 0.7) +
-  geom_point(aes(x = score), size = 2) +
-  scale_color_manual(values = c("Contains the true score" = col_primary,
-                                "Misses the true score"   = col_accent), drop = FALSE) +
-  scale_shape_manual(values = c("Contains the true score" = 16,
-                                "Misses the true score"   = 17), drop = FALSE) +
-  labs(x = "Score", y = "Testing", color = NULL, shape = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "bottom")
-```
-
-In this run, `r n_miss` of the 40 intervals `r ifelse(n_miss == 1, "misses", "miss")` the true score. In practice you have one interval and no way to know which kind it is.
-
-::: {.callout-warning}
-## Two common misreadings of an SEM-based interval
-
-**"There is a 95% chance that the true score is in this interval."** The 95% describes the procedure over many testings. It is not the probability for this one interval.
-
-**"If she took the test again, there is a 95% chance her score would fall in this interval."** A second score contains its own error, so it misses more often than the true score does. If errors are normal, unrelated, and equally large on both testings, a retest score lands inside the first interval about `r pc(2 * pnorm(1.96 / sqrt(2)) - 1)` of the time, averaged over many pairs of testings.
-:::
-
-A good sentence for a report puts no probability on this one interval: "Scores on this test contain some error. Her score of 72 is consistent with a true score anywhere from about 65 to about 79."
-
-Some test reports, including those for the WISC-V, build the interval a different way. @sec-two-intervals compares the two.
-
-### Is error the same size for everyone? {#sec-conditional-error}
-
-You will often read that CTT assumes the amount of error is the same for everyone. It does not. The squared SEM is the average of people's error variances [@pfadtTutorialEstimatingPrecision2026]. The assumption enters when we take that average and apply it to every score.
-
-<!-- Source: Pfadt et al. (2026), Equation 4, confirmed in an outside review. -->
-
-The average can be a poor guide. Suppose two people could take the same test many times. One knows most of the material, and her scores vary around her true score with a standard deviation of 2 points. The other guesses on many items, and his vary with a standard deviation of 6. Averaging their error variances, 4 and 36, gives an SEM of about `r f1(sqrt((2^2 + 6^2) / 2))`. That is too large for her and too small for him.
-
-The *Standards for Educational and Psychological Testing* ask developers to report error at several score levels where that is feasible, and near any cutoff used for decisions [@aeraStandardsEducationalPsychological2014, Standard 2.14]. When you read a manual, look for the error at the scores where you make decisions. @sec-irt returns to this question.
-
-::: {.callout-note collapse="true"}
-## Running this in R
-
-Any program that gives you a standard deviation and a reliability coefficient is enough, and so is a calculator. In R:
-
-```{r sem-code, eval=FALSE, echo=TRUE}
-SD  <- 15
-rel <- 0.95
-x   <- 72
-
-sem <- SD * sqrt(1 - rel)
-sem
-x + c(-1.96, 1.96) * sem     # 95% interval around the observed score
-```
-:::
-
-## What Unreliability Does {#sec-unreliability}
-
-### Correlations move toward zero
-
-If two tests both contain random error, their scores will be less strongly related than their true scores are. This is **attenuation**, the problem that led Spearman to these ideas [@spearmanProofMeasurementAssociation1904]. In a population:
-
-$$r_{\text{observed}} = r_{\text{true}} \times \sqrt{r_{XX'} \, r_{YY'}}$$
-
-@tbl-attenuation shows what happens to a true-score correlation of .50.
-
-```{r tbl-attenuation}
-#| tbl-cap: "The observed correlation to expect when the true-score correlation is .50, by the reliability of each measure."
-atten <- tibble(rx = c(.90, .80, .70, .90), ry = c(.90, .80, .70, .60)) |>
-  mutate(ro = .50 * sqrt(rx * ry))
-atten |>
-  transmute(`Reliability of X`              = nz(rx),
-            `Reliability of Y`              = nz(ry),
-            `Expected observed correlation` = nz(ro)) |>
-  kable(align = "ccc") |>
-  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
-```
-
-In any one sample the observed correlation can land above or below the value the formula gives. The formula also assumes that the errors on one test are unrelated to the errors, and to the true scores, on the other. In applied work they often are related. Two questionnaires completed by the same tired parent on the same evening share a source of error, and shared error can push a correlation up instead of down [@nimonAssumptionReliableInstrument2012].
-
-### Correcting for it
-
-Turned around, the formula estimates what the correlation would be without random error:
-
-$$\hat{r}_{\text{true}} = \frac{r_{\text{observed}}}{\sqrt{r_{XX'} \, r_{YY'}}}$$
-
-Whether to use this **correction for attenuation** depends on your question. If you want to know how strongly two sets of true scores are related, or whether two studies disagree only because one used a less reliable measure, it helps. If you want to know how well a score will predict something for the applicant in front of you, it gives the wrong answer, because you will be deciding with the score you have, error included. A meta-analysis of intelligence and school grades found an average correlation of .44, which became .54 after correction for error in the intelligence tests and for restricted range [@rothIntelligenceSchoolGrades2015]. Rather than reporting only the attenuation-corrected correlation, it is better to report both and to make clear what was being adjusted by the calculation [@aeraStandardsEducationalPsychological2014, Standard 1.21].
-
-The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble: a small sample, a reliability estimate that is too low, or errors that were related after all.
-
-Unreliability also affects decisions about individuals. @sec-decision-consistency shows how often the same person would get a different decision on a second testing.
+- How do we estimate reliability from items, occasions, forms, or raters, and what does each approach count as error?
+- How do we build an interval around one person's score, and what does the interval mean?
+- Is the amount of error the same for everyone?
+- When should we correct a correlation for unreliability?
+- Has this person changed, and would the same person get the same decision again?
+- How much reliability is enough?
 
 ## Beyond the True Score: Latent Variables {#sec-beyond-true-score}
 
@@ -391,7 +282,7 @@ So, back to our original question. Are constructs real? Is intelligence real? To
 
 ### Three things that are easy to confuse {#sec-three-terms}
 
-A **latent variable** is an unobserved variable in a statistical model. By some definitions a true score is one too, since nobody ever observes it [@bollenLatentVariablesPsychology2002]. In this book the term usually means a variable that several tests or items share. A **construct** is the attribute we want to know about, as some theory describes it. The latent variable is a piece of mathematics that we use to represent the construct, and it may do so well or poorly. @tbl-true-vs-latent sets the three side by side.
+A **latent variable** is an unobserved variable in a statistical model. By some definitions a true score is one too, since nobody ever observes it [@bollenLatentVariablesPsychology2002]. In this resource the term usually means a variable that several tests or items share. A **construct** is the attribute we want to know about, as some theory describes it. The latent variable is a piece of mathematics that we use to represent the construct, and it may do so well or poorly. @tbl-true-vs-latent sets the three side by side.
 
 ```{r tbl-true-vs-latent}
 #| tbl-cap: "True scores, latent variables, and constructs compared."
@@ -499,16 +390,15 @@ Finally, latent variables in these models usually have no units of their own. Th
 
 Two tests of reading comprehension each have a reliability of .90. Their scores correlate .72.
 
-1. Estimate the correlation between their true scores.
-2. Does your answer show that the two tests measure the same thing? Explain.
-3. Give two different explanations for why the scores are related: one about what readers can do, and one about how the tests are built or given.
-4. Describe a study that would help you choose between them.
+1. If we correct for random error, the correlation between their true scores is about .80. Does that show that the two tests measure the same thing? Explain.
+2. Give two different explanations for why the scores are related: one about what readers can do, and one about how the tests are built or given.
+3. Describe a study that would help you choose between them.
 :::
 
 ::: {.callout-tip}
 ## Weekly assignment
 
-**Weekly 3** goes with this chapter. It asks how much error is in one scale, and what that means for one person's score. Data: [curmudgeon_testretest.csv](../data/curmudgeon_testretest.csv). You can use any program. @sec-weekly-code has the R code.
+**Weekly 3** goes with this chapter. It asks what counts as true score and what counts as error, and what the theory can and cannot tell you about one person. Data: [curmudgeon_testretest.csv](../data/curmudgeon_testretest.csv). You can use any program. @sec-weekly-code has the R code.
 :::
 
 ## Summary
@@ -527,14 +417,11 @@ Attenuation
 Construct
 : The attribute that scores are meant to tell us about, as some theory describes it. Reading comprehension is an example.
 
-Correction for attenuation
-: An estimate of the correlation between two sets of true scores, found by dividing the observed correlation by the square root of the product of the reliabilities.
-
 Error (in classical test theory)
 : The difference between an observed score and the true score. Includes only influences that vary across the repetitions being considered.
 
 Latent variable
-: An unobserved variable in a statistical model, known only through the variables we did observe. In this book, usually one that several tests or items share.
+: An unobserved variable in a statistical model, known only through the variables we did observe. In this resource, usually one that several tests or items share.
 
 Local independence
 : The claim that a latent variable accounts for everything a set of tests or items have in common, so that they are unrelated among people at the same level of it.
@@ -565,10 +452,6 @@ True score
 **Error in scores**
 
 Brennan, R. L. (1992). Generalizability theory. *Educational Measurement: Issues and Practice*, *11*(4), 27–34. https://doi.org/10.1111/j.1745-3992.1992.tb00260.x
-
-Harvill, L. M. (1991). Standard error of measurement. *Educational Measurement: Issues and Practice*, *10*(2), 33–41. https://doi.org/10.1111/j.1745-3992.1991.tb00195.x
-
-Nimon, K., Zientek, L. R., & Henson, R. K. (2012). The assumption of a reliable instrument and other pitfalls to avoid when considering the reliability of data. *Frontiers in Psychology*, *3*, 102. https://doi.org/10.3389/fpsyg.2012.00102
 
 **True scores and latent variables**
 
