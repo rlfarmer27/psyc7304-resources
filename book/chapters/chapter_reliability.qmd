@@ -378,6 +378,8 @@ The same reasoning applies whenever you plan classroom observations or behavior 
 
 G theory has limits. It can only show the sources of error that a study allowed to vary. Estimates from eight teachers are also rough, and anything past the three lessons in the study is a projection.
 
+This has been a very brief introduction to generalizability theory, and it's more complicated than I've covered here. Estimating where the variance comes from, as in @tbl-g-sources, is called a *generalizability study*. Using those estimates to compare designs, as in @tbl-g-designs, is called a *decision study*. The traditional analysis is an ANOVA, although mixed models are often a better choice because they handle unbalanced data. For a more detailed review and how to conduct both kinds of study in R, see [Generalizability Theory, *Principles of Psychological Assessment* by Petersen](https://isaactpetersen.github.io/Principles-Psychological-Assessment/generalizability-theory.html). For a peer-reviewed introduction, see [Briesch et al.](https://pubmed.ncbi.nlm.nih.gov/24495492/) [-@brieschGeneralizabilityTheoryPractical2014].
+
 ::: {.callout-tip}
 ## Try it yourself
 
@@ -694,6 +696,8 @@ Test-retest reliability
 ## Further Reading
 
 Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? *The Cognitive Behaviour Therapist*, *15*, e50. https://doi.org/10.1017/S1754470X22000484
+
+Briesch, A. M., Swaminathan, H., Welsh, M., & Chafouleas, S. M. (2014). Generalizability theory: A practical guide to study design, implementation, and interpretation. *Journal of School Psychology*, *52*(1), 13–35. https://doi.org/10.1016/j.jsp.2013.11.008
 
 Hallgren, K. A. (2012). Computing inter-rater reliability for observational data: An overview and tutorial. *Tutorials in Quantitative Methods for Psychology*, *8*(1), 23–34. https://doi.org/10.20982/tqmp.08.1.p023
 
