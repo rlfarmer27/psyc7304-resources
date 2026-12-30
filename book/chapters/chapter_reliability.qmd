@@ -35,7 +35,7 @@ After this chapter you should be able to:
 1. Explain why reliability has to be estimated, and what different approaches count as error.
 2. Choose a coefficient that fits how scores will be used, and say what it leaves out.
 3. Calculate a standard error of measurement, put an interval around a score, and say what the interval means and assumes.
-4. Judge whether a change in one person's score is larger than error.
+4. Judge whether a change in one person's score, or a gap between two of their scores, is larger than error.
 5. Explain what unreliability does to correlations, and when to correct for it.
 6. Explain what unreliability does to decisions about individuals.
 7. Decide whether scores are reliable enough for a purpose, and defend the decision.
@@ -396,13 +396,13 @@ A reliability coefficient describes a group, and it does not tell you how precis
 
 $$SEM = SD\sqrt{1 - r_{XX'}}$$
 
-Take an ability test with a mean of 100, a standard deviation of 15, and a reliability of .95. The SEM is 15 × √.05, or `r f1(sem)` points. If one person took the test many times without changing, the scores would typically vary by about that much around the person's true score. At a reliability of .80 the SEM would be `r f1(SD * sqrt(1 - .80))` points. The drop from .95 to .80 sounds small, but the error has doubled. We'll revisit this idea in @sec-decision-consistency and discuss its impact on diagnostic decisions.
+Take an ability test with a mean of 100, a standard deviation of 15, and a reliability of .95. The SEM is 15 × √(1 − .95), or `r f1(sem)` points. If one person took the test many times without changing, the scores would typically vary by about that much around the person's true score. At a reliability of .80 the SEM would be `r f1(SD * sqrt(1 - .80))` points. The drop from .95 to .80 sounds small, but the error has doubled. We'll revisit this idea in @sec-decision-consistency and discuss its impact on diagnostic decisions.
 
 The coefficient you put into the formula decides what counts as error. One from a single testing leaves out day-to-day change, so its SEM will usually be too small if you want to know how the person might score next month. (@sec-reliable-change shows how to judge whether a difference between two scores is larger than error.)
 
 ### An interval around the score {#sec-score-interval}
 
-Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student in @sec-ctt-latent-variables who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70.
+Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student in @sec-ctt-latent-variables who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70. By the way, this means *you* can calculate a confidence interval for any score you use, even when the publisher or scoring software doesn't produce one for you. All you need is the SEM, or the standard deviation and the reliability. You should try it with MMPI scores sometime. You'll be ... surprised.
 
 ::: {.callout-note}
 ## Why do we assume that errors are normal?
@@ -517,7 +517,17 @@ Both scores contain error, so the difference between them contains error from tw
 
 $$SE_{diff} = SEM\sqrt{2}$$
 
-Suppose the questionnaire has a standard deviation of 5 and a one-month test-retest reliability of .80. The SEM is 5 × √.20, or 2.24, and the standard error of a difference is 3.16. The usual rule calls a change **reliable** if it is at least 1.96 times that value, in either direction. Here that takes about 6.2 points, and the client moved 3.
+The 2 is there because there are two scores. Each one has an error variance of SEM². When the errors are unrelated, those variances add up to 2 × SEM², and the square root of that is SEM × √2.
+
+Suppose the questionnaire has a standard deviation of 5 and a one-month test-retest reliability of .80. The calculation takes two steps. First, use the standard deviation and the reliability to find the SEM, with the formula from @sec-sem:
+
+$$SEM = 5\sqrt{1 - .80} = 5\sqrt{.20} = 2.236$$
+
+Then put that SEM into the formula for the standard error of a difference:
+
+$$SE_{diff} = 2.236\sqrt{2} = 3.16$$
+
+The usual rule calls a change **reliable** if it is at least 1.96 times the standard error of a difference, in either direction. Here that is 1.96 × 3.16, or about 6.2 points, and the client moved 3.
 
 So the evidence does not show that she changed. It also does not show that she stayed the same, because a modest improvement measured with a noisy instrument would look like this too. The right word is *indeterminate* [@blampiedReliableChangeReliable2022]. The useful response is to collect more information, such as another administration, another source, or a questionnaire with less error.
 
@@ -525,11 +535,40 @@ Passing the rule answers one question only, which is whether the score moved by 
 
 The choice of coefficient matters as well. A test-retest correlation ignores any shift that is the same for everyone, so check whether the means changed. There are several ways to calculate reliable change, and Blampied [-@blampiedReliableChangeReliable2022] reviews them.
 
+## Are These Two Scores Different? {#sec-difference-scores}
+
+Psychologists often compare two scores from the same testing, such as verbal comprehension and fluid reasoning, to look for a strength or a weakness. The gap between them is a **difference score**. It has its own reliability, which is usually lower than the reliability of either score.
+
+People who do well on one cognitive test tend to do well on others, so the two scores share a lot of true-score variance. Subtracting one from the other removes the part they share. The errors are unrelated, so they do not cancel. You are left with less true-score variance and the error from both scores. If the two scores are on the same scale, the reliability of the difference is:
+
+$$r_{D} = \frac{\frac{r_{XX'} + r_{YY'}}{2} - r_{XY}}{1 - r_{XY}}$$
+
+Isn't that fun? Here $r_{XX'}$ and $r_{YY'}$ are the two reliabilities, and $r_{XY}$ is the correlation between the scores. So we're effectively taking the average of the reliabilities and removing the correlation as the first step.  @tbl-difference-reliability shows what happens when both scores have a reliability of .90.
+
+| Correlation between the two scores | Reliability of the difference |
+|:------------------:|:------------------:|
+| .00 | .90 |
+| .40 | .83 |
+| .60 | .75 |
+| .80 | .50 |
+
+: The reliability of a difference between two scores that each have a reliability of .90. {#tbl-difference-reliability .striped}
+
+Kim and I calculated the reliability of difference scores from the information in the WISC-V manual [@farmerDifferenceScoreReliabilities2020]. For the ten comparisons among the five primary index scores, it ranged from .80 to .86. Some comparisons between subtests were as low as .53. We concluded that difference scores should not typically be used for high-stakes decisions, such as a diagnosis or an educational classification. For more on this, see Farmer and Kim [-@farmerUnreliableDifferences2025].
+
+### A real difference can still be ordinary {#sec-ordinary-differences}
+
+Suppose a student scores 104 on verbal comprehension and 90 on fluid reasoning. Each score has a reliability of .90, and the two correlate .60. With a standard deviation of 15, the SEM of each score is 15 × √(1 − .90), or 4.74. The standard error of a difference is then 4.74 × √2, or 6.7. By the rule in @sec-reliable-change, a gap has to be at least 1.96 × 6.7, or about 13 points, to be more than error would ordinarily explain. Hers is 14. But about 30% of students would have a gap at least that large in one direction or the other. Her difference is probably real, and it is also common. Many test manuals report both a critical value and a base rate, and you need to look at both.
+
+It is also easy to find a gap if you check every pair. Five scores make ten comparisons. If a student's five true scores were exactly the same, at least one of the ten gaps would pass the rule about 29% of the time.
+
+Even a reliable and unusual difference does not tell you what it means or what to do about it. That is a question about validity, and @sec-validity takes it up.
+
 ## What Unreliability Does {#sec-unreliability}
 
 ### Correlations move toward zero
 
-If two tests both contain random error, their scores will be less strongly related than their true scores are. This is **attenuation**, the problem that led Spearman to these ideas [@spearmanProofMeasurementAssociation1904]. In a population:
+If two tests both contain random error, their scores will be less strongly related than their true scores are. This is **attenuation**, the problem that led Spearman to these ideas [-@spearmanProofMeasurementAssociation1904]. In a population:
 
 $$r_{\text{observed}} = r_{\text{true}} \times \sqrt{r_{XX'} \, r_{YY'}}$$
 
@@ -559,11 +598,11 @@ Whether to use this **correction for attenuation** depends on your question. If 
 
 The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble, such as a small sample, a reliability estimate that is too low, or errors that were related after all.
 
-Unreliability also affects decisions about individuals. @sec-decision-consistency shows how often the same person would get a different decision on a second testing.
+Unreliability also affects decisions about individuals. @sec-decision-consistency shows how often the same person would get a different decision on a second testing, and how often the decision would be wrong.
 
 ## Decisions About Individuals Become Unstable {#sec-decision-consistency}
 
-Imagine that a school screens for reading problems and refers the 10% of students with the highest risk scores for extra help. A month later it gives the same screener again, and nobody has truly changed. How many of the referred students would be referred the second time? @tbl-flagged-again gives the answer.
+Imagine that a school screens for reading problems and refers the 10% of students with the highest risk scores for extra help. Now imagine a second screening that is just as good as the first. It might use different items on the same day, or the same items a few weeks later. Nobody has truly changed. How many of the referred students would be referred again? @tbl-flagged-again gives the answer.
 
 ```{r flag-calc}
 # P(at or beyond the cutoff both times) / P(beyond it once), bivariate normal
@@ -576,7 +615,7 @@ overall_agree <- function(cut, r) 1 - 2 * pnorm(-cut) * (1 - flag_again(cut, r))
 ```
 
 ```{r tbl-flagged-again}
-#| tbl-cap: "Of the people flagged at Time 1, the percentage flagged again at Time 2 when no one has changed. Values are calculated for two parallel testings whose scores have a bivariate normal distribution. Reliability is the correlation between them."
+#| tbl-cap: "Of the people flagged at the first screening, the percentage flagged again at the second when no one has changed. Values are calculated for two parallel screenings whose scores have a bivariate normal distribution. Reliability is the correlation between them."
 rels <- c(.70, .80, .90)
 flag_tab <- tibble(
   Cutoff = c("Highest 10% of scores", "2 SDs or more below the mean"),
@@ -596,17 +635,50 @@ Overall agreement hides this. At the lower cutoff, the two testings agree about 
 
 This is a question of **decision consistency**, or whether the same person would get the same decision again. **Decision accuracy** asks whether the decision was right. A screener that asks the wrong questions can refer the same wrong students every time.
 
+```{r accuracy-calc}
+# Proportion of people classified incorrectly. Half have the disorder, errors are normal,
+# the cutoff is halfway between the groups, and r is the reliability in everyone tested.
+best_case_wrong <- function(r) pnorm(-sqrt(r / (1 - r)))
+# The same, when true scores also vary within each group (SD = 1) and the means are d apart
+overlap_wrong <- function(r, d) pnorm(-(d / 2) / sqrt(1 + (1 + d^2 / 4) * (1 - r) / r))
+per100 <- function(x) round(100 * x)
+```
+
+Unreliability also makes decisions less accurate. Imagine that we already know who has a disorder and who does not, and that half of the people have it. Each person's score reflects that status plus random error, and nothing else. If there were no error, everyone would be classified correctly. @fig-reliability-accuracy shows what happens in this exact situation. With a reliability of .90, nearly everyone is still classified correctly. At .80, about `r per100(best_case_wrong(.80))` of every 100 people are classified incorrectly, at .70 about `r per100(best_case_wrong(.70))`, and at .50 about `r per100(best_case_wrong(.50))`. With no reliability at all, we might as well flip a coin.
+
+```{r fig-reliability-accuracy}
+#| fig-cap: "People classified incorrectly, out of 100, by the reliability of the scores. Values are calculated for a best case in which half of the people have the disorder, scores reflect only the disorder and normally distributed error, and the cutoff is halfway between the groups."
+#| fig-alt: "Line graph with reliability from 0 to 1.00 on the horizontal axis and people classified incorrectly out of 100 on the vertical axis. The curve starts at 50 when reliability is 0 and falls to 0 as reliability rises. Labeled points show 16 at a reliability of .50, 6 at .70, 2 at .80, and fewer than 1 at .90."
+#| fig-height: 4.4
+acc_line <- tibble(r = seq(0, 0.999, by = 0.001), wrong = 100 * best_case_wrong(r))
+acc_pts  <- tibble(r = c(.50, .70, .80, .90), wrong = 100 * best_case_wrong(r)) |>
+  mutate(label = if_else(wrong < 1, "fewer than 1", as.character(round(wrong))))
+
+ggplot(acc_line, aes(r, wrong)) +
+  geom_line(linewidth = 1.1, color = col_primary) +
+  geom_point(data = acc_pts, size = 3.5, color = col_accent) +
+  geom_text(data = acc_pts, aes(label = label), nudge_y = 3, hjust = 0.2, size = 4) +
+  annotate("text", x = 0.03, y = 50, label = "No reliability, a coin flip",
+           hjust = 0, size = 3.6, color = "grey25") +
+  scale_x_continuous(breaks = seq(0, 1, 0.1), limits = c(0, 1.02),
+                     labels = function(x) if_else(x == 0, "0", nz(x))) +
+  scale_y_continuous(breaks = seq(0, 50, 10), limits = c(0, 52)) +
+  labs(x = "Reliability", y = "People classified incorrectly, out of 100") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank())
+```
+
+This is an unrealistic best case. In the real world, people with the same diagnosis differ from each other, and scores pick up more than the thing we want to measure. Suppose the true scores of the two groups overlap, and their averages are 2 standard deviations apart. A screener with a reliability of .80 would then classify about `r per100(overlap_wrong(.80, 2))` of 100 people incorrectly, and a perfectly reliable one would still get `r per100(overlap_wrong(1, 2))` wrong. Unreliability costs us accuracy, but removing it does not guarantee that we are right. Prevalence matters too. The rarer the condition we're trying to identify, the more of the people we identify will be false alarms. We'll return to that idea in more detail in @sec-ppv-npv.
+
 ## How Much Reliability Is Enough? {#sec-how-much}
 
 You will often hear that reliability should be at least .70. That number is usually traced to Nunnally, who offered it in 1978 for the *early stages* of research. In the same book he asked for .80 in basic research, and for at least .90, and preferably .95, when important decisions about a person depend on the score. In the 1967 edition, his value for early research had been .50 or .60 [@lanceSourcesFourCommonly2006]. These were one author's judgments, and he revised them.
-
-<!-- VERIFY: Nunnally's values are taken from Lance et al. (2006, p. 205 and footnote 3). Neither edition of Nunnally was read directly. -->
 
 The ratings from Hunsley and Mash in the boxes above are more recent and cover more kinds of reliability, but they answer a different question. They sum up the evidence for an instrument, which helps when you are choosing between tests. They do not tell you whether one score is precise enough for one decision. An instrument with an alpha of .90 is rated excellent, and @tbl-interval-width shows that its scores still carry about 9 points of uncertainty in each direction on a scale like IQ.
 
 So use benchmarks as prompts to look more closely. The decision itself is better made with three questions, and this chapter has given you what you need to answer them.
 
-**How wide is the interval?** @tbl-interval-width shows that a reliability of .70, on a scale like IQ, leaves about 16 points of uncertainty in each direction.
+**How wide is the interval?** Interval widths are more intuitive than reliability coefficients, because they are in the same units as the score, and they may help test users make a more informed decision. They also hold up better from one group to another. In @sec-estimating-reliability, the same questionnaire had a reliability of .75 in a specialty clinic and .94 in the community, but the amount of error in a score, and so the width of the interval, was the same in both. Read the width against the scale, since 10 points means more on a T score than on an IQ score. @tbl-interval-width shows that a reliability of .70, on a scale like IQ, leaves about 16 points of uncertainty in each direction.
 
 ```{r tbl-interval-width}
 #| tbl-cap: "Points to add and subtract for a 95% interval around an observed score, by reliability. Calculated as 1.96 SEMs, with the same amount of error at every score."
@@ -620,9 +692,11 @@ tibble(
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
 ```
 
-**How often would the decision change?** @tbl-flagged-again answers this for two common cutoffs.
+**How often would the decision change?** The same error looks different once there is a cutoff. Suppose an IQ score with a reliability of .70 is used to decide who qualifies for a service, and the cutoff is 70. @tbl-interval-width shows about 16 points of uncertainty in each direction, and @tbl-flagged-again shows what that does to the decision. Of the people who score at or below the cutoff once, only `r pc(flag_again(2, .70))` would do so again. The other `r pc(1 - flag_again(2, .70))` would get a different decision, even though nothing about them has changed.
 
 **What does a wrong decision cost, and can it be undone?** A screener that sends a few extra students for a second look can tolerate more error than a score that decides who qualifies for a service. @sec-qmp-test-evaluation returns to this idea of evidence that is "good enough" for a purpose.
+
+We can use the best case in @sec-decision-consistency to set a minimum for a particular decision. Suppose half of the people we test have the disorder, and we could accept no more than 5 wrong decisions in every 100. Even in the best case, the scores would need a reliability of about `r nz(qnorm(.95)^2 / (1 + qnorm(.95)^2))`. If they fall short of that, nothing else about the test can make up for it. If they pass, we have only cleared the first hurdle, because real groups overlap. The minimum also changes with the decision and with how common the disorder is, which @sec-diagnostic-accuracy takes up. No single number works for every test or every setting.
 
 So a score with a reliability of .65 is not useless. It can help compare large groups, or serve as one source among several. It should not decide anything important about one person by itself. If a test has no reliability evidence for the way you plan to use it, do not interpret the score that way.
 
@@ -659,6 +733,9 @@ Decision accuracy
 
 Decision consistency
 : Whether a person would get the same classification if measured again.
+
+Difference score
+: The gap between two scores from the same person. It has its own reliability, which is usually lower than the reliability of either score.
 
 Generalizability theory
 : An approach that estimates several sources of error, such as raters and occasions, at the same time.
@@ -698,6 +775,10 @@ Test-retest reliability
 Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? *The Cognitive Behaviour Therapist*, *15*, e50. https://doi.org/10.1017/S1754470X22000484
 
 Briesch, A. M., Swaminathan, H., Welsh, M., & Chafouleas, S. M. (2014). Generalizability theory: A practical guide to study design, implementation, and interpretation. *Journal of School Psychology*, *52*(1), 13–35. https://doi.org/10.1016/j.jsp.2013.11.008
+
+Farmer, R. L., & Kim, S. Y. (2020). Difference score reliabilities within the RIAS-2 and WISC-V. *Psychology in the Schools*, *57*(8), 1273–1288. https://doi.org/10.1002/pits.22369
+
+Farmer, R. L., & Kim, S. Y. (2025). Unreliable differences. In G. L. Canivez (Ed.), *Assessing psychometric fitness of intelligence tests: Toward evidence-based interpretation practices*. Rowman & Littlefield.
 
 Hallgren, K. A. (2012). Computing inter-rater reliability for observational data: An overview and tutorial. *Tutorials in Quantitative Methods for Psychology*, *8*(1), 23–34. https://doi.org/10.20982/tqmp.08.1.p023
 

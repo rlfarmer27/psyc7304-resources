@@ -1,6 +1,6 @@
 # Scale Development {#sec-scale-development}
 
-This chapter is in development. Until it is posted, use the scale development slides on the [course resources page](https://rlfarmer27.github.io/psyc7304-resources/).
+The main reading for this topic is [Best Practices for Developing and Validating Scales for Health, Social, and Behavioral Research: A Primer](https://doi.org/10.3389/fpubh.2018.00149) by Boateng and colleagues (2018). It is open access, and it walks through nine steps in three phases, from defining what you want to measure to testing the reliability and validity of the finished scale. The scale development slides are on the [course resources page](https://rlfarmer27.github.io/psyc7304-resources/). More material may be added here later.
 
 ::: {.callout-tip}
 ## Weekly assignment
