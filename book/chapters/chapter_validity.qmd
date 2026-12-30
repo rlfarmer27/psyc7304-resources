@@ -82,7 +82,11 @@ For each step, ask two questions. What evidence would support it? What finding w
 
 The finding in the explanation row is a real one. Keenan and Betjemann [-@keenanComprehendingGrayOral2006] asked people to answer the comprehension questions from a widely used reading test *without* reading the passages. Most of the questions could be answered at better than chance. If you can answer a question from general knowledge, a correct answer is weak evidence that you understood the passage. @sec-beyond-true-score described a related problem, in which five tests of reading comprehension correlated only .31 to .70 with one another, and two of them depended heavily on decoding [@keenanReadingComprehensionTests2008].
 
-So where does this leave Maya? The generalization step looks strong, with a reliability of .95, although a 72 is too close to 70 to settle anything by itself. The explanation step is the one to worry about, and a more reliable version of the same test would not fix it. Before the school decides, it should find out how this test handles decoding and background knowledge, and it should look at something other than the test. A different kind of comprehension task, a measure of word reading, and a conversation with her teacher would all help more than giving the same test again.
+There are two general ways for the explanation step to fail [@messickValidityPsychologicalAssessment1995]. **Construct underrepresentation** means the test leaves out part of what it claims to measure. A comprehension test that asks only about stated facts misses whether students can draw inferences. **Construct-irrelevant variance** means something else affects the scores in a systematic way, such as decoding or what a student already knew about the topic. What counts as irrelevant depends on the construct. Decoding is an unwanted influence on Maya's score, because the service treats trouble understanding and not trouble reading the words. On a word reading test, decoding is the whole point. Neither problem has to lower the reliability coefficient, because a test can miss something, or pick up something extra, in the same way every time.
+
+Evidence that seems supportive deserves a second look too. Two comprehension tests might agree because both depend on decoding. Two questionnaires might agree because the same parent filled out both. A test might agree with a diagnosis because the clinician used the test to make it, which is called **criterion contamination**. A factor model can fit well without telling you what the factor is. For each finding, ask what else could have produced it.
+
+So where does this leave Maya? The generalization step looks strong, with a reliability of .95, although that covers only the kind of consistency the coefficient measures (@tbl-coefficients), and a 72 is too close to 70 to settle anything by itself. The explanation step is the one to worry about, and a more reliable version of the same test would not fix it. We have not seen any evidence for the decision step either, including evidence that 70 is the right place for the cutoff. Before the school decides, it should find out how this test handles decoding and background knowledge, and it should look at something other than the test. A different kind of comprehension task, a measure of word reading, and a conversation with her teacher would all help more than giving the same test again.
 
 ## A Good Interpretation Can Still Support a Bad Decision {#sec-validity-use}
 
@@ -90,9 +94,11 @@ Suppose every step up to the decision holds. The scores reflect comprehension, a
 
 The decision step is judged by its consequences. Kane asks whether the decision achieves its goals, whether it harms some groups more than others, and what it does to the larger system, such as what teachers stop teaching [-@kaneArgumentbasedApproachValidation2013, pp. 455--456]. A decision can have some bad consequences and still be worth making. It cannot be defended by showing only that the scores are accurate. Kane's example is a very accurate test for a disease that no one can treat. We would not use it for screening [-@kaneValidatingInterpretationsUses2013, p. 47].
 
+The decision also has to be better than the alternatives. If a brief screener or the teacher's judgment would lead to the same decisions, a longer test adds cost and nothing else. Petersen covers this under incremental validity and treatment utility.
+
 Intelligence testing gives us a harder example. An IQ score can be precise, and it can support a sound interpretation of how a person reasons compared with others the same age. That does not make every use of it defensible. Arguments built on test scores were once used to support compulsory sterilization (see @sec-ethics), and more accurate scores would not have made that acceptable.
 
-It works in the other direction too. If a school misuses a test, that does not prove the scores mean something other than what we thought. But a bad consequence is a reason to look again. If one group of students is turned away far more often than another, the problem may be in the decision rule, or it may be in the test. @sec-bias-fairness shows how to tell.
+It works in the other direction too. If a school misuses a test, that does not prove the scores mean something other than what we thought. But a bad consequence is a reason to look again, and to ask where the problem is. If students who need help are turned away because background knowledge raised their scores, the interpretation is wrong. If the scores are fine but the cutoff is so low that students who need help score above it, the decision is wrong. If one group of students is turned away far more often than another, the problem may be in the decision rule, or it may be in the test. @sec-bias-fairness shows how to tell.
 
 Not everyone agrees that consequences belong under the heading of validity. For Borsboom and colleagues [-@borsboomConceptValidity2004], a test is valid if the attribute exists and causes the scores, and the wisdom of using it is a separate matter (see @sec-constructs). Nobody in this debate says that consequences can be ignored. The disagreement is about what to call them. Kane's worry is a practical one. If we "validate" only the meaning of the scores, people will take that as approval for whatever they want to do with them [-@kaneValidityEvaluationClaims2016, pp. 310--311]. I think that concern is a fair one, because once scores have been called valid, the label can overshadow poor consequences. It is also consistent with Messick [-@messickValidityPsychologicalAssessment1995, p. 741], who called the older view of validity incomplete in part because it left out the social consequences of using scores.
 
@@ -100,7 +106,7 @@ Psychology is a contextual science. We cannot evaluate a score without asking wh
 
 ## The Evidence That Gets Skipped {#sec-skipped-evidence}
 
-Test manuals and articles rarely cover all five sources equally. A review of 63 recent validation studies in industrial and organizational psychology found that 12 reported evidence about response processes, and only 4 reported anything about the implications of using the scores [@bazzoliBuildingJusticeinformedValidity2026]. When a source is missing, that does not mean the evidence is bad. It means that no one has shown you that part of the bridge.
+Test manuals and articles rarely cover all five sources equally. A review of 63 recent validation studies in industrial and organizational psychology found that 12 reported evidence about response processes, and only 4 reported anything about the implications of using the scores [@bazzoliBuildingJusticeinformedValidity2026]. When a source your argument depends on is missing, that does not mean the evidence is bad. It means that no one has shown you that part of the bridge.
 
 Neither kind of evidence has to be elaborate.
 
@@ -132,7 +138,7 @@ Hunsley and Mash [-@hunsleyDevelopingCriteria2018, Box 1.2] rate five more kinds
 
 *Validity generalization* is not the generalization step in @tbl-inferences. It asks whether the evidence holds for other groups and settings. The generalization step asks whether this person would score about the same under other conditions.
 
-There is no separate rating for response processes or for harm caused by using the scores, so an instrument could be rated excellent throughout and still have the gaps described in @sec-skipped-evidence.
+There is no separate rating for response processes or for harm caused by using the scores, so an instrument could be rated excellent throughout and still have the gaps described in @sec-skipped-evidence. The *construct validity* rating needs the same caution. It sums up an instrument's whole record, and it does not tell you whether the explanation step holds for your use.
 :::
 
 ## Write Your Own {#sec-write-iua}
@@ -157,6 +163,20 @@ Then go through the steps in @tbl-inferences. For each one, ask:
 2. If so, what would have to be true, and what would sink it?
 3. Which step am I least sure about?
 
+@tbl-iua-example does this for the counseling center in the last row of @tbl-iua-versions.
+
+| Step | What has to be true | What would sink it |
+|:--------|:--------------------|:--------------------|
+| Scoring | Totals are added correctly, and skipped items are handled sensibly | Skipped items are counted as zeros |
+| Generalization | The total would be about the same a day or two later | Totals change a lot over two days when nothing has happened |
+| Extrapolation | High scorers are having more trouble with anxiety in daily life | Interviews find them no more anxious than low scorers |
+| Explanation | The total reflects anxiety | Students who are depressed but not anxious score just as high |
+| Decision | Being seen within 48 hours helps, and waiting is safe for the others | Students who scored low and waited got worse |
+
+: The counseling center's argument, with what each step assumes and what would sink it. {#tbl-iua-example .striped tbl-colwidths="[18,41,41]"}
+
+The decision step is probably the weakest one here. A manual can describe how severe a score is, but it is unlikely to say who can safely wait.
+
 The answer to the third question is where your Test Review should spend most of its time.
 
 ::: {.callout-tip}
@@ -166,6 +186,7 @@ For each case, name the step that is most in doubt, and one piece of evidence th
 
 1. A therapist gives a depression questionnaire every week and ends treatment when the total drops below 10. The manual reports a high test-retest correlation and shows that people with depression score higher than people without it.
 2. A company uses a personality questionnaire to choose managers. The publisher reports an alpha of .90 and a factor analysis that fits the theory.
+3. A researcher gives a prejudice questionnaire before and after a workshop, and reports that prejudice fell.
 :::
 
 ::: {.callout-tip}
@@ -175,6 +196,15 @@ There is no weekly assignment with this chapter. Use @sec-write-iua to write the
 :::
 
 ### Key terms
+
+Construct-irrelevant variance
+: Systematic differences in scores that come from something other than the attribute the test is meant to measure.
+
+Construct underrepresentation
+: A test's failure to cover part of the attribute it is meant to measure.
+
+Criterion contamination
+: When the score being evaluated helped determine the outcome it is compared with, such as a diagnosis.
 
 Decision inference
 : The step from an interpreted score to an action. It is judged by its consequences.
