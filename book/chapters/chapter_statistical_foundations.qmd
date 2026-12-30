@@ -193,7 +193,7 @@ ggplot() +
 
 Scores far from the mean count for much more than scores near it. The clients who attended 1 and 9 sessions are twice as far from the mean as the clients who attended 3 and 7, and their squares are four times as large. This is why one or two extreme scores can have a big effect on a variance.
 
-A variance is also hard to picture, because it is in squared units. No one attends 8 squared sessions. The **standard deviation** is the square root of the variance, which puts it back in the units we started with. In the figure, it is the side of the average square: √8, or 2.83 sessions. A standard deviation tells you roughly how far people tend to be from the mean. It is the unit that z-scores count in (@sec-scores).
+A variance is also hard to picture, because it is in squared units. No one attends 8 squared sessions. The **standard deviation** is the square root of the variance, which puts it back in the units we started with. In the figure, it is the side of the average square, which is √8, or 2.83 sessions. A standard deviation tells you roughly how far people tend to be from the mean. It is the unit that z-scores count in (@sec-scores).
 
 ::: {.callout-note .more-to-know icon=false}
 ## Why does my software say 10?
@@ -291,7 +291,7 @@ Correlation describes *linear* association. If people perform best at moderate l
 
 Most of the scores you will interpret are totals. When two people have different totals on an anxiety screener, we want to say that they differ in anxiety, and not just that they answered some questions differently. Looking at where the variance of the total comes from is a first step toward deciding whether we can.
 
-Totals differ from person to person for two reasons: each item varies on its own, and the items vary together. We can separate the two, because the variance of a sum is the two variances plus twice the covariance:
+Totals differ from person to person because each item varies on its own and because the items vary together. We can separate the two, because the variance of a sum is the two variances plus twice the covariance:
 
 $$\text{var}(X + Y) = \text{var}(X) + \text{var}(Y) + 2\,\text{cov}(X, Y)$$
 
@@ -392,7 +392,7 @@ avg_item_r <- function(data) {
 
 Combining groups can push a correlation the other way. In the screener, the average correlation among the six items is `r sprintf("%.2f", avg_item_r(screener))` for everyone together, but `r sprintf("%.2f", avg_item_r(filter(screener, setting == "community")))` in the community group and `r sprintf("%.2f", avg_item_r(filter(screener, setting == "clinic")))` in the clinic group. People from the clinic tend to score higher on every item, so part of the overall correlation reflects the difference between the groups. When a sample mixes groups, as many clinical studies do, check the correlation within each group too.
 
-Correlation answers one question: how closely do two sets of scores follow a straight line? It does not tell you whether raters agree, how often a decision based on a score is right (@sec-diagnostic-accuracy), or whether a score predicts the same outcome for different groups (@sec-bias-fairness).
+Correlation tells you how closely two sets of scores follow a straight line. It does not tell you whether raters agree, how often a decision based on a score is right (@sec-diagnostic-accuracy), or whether a score predicts the same outcome for different groups (@sec-bias-fairness).
 
 ## Reading a Correlation Matrix
 
@@ -660,7 +660,7 @@ bind_rows(
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
 ```
 
-The software gives no warning in either case. In practice the "file" may be one client's test protocol, and the same advice applies: check the scoring before you interpret the score.
+The software gives no warning in either case. In practice the "file" may be one client's test protocol, and the same advice applies. Check the scoring before you interpret the score.
 
 ### Will it still make sense in two years?
 

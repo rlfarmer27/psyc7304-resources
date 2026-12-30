@@ -1,6 +1,6 @@
 # Software Guide {#sec-software-guide}
 
-The weekly assignments ask what results mean. They do not ask for output or code, and you may run the analyses in any program that can do them. R is strongly encouraged: it is free, it can run everything in this course, and the code is written for you below.
+The weekly assignments ask what results mean. They do not ask for output or code, and you may run the analyses in any program that can do them. R is strongly encouraged because it is free, it can run everything in this course, and the code is written for you below.
 
 ## Choosing a Program {#sec-choosing-software}
 
@@ -35,19 +35,17 @@ R, jamovi, JASP, and FACTOR are free. The first three are also open source, whic
 
 **R** is code-based, and it is the default tool in this course. I encourage you to try it, but you do not need to use R or learn to code to be successful here. @sec-what-is-r says more about it.
 
-**jamovi** will look familiar if you have used SPSS. It is a statistical spreadsheet with drop-down menus: you enter or open your data and choose the analyses you want. It runs on R behind the scenes and can show you the R code for each analysis, so it is also a good first step if you think you might learn R later. Free modules add more analyses. You can download it at [jamovi.org](https://www.jamovi.org/), and the textbook [Learning Statistics with jamovi](https://www.learnstatswithjamovi.com/) is free too.
+**jamovi** will look familiar if you have used SPSS. It is a statistical spreadsheet with drop-down menus. You enter or open your data and choose the analyses you want. It runs on R behind the scenes and can show you the R code for each analysis, so it is also a good first step if you think you might learn R later. Free modules add more analyses. You can download it at [jamovi.org](https://www.jamovi.org/), and the textbook [Learning Statistics with jamovi](https://www.learnstatswithjamovi.com/) is free too.
 
 **JASP** is cut from the same cloth. It is free, works from menus, and covers most of the same ground. It also offers Bayesian versions of many common analyses, and it can run a few of our assignments, such as the intraclass correlation and measurement invariance, without an add-on module. You can download it at [jasp-stats.org](https://jasp-stats.org/).
 
-**FACTOR** was developed at Rovira i Virgili University to do one thing well: exploratory factor analysis (EFA). It brings together advanced options that are hard to find in any other single program. If your goal is to publish an EFA of a new measure, I strongly recommend learning it. See the [description](https://psico.fcep.urv.cat/utilitats/factor/Description.html) and the [download page](https://psico.fcep.urv.cat/utilitats/factor/Download.html).
+**FACTOR** was developed at Rovira i Virgili University to do one thing well, which is exploratory factor analysis (EFA). It brings together advanced options that are hard to find in any other single program. If your goal is to publish an EFA of a new measure, I strongly recommend learning it. See the [description](https://psico.fcep.urv.cat/utilitats/factor/Description.html) and the [download page](https://psico.fcep.urv.cat/utilitats/factor/Download.html).
 
 **SPSS** is allowed, but I do not recommend it for this course. It is widely used and well trusted, including in our department. It is not well suited to psychometric work, though. Some analyses take finicky syntax, and confirmatory factor analysis requires Amos, a separate program. It is also expensive, so researchers without a license cannot rerun your analysis.
 
 **Mplus** is an excellent program for latent variable models, but it is expensive too. There is a student price and a free demo. The demo allows only six dependent variables, which is too few for the 15-item measure in Weeklies 5 to 7.
 
 SAS, Python, MATLAB, MedCalc, and other programs can also run many of these analyses. You are welcome to use them, but I do not know them well enough to help if you get stuck.
-
-Whichever program you choose, three habits prevent most problems:
 
 Regardless of the software you choose, three habits prevent most problems:
 
@@ -74,13 +72,13 @@ So open-source software makes good habits easier, but it does not replace them. 
 
 ## What Is R? {#sec-what-is-r}
 
-You will hear four names this semester: R, R packages, RStudio or Positron, and Quarto. They work together, but they do different jobs.
+The four names you will hear this semester are R, R packages, RStudio or Positron, and Quarto. They work together, but they do different jobs.
 
 **R** is a free, open-source programming language developed for statistical analysis and data visualization. The version you download comes with a set of statistical and graphing tools that are powerful on their own. If you want to know more, see [What is R?](https://www.r-project.org/about.html) on the R Project website. You can download R from the [Comprehensive R Archive Network](https://cran.r-project.org/), or CRAN.
 
 **Packages** are extensions that other people have written and shared. Each one adds tools for a particular job. In this course, for example, we use *psych* for reliability and factor analysis, *lavaan* for confirmatory factor analysis, and the *tidyverse* for organizing and graphing data. You install a package once on a computer. After that, you load it with `library()` each time you start a new R session.
 
-**RStudio** and **Positron** are programs for working in R. R does the calculations, and the editor gives you one place to write code, look at your data and graphs, and keep track of your files. You need only one of them, and both have free versions: [RStudio](https://docs.posit.co/ide/user/download.html) or [Positron](https://positron.posit.co/download.html). Both come from the same company. RStudio has been around longer, so most tutorials use it. Install R first, because neither one does the statistics by itself.
+**RStudio** and **Positron** are programs for working in R. R does the calculations, and the editor gives you one place to write code, look at your data and graphs, and keep track of your files. You need only one of them, either [RStudio](https://docs.posit.co/ide/user/download.html) or [Positron](https://positron.posit.co/download.html), and both have free versions. Both come from the same company. RStudio has been around longer, so most tutorials use it. Install R first, because neither one does the statistics by itself.
 
 **Quarto** lets you keep your writing, your R code, and your results in one file, and then turns that file into a finished document. You can work in plain text or in a visual editor that looks more like a word processor. It can produce reports, formatted journal articles, slides, websites, and books. This resource was made with it. You do not need it for the weekly assignments, but it is a good way to keep your work organized, and the basic syntax is easy to learn. You can get started with [Markdown Basics](https://quarto.org/docs/authoring/markdown-basics.html) on the Quarto site..
 

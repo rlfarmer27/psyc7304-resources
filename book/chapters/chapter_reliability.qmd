@@ -49,7 +49,7 @@ We never observe true scores, so we have to estimate this share. One way is to m
 
 The assumptions these different approaches make are critical. If everyone scores exactly 10 points higher the second time, the correlation between the two testings is 1.00, although no one got the same score twice. The testings were not parallel, and the correlation cannot tell you that, because it ignores a shift that is the same for everyone. Compare the means as well, and plot the scores. Side-by-side box plots or overlapping distributions (such as a ridgeline chart) will show whether the whole group moved. A scatterplot of the first scores against the second, with a diagonal line for equal scores, will also show whether individuals kept their places.
 
-Reliability also depends on how much people differ. Suppose a questionnaire has an error variance of 25 in two settings. In a specialty clinic, where everyone has serious symptoms, the total variance is 100, so reliability is `r nz(1 - 25/100)`. In a mixed community sample the total variance is 400, so reliability is `r nz(1 - 25/400)`. The scores contain the same amount of error in both places. The coefficient differs because it compares that error with the differences among people. "The test is reliable" therefore leaves out what you need to know: for which scores, in which group. This is why it's critical for us to understand how a test (and really, the score you obtain from the test) will be used.
+Reliability also depends on how much people differ. Suppose a questionnaire has an error variance of 25 in two settings. In a specialty clinic, where everyone has serious symptoms, the total variance is 100, so reliability is `r nz(1 - 25/100)`. In a mixed community sample the total variance is 400, so reliability is `r nz(1 - 25/400)`. The scores contain the same amount of error in both places. The coefficient differs because it compares that error with the differences among people. "The test is reliable" therefore does not tell you for which scores or in which group. This is why it's critical for us to understand how a test (and really, the score you obtain from the test) will be used.
 
 ## One Kind of Score, Three Coefficients {#sec-which-coefficient}
 
@@ -57,7 +57,7 @@ Consider supervisors' ratings of job performance. When we look at how well the i
 
 <!-- Source: Salgado et al. (2016), reporting Viswesvaran, Ones, and Schmidt (1996), which was not read directly. -->
 
-None of the three is the "real" reliability. Each answers a different version of the same question: consistent across *what*? @tbl-coefficients lists the usual answers.
+None of the three is the "real" reliability. Each answers a different version of the question, "Consistent across *what*?" @tbl-coefficients lists the usual answers.
 
 | Scores should be consistent across | What you do | What counts as error | Usual coefficient |
 |:-----------------|:-----------------|:-----------------|:-----------------|
@@ -75,7 +75,7 @@ Start with how the score will be used, and work back to the coefficient. A score
 
 ### Coefficient alpha
 
-Most of our measures add several items together, and most people complete a test or scale only once. The most commonly reported coefficient therefore asks about items: how consistent would total scores be if we swapped these items for others like them? This is often called **internal consistency**, and the usual estimate is **coefficient alpha**.
+Most of our measures add several items together, and most people complete a test or scale only once. The most commonly reported coefficient therefore asks how consistent total scores would be if we swapped these items for others like them. This is often called **internal consistency**, and the usual estimate is **coefficient alpha**.
 
 You have already seen the idea behind it. @sec-variance-of-total split the variance of a total into two parts, the items' own variances and the covariances among them. Alpha takes the share that comes from the covariances and adjusts it for the number of items, $k$:
 
@@ -186,7 +186,7 @@ Alpha and omega come from one sitting. If a student slept badly the night before
 
 ### How long to wait
 
-There is no standard interval. Choose one short enough that the attribute should not have changed and long enough that people will not simply remember their answers, and report the interval you chose. For a questionnaire about depression in the past week, that might be a few days. If an applicant's conscientiousness score will stay on file for a year, you need to know how well it holds up over a year. You also need a shorter retest, because a low value over a year has two possible explanations: people changed, or the scores contain a lot of error.
+There is no standard interval. Choose one short enough that the attribute should not have changed and long enough that people will not simply remember their answers, and report the interval you chose. For a questionnaire about depression in the past week, that might be a few days. If an applicant's conscientiousness score will stay on file for a year, you need to know how well it holds up over a year. You also need a shorter retest, because a low value over a year could mean that people changed or that the scores contain a lot of error.
 
 Two testings cannot separate those explanations. A short interval helps, because little should have changed. A low correlation after two weeks counts against a measure of something that should be stable. A high correlation after two weeks and a low one after a year suggests that people could have changed.
 
@@ -253,7 +253,7 @@ Choose absolute agreement when the score itself matters, such as when it will be
 
 The second choice is whether you want the reliability of *one rater* or of an *average* of several. Averaging helps, for the same reason that adding items does. If one supervisor's ratings have a reliability of .52, the average of two should have a reliability of about `r nz(spearman_brown(.52, 2))`, and the average of four about `r nz(spearman_brown(.52, 4))`. Report the version that matches the scores you will use. If two people score 20% of the files as a check and one person scores the rest, the scores in use are single ratings, so the single-rater ICC is the right one.
 
-Your program may also ask whether the model is one-way or two-way, and whether raters are random or fixed. Use two-way when the same raters judged everyone, and one-way when different people had different raters. The choice between random and fixed raters does not change the number. It changes the claim: random raters stand in for others like them, and fixed raters are the only ones you want to draw conclusions about [@kooGuidelineSelectingReporting2016].
+Your program may also ask whether the model is one-way or two-way, and whether raters are random or fixed. Use two-way when the same raters judged everyone, and one-way when different people had different raters. The choice between random and fixed raters does not change the number. It changes the claim. Random raters stand in for others like them, and fixed raters are the only ones you want to draw conclusions about [@kooGuidelineSelectingReporting2016].
 
 ### When the ratings are categories {#sec-kappa}
 
@@ -309,7 +309,7 @@ Labels differ from one source to the next. Koo and Li [-@kooGuidelineSelectingRe
 
 ## When Scores Depend on More Than One Thing {#sec-g-theory}
 
-Those kappas raise a question: how much of the disagreement came from the clinicians, and how much from the day? The coefficients we've discussed cannot answer it. The second interview had a different clinician *and* took place on a different day, so the two sources of error are mixed together in one number. **Generalizability theory**, or G theory, estimates several sources of error at the same time and provides us with a path forward. To pull the sources apart, you need a study in which each one varies separately, such as several raters who all score the same people on several occasions.
+Those kappas raise a question about how much of the disagreement came from the clinicians, and how much from the day. The coefficients we've discussed cannot answer this question. The second interview had a different clinician *and* took place on a different day, so the two sources of error are mixed together in one number. **Generalizability theory**, or G theory, estimates several sources of error at the same time and provides us with a path forward. To pull the sources apart, you need a study in which each one varies separately, such as several raters who all score the same people on several occasions.
 
 Hill et al. [-@hillWhenRaterReliability2012] did this with teachers. Nine raters each scored the same three mathematics lessons from each of eight teachers. One of the scores was for the richness of the mathematics. Scores differed from one rating to the next, and @tbl-g-sources shows where those differences came from.
 
@@ -348,7 +348,7 @@ Knowing the kind of error tells you how to reduce it. Averaging over more lesson
 
 : Three ways to rate each teacher. {#tbl-g-designs .striped tbl-colwidths="[40,20,20,20]"}
 
-The last row is the same idea of reliability we have used all along: the variance we want, divided by that variance plus error. For four raters and five lessons, that is 42.5 ÷ (42.5 + 2.10 + 1.95 + 1.65) = `r nz(g_rel(4, 5))`.
+The last row is the same idea of reliability we have used all along. It is the variance we want, divided by that variance plus error. For four raters and five lessons, that is 42.5 ÷ (42.5 + 2.10 + 1.95 + 1.65) = `r nz(g_rel(4, 5))`.
 
 Look at the teacher-by-rater row. With one rater, that error stays at 7.80 no matter how many lessons the rater watches. If she is hard on one teacher, she is hard on that teacher in all twenty lessons. Only another rater can balance her out, which is why four raters do better with the same twenty ratings. @fig-d-study shows the same calculation for other designs.
 
@@ -407,7 +407,7 @@ Nothing so far has assumed anything about the shape of the errors. The usual int
 
 CTT does not require it. In CTT, errors average zero and are uncorrelated with true scores, and they could have any shape that fits those rules. We add the assumption of a normal curve because it makes calculation easier.
 
-It is often a reasonable assumption. The error in one score is usually the sum of many small, unrelated influences: a lucky guess here, a misread question there, a noise in the hall. Some push the score up and others push it down. When many small influences add together, the total tends to follow a normal curve.
+It is often a reasonable assumption. The error in one score is usually the sum of many small, unrelated influences, such as a lucky guess here, a misread question there, or a noise in the hall. Some push the score up and others push it down. When many small influences add together, the total tends to follow a normal curve.
 
 It is less reasonable when a test has only a few items, or when a score is near the lowest or highest possible. Someone who scores close to zero on a symptom checklist has little room to score lower, so the errors cannot be symmetrical.
 :::
@@ -517,7 +517,7 @@ $$SE_{diff} = SEM\sqrt{2}$$
 
 Suppose the questionnaire has a standard deviation of 5 and a one-month test-retest reliability of .80. The SEM is 5 × √.20, or 2.24, and the standard error of a difference is 3.16. The usual rule calls a change **reliable** if it is at least 1.96 times that value, in either direction. Here that takes about 6.2 points, and the client moved 3.
 
-So the evidence does not show that she changed. It also does not show that she stayed the same, because a modest improvement measured with a noisy instrument would look like this too. The right word is *indeterminate* [@blampiedReliableChangeReliable2022]. The useful response is to collect more information: another administration, another source, or a questionnaire with less error.
+So the evidence does not show that she changed. It also does not show that she stayed the same, because a modest improvement measured with a noisy instrument would look like this too. The right word is *indeterminate* [@blampiedReliableChangeReliable2022]. The useful response is to collect more information, such as another administration, another source, or a questionnaire with less error.
 
 Passing the rule answers one question only, which is whether the score moved by more than error would ordinarily explain. It does not say that the change matters in the client's life, or that treatment caused it. People often start treatment when their symptoms are at their worst, and extreme scores tend to be followed by less extreme ones whether or not anything was done.
 
@@ -555,7 +555,7 @@ $$\hat{r}_{\text{true}} = \frac{r_{\text{observed}}}{\sqrt{r_{XX'} \, r_{YY'}}}$
 
 Whether to use this **correction for attenuation** depends on your question. If you want to know how strongly two sets of true scores are related, or whether two studies disagree only because one used a less reliable measure, it helps. If you want to know how well a score will predict something for the applicant in front of you, it gives the wrong answer, because you will be deciding with the score you have, error included. A meta-analysis of intelligence and school grades found an average correlation of .44, which became .54 after correction for error in the intelligence tests and for restricted range [@rothIntelligenceSchoolGrades2015]. Rather than reporting only the attenuation-corrected correlation, it is better to report both and to make clear what was being adjusted by the calculation [@aeraStandardsEducationalPsychological2014, Standard 1.21].
 
-The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble: a small sample, a reliability estimate that is too low, or errors that were related after all.
+The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble, such as a small sample, a reliability estimate that is too low, or errors that were related after all.
 
 Unreliability also affects decisions about individuals. @sec-decision-consistency shows how often the same person would get a different decision on a second testing.
 
@@ -592,7 +592,7 @@ With a correlation of .80 between testings, a value often treated as good, only 
 
 Overall agreement hides this. At the lower cutoff, the two testings agree about `r pc(overall_agree(2, .80))` of all people, but only because most people are nowhere near the cutoff. For those who are close to it, a single score is weak evidence, and that is a reason to combine it with other information.
 
-This is a question of **decision consistency**: would the same person get the same decision again? **Decision accuracy** asks whether the decision was right. A screener that asks the wrong questions can refer the same wrong students every time.
+This is a question of **decision consistency**, or whether the same person would get the same decision again. **Decision accuracy** asks whether the decision was right. A screener that asks the wrong questions can refer the same wrong students every time.
 
 ## How Much Reliability Is Enough? {#sec-how-much}
 

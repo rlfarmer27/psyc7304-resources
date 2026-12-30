@@ -17,7 +17,7 @@ total <- rowSums(items)
 
 ## Why This Matters
 
-A psychological test produces a number. That number is supposed to mean something: a level of ability, a degree of symptom severity, a likelihood of success. The validity framework covered in @sec-validity is about whether that meaning holds up under scrutiny. This chapter is about a specific and consequential question within that framework: does the number mean the same thing for everyone who takes the test?
+A psychological test produces a number. That number is supposed to mean something, such as a level of ability, a degree of symptom severity, or a likelihood of success. The validity framework covered in @sec-validity is about whether that meaning holds up under scrutiny. This chapter is about a specific and consequential question within that framework, which is whether the number means the same thing for everyone who takes the test.
 
 The answer is not always yes, and the consequences of getting it wrong are not abstract.
 
@@ -29,7 +29,7 @@ A school psychologist administers a standardized assessment to determine whether
 
 A clinical psychologist uses a depression screening instrument to determine whether a patient should be referred for further evaluation. The patient is a first-generation immigrant from Southeast Asia. The instrument was developed and validated on a North American majority-culture sample. The patient's score falls below the referral threshold. He is not referred. His depression goes undetected and untreated for another year.
 
-In each case, a score-based decision affected a person's life. In each case, the decision rested on an assumption that was never verified: that the test measures the same construct, in the same way, with the same accuracy, for this person as for the people on whom the test was developed.
+In each case, a score-based decision affected a person's life. In each case, the decision rested on an unverified assumption that the test measures the same construct, in the same way, with the same accuracy, for this person as for the people on whom the test was developed.
 
 This chapter is about how to evaluate that assumption, what happens when it fails, and what the evidence base for a fair assessment actually requires.
 
@@ -53,7 +53,7 @@ This is the most important distinction in the chapter, and students who understa
 
 **Impact** refers to observed group differences in scores that reflect genuine differences in the measured construct. If two groups differ on a measure of reading comprehension because they differ in reading comprehension, that is impact. The test is doing its job.
 
-**Bias** refers to observed group differences that are at least partly attributable to construct-irrelevant factors: features of the test or the testing situation that systematically affect one group more than another, independently of their standing on the construct.
+**Bias** refers to observed group differences that are at least partly attributable to construct-irrelevant factors, meaning features of the test or the testing situation that systematically affect one group more than another, independently of their standing on the construct.
 
 The same observed score difference can reflect impact, bias, or some combination of both. A test score gap between two groups is not, by itself, evidence of bias. Nor is the absence of a gap evidence of fairness. Determining which is present requires evidence beyond the score distribution, and that evidence is the subject of the rest of this chapter. See @fig-bias-impact.
 
@@ -143,17 +143,17 @@ The most widely used statistical approach to detecting item-level bias is differ
 An item shows **differential item functioning** when examinees from different groups who have the same standing on the construct being measured do not have the same probability of answering the item correctly (or endorsing it, for Likert-type items).
 :::
 
-The key phrase is *same standing on the construct*. DIF analysis is a conditional comparison: it asks about group differences in item performance *within* ability levels, not across them. Without that conditioning, you are measuring raw group differences in item performance, which may simply reflect real differences in ability (impact) rather than item malfunction.
+The key phrase is *same standing on the construct*. DIF analysis is a conditional comparison. It asks about group differences in item performance *within* ability levels, not across them. Without that conditioning, you are measuring raw group differences in item performance, which may simply reflect real differences in ability (impact) rather than item malfunction.
 
 This conditionality is what distinguishes DIF from simple item difficulty comparisons. An item that is hard for everyone is not a biased item. An item that is harder for one group *even among examinees who are equally able overall* is a candidate for DIF.
 
 ### The Reference/Focal Group Structure
 
-DIF analyses are always comparative. You need two groups: a **reference group** (typically the majority group or the group for whom the test was originally developed) and a **focal group** (the group whose item performance is being evaluated relative to the reference group).
+DIF analyses are always comparative. You need two groups, a **reference group** (typically the majority group or the group for whom the test was originally developed) and a **focal group** (the group whose item performance is being evaluated relative to the reference group).
 
 The choice of reference group is substantive, not statistical. It reflects a judgment about what the comparison is for. When multiple focal groups are of interest (e.g., by sex, race/ethnicity, and language background), each comparison is run separately against the same reference group. Results are not combined.
 
-One point worth stating explicitly: DIF in either direction is a concern. An item that statistically advantages the focal group is not automatically acceptable. It may still contain construct-irrelevant content that happens to benefit that group, and it warrants the same expert review as an item that disadvantages them.
+DIF in either direction is a concern. An item that statistically advantages the focal group is not automatically acceptable. It may still contain construct-irrelevant content that happens to benefit that group, and it warrants the same expert review as an item that disadvantages them.
 
 ### DIF Is Neither Necessary Nor Sufficient for Bias
 
@@ -209,13 +209,13 @@ coord_cartesian(clip = "off")
 
 ## Classical DIF Methods
 
-Two classical (non-IRT) methods dominate applied DIF analysis: the Mantel–Haenszel procedure and logistic regression. Both condition on total test score as a proxy for ability. Both are available in R through the `difR` package [@magisGeneralFrameworkPackage2010].
+Two classical (non-IRT) methods dominate applied DIF analysis, the Mantel–Haenszel procedure and logistic regression. Both condition on total test score as a proxy for ability. Both are available in R through the `difR` package [@magisGeneralFrameworkPackage2010].
 
 ### The Mantel–Haenszel Procedure
 
 The Mantel–Haenszel (MH) procedure [@hollandthayer1986] was developed at Educational Testing Service and became the dominant method for large-scale DIF detection. Its prevalence in applied testing reflects historical adoption and practical interpretability more than statistical superiority, a point we return to below.
 
-**Logic.** MH stratifies examinees by their total test score. Within each score stratum, it constructs a 2×2 table: group membership (reference vs. focal) × item response (correct vs. incorrect). It then combines these stratum-specific tables into a summary statistic that tests whether the odds of correct response differ by group after conditioning on ability.
+**Logic.** MH stratifies examinees by their total test score. Within each score stratum, it constructs a 2×2 table of group membership (reference vs. focal) × item response (correct vs. incorrect). It then combines these stratum-specific tables into a summary statistic that tests whether the odds of correct response differ by group after conditioning on ability.
 
 Within a single stratum, the comparison looks like @tbl-mh-stratum:
 
@@ -280,7 +280,7 @@ Three statistics matter in @tbl-mh-results:
 -   **MH Δ (delta)** is the effect size. A negative delta means the item favors the reference group; a positive delta means it favors the focal group. The magnitude determines the ETS classification regardless of direction.
 -   **ETS classification** (A, B, or C) provides a practical severity rating. Class A indicates negligible DIF with no action required. Class B indicates moderate DIF warranting expert review. Class C indicates large DIF; the item should not be retained without substantive review.
 
-The thresholds are: \|Δ\| must be ≥ 1.0 *and* the result must be statistically significant to leave Class A. \|Δ\| ≥ 1.5 *and* statistical significance places an item in Class C.
+To leave Class A, \|Δ\| must be ≥ 1.0 *and* the result must be statistically significant. \|Δ\| ≥ 1.5 *and* statistical significance places an item in Class C.
 
 **What MH cannot do.** MH detects uniform DIF only. It cannot detect non-uniform DIF, meaning patterns where the group difference changes across ability levels. It also assumes the total score is a clean proxy for ability, which becomes problematic if biased items are included in the total score (the purification problem, discussed below).
 
@@ -384,7 +384,7 @@ kable(lr_show,
   row_spec(which(lr_show$Type == "Non-uniform"), background = "#FFF2CC")
 ```
 
-The results for Item 12 are instructive. MH placed it in Class A (Δ = `r sprintf("%.2f", delta[12])`, *p* = `r fmt_p(mh_result$p.value[12])`), and a review based on MH alone would stop there. The interaction term in the logistic regression is significant (*p* = `r fmt_p(lr_all$Interaction[12])`): the difference between the groups changes across ability levels. MH averaged over a pattern that runs in opposite directions, and the two directions canceled out. The *p* value is close to .05, so the finding should be checked in another sample before anyone acts on it.
+The results for Item 12 are instructive. MH placed it in Class A (Δ = `r sprintf("%.2f", delta[12])`, *p* = `r fmt_p(mh_result$p.value[12])`), and a review based on MH alone would stop there. The interaction term in the logistic regression is significant (*p* = `r fmt_p(lr_all$Interaction[12])`), which means the difference between the groups changes across ability levels. MH averaged over a pattern that runs in opposite directions, and the two directions canceled out. The *p* value is close to .05, so the finding should be checked in another sample before anyone acts on it.
 
 Item 7 shows a different kind of disagreement. Logistic regression flags uniform DIF (*p* = `r fmt_p(lr_all$Uniform[7])`), and MH does not (*p* = `r fmt_p(mh_result$p.value[7])`). The two methods ask nearly the same question in slightly different ways, and a result near the cutoff can fall on either side. Neither statistic settles the matter. Both items should go to expert review.
 
@@ -392,7 +392,7 @@ Item 7 shows a different kind of disagreement. Logistic regression flags uniform
 
 #### Running Logistic Regression DIF in R
 
-The `difLogistic()` function in `difR` runs the full logistic regression DIF procedure. The setup is identical to `difMH()`: item response matrix, group vector, and matching variable.
+The `difLogistic()` function in `difR` runs the full logistic regression DIF procedure. The setup is identical to `difMH()`, with an item response matrix, a group vector, and a matching variable.
 
 ```{r lr-code, eval=FALSE, echo=TRUE}
 # Run logistic regression DIF
@@ -414,13 +414,13 @@ The `type = "both"` argument tests for both uniform and non-uniform DIF simultan
 
 The `criterion = "LRT"` argument uses the likelihood ratio test to compare nested models. The alternative is `"Wald"`, which uses Wald chi-square tests. LRT is generally preferred.
 
-As with `difMH()`, setting `purify = TRUE` runs the iterative purification procedure. Output includes the likelihood ratio statistic, degrees of freedom, p-value, and R² change for each item. Items flagged by `difLogistic()` but not by `difMH()` are candidates for non-uniform DIF: the interaction term is doing work that MH cannot do.
+As with `difMH()`, setting `purify = TRUE` runs the iterative purification procedure. Output includes the likelihood ratio statistic, degrees of freedom, p-value, and R² change for each item. Items flagged by `difLogistic()` but not by `difMH()` are candidates for non-uniform DIF, because the interaction term is doing work that MH cannot do.
 
 ### The Purification Problem
 
-Both MH and logistic regression use the total test score as the matching variable, the proxy for ability that conditioning is done on. This creates a circularity: if some items are biased against the focal group, those students earn lower total scores, which means they get matched against lower-ability reference group members in the strata. True DIF on some items may be masked; spurious DIF may appear on others.
+Both MH and logistic regression use the total test score as the matching variable, the proxy for ability that conditioning is done on. This creates a circularity. If some items are biased against the focal group, those students earn lower total scores, which means they get matched against lower-ability reference group members in the strata. True DIF on some items may be masked; spurious DIF may appear on others.
 
-The standard solution is **purification**: an iterative procedure in which flagged items are removed from the matching variable and the analysis is re-run on the remaining items. This continues until the set of flagged items stabilizes. Purification is implemented in `difR` via the `purify = TRUE` argument.
+The standard solution is **purification**, an iterative procedure in which flagged items are removed from the matching variable and the analysis is re-run on the remaining items. This continues until the set of flagged items stabilizes. Purification is implemented in `difR` via the `purify = TRUE` argument.
 
 In practice, purification is conceptually important but practically modest in most well-constructed tests. It is nonetheless worth conducting as a sensitivity check, particularly when a large proportion of items are flagged.
 
@@ -435,7 +435,7 @@ An item can be flagged because:
 -   It uses vocabulary or cultural context that is more familiar to the reference group. This may be bias, and requires expert evaluation of whether that familiarity is construct-relevant.
 -   The matching variable is contaminated by other biased items. This is a methodological artifact that purification can address.
 
-Resolving the ambiguity requires substantive expert review: people with knowledge of the construct, the groups involved, and the cultural and linguistic context of the items. The statistics open the conversation. Expert judgment closes it.
+Resolving the ambiguity requires substantive expert review by people with knowledge of the construct, the groups involved, and the cultural and linguistic context of the items. The statistics open the conversation. Expert judgment closes it.
 
 **Item 7.** *"Which word best completes the sentence: 'The scientist's findings were met with widespread \_\_\_\_\_ from the academic community.'"* Suppose this item flags as Class C uniform DIF favoring the reference group (majority English speakers). Does that mean it is biased?
 
@@ -447,7 +447,7 @@ But if the same item appears on a test of scientific reasoning, where vocabulary
 
 ## Measurement Invariance
 
-DIF analysis operates at the item level. Measurement invariance operates at the factor level. Both address the same fundamental question: do scores mean the same thing across groups? They differ only in the level of the measurement model at which they operate.
+DIF analysis operates at the item level. Measurement invariance operates at the factor level. Both ask whether scores mean the same thing across groups. They differ only in the level of the measurement model at which they operate.
 
 ### A Brief Recap
 
@@ -465,7 +465,7 @@ When scalar invariance holds, group mean differences in observed scores can be i
 
 ### Invariance and DIF Are Two Levels of the Same Question
 
-The conceptual link between DIF and measurement invariance is direct. DIF at the item level and non-invariance at the factor level are manifestations of the same underlying problem: the measurement model does not hold equally across groups.
+The conceptual link between DIF and measurement invariance is direct. DIF at the item level and non-invariance at the factor level are manifestations of the same underlying problem, which is that the measurement model does not hold equally across groups.
 
 Non-invariant intercepts at the CFA level correspond to uniform DIF at the item level. Items with different intercepts across groups are items that are systematically easier or harder for one group after accounting for the latent factor, which is exactly what MH and logistic regression detect. Non-invariant loadings correspond to a form of non-uniform DIF in which the sensitivity of the item to the construct differs by group.
 
@@ -477,7 +477,7 @@ Full scalar invariance is frequently not achieved in practice, particularly acro
 
 With partial invariance, latent mean comparisons are possible if at least two items per factor show invariant intercepts (to anchor the scale). The non-invariant items are freed across groups in the model, and their contribution to the comparison is explicitly accounted for. This is a more defensible position than either assuming full invariance when it does not hold or abandoning cross-group comparisons entirely.
 
-The practical implication: a finding of partial scalar invariance should prompt the same substantive review process as a DIF flag. Which items are non-invariant? What do they have in common? Is there a substantive explanation (cultural specificity, linguistic complexity, content familiarity) that suggests construct-irrelevant variance?
+In practice, a finding of partial scalar invariance should prompt the same substantive review process as a DIF flag. Which items are non-invariant? What do they have in common? Is there a substantive explanation (cultural specificity, linguistic complexity, content familiarity) that suggests construct-irrelevant variance?
 
 ### Running an Invariance Test in R
 
@@ -508,13 +508,13 @@ lavTestLRT(fit_config, fit_metric, fit_scalar)
 
 A significant chi-square difference test between the metric and scalar models indicates that at least one intercept is non-invariant. Modification indices identify which items are responsible. The `lavTestScore()` function provides item-level detail on where the model is misspecified.
 
-Fit index changes alongside chi-square tests provide additional guidance: a ΔCFI of less than −0.010 and ΔRMSEA of less than 0.015 suggest acceptable invariance even when the chi-square difference is significant, particularly in large samples where the test is sensitive to trivial misfit [@cheungTestingFactorialInvariance1999].
+Fit index changes alongside chi-square tests provide additional guidance. Invariance is usually considered acceptable when adding the equality constraints lowers CFI by no more than .01 [@cheungEvaluatingGoodnessFit2002] and raises RMSEA by less than .015 [@chenSensitivityGoodnessFit2007]. This can be true even when the chi-square difference is significant, particularly in large samples where the test is sensitive to trivial misfit.
 
 ------------------------------------------------------------------------
 
 ## Predictive Bias
 
-Item-level DIF and measurement invariance address whether the test measures the construct equivalently across groups. Predictive bias addresses a different question: whether the test predicts outcomes with equal accuracy across groups.
+Item-level DIF and measurement invariance address whether the test measures the construct equivalently across groups. Predictive bias addresses the different question of whether the test predicts outcomes with equal accuracy across groups.
 
 ::: callout-note
 **Predictive bias** occurs when a test systematically over- or under-predicts a criterion outcome for members of one group, relative to what would be predicted on the basis of ability alone.
@@ -571,7 +571,7 @@ In @fig-pred-bias, group B students earn lower average test scores, about `r mea
 
 Because the admissions office relies on a single prediction equation for all applicants, a Group B student with a score of 55 receives a predicted GPA that is too low. In reality, students from Group B who score 55 tend to perform better than the model suggests.
 
-The consequence is straightforward: Group B applicants near the cutoff are rejected based on a prediction that undervalues their likely performance. They would have succeeded, but the model prevents them from demonstrating it.
+As a result, Group B applicants near the cutoff are rejected based on a prediction that undervalues their likely performance. They would have succeeded, but the model prevents them from demonstrating it.
 
 The issue is not that the test items themselves are biased or that the test is inherently harder for Group B. The problem is that the prediction model misrepresents what a given score means for Group B applicants. Decisions are made using a prediction that is systematically inaccurate in a way that disproportionately harms one group.
 
@@ -697,7 +697,7 @@ p1 <- plot_ly() |>
 p1
 ```
 
-Notice that Group B students with higher test scores tend to have positive prediction errors: their actual GPA exceeds what the combined model predicts. The combined model treats all students as if they follow Group A's regression line. Since Group B's true intercept is higher, the combined model systematically undersells their expected performance.
+Notice that Group B students with higher test scores tend to have positive prediction errors, which means their actual GPA exceeds what the combined model predicts. The combined model treats all students as if they follow Group A's regression line. Since Group B's true intercept is higher, the combined model systematically undersells their expected performance.
 
 ------------------------------------------------------------------------
 
@@ -903,7 +903,7 @@ add_trace(x = c(28, 88), y = c(gpa_min, gpa_min),
 p2
 ```
 
-The X marks identify students rejected by the cutoff whose actual GPA meets the success threshold. Each is a false negative produced by the cutoff. At gap = 0, the test predicts equally well for both groups, so false negatives arise from the position of the cutoff relative to each group's score distribution, not from prediction error. As the gap increases, Group B accumulates more X marks while Group A's count stays roughly stable. That shift is the signature of predictive bias: the same test score carries different predictive meaning depending on which group's regression line applies, and the cutoff does not account for it.
+The X marks identify students rejected by the cutoff whose actual GPA meets the success threshold. Each is a false negative produced by the cutoff. At gap = 0, the test predicts equally well for both groups, so false negatives arise from the position of the cutoff relative to each group's score distribution, not from prediction error. As the gap increases, Group B accumulates more X marks while Group A's count stays roughly stable. That shift is the signature of predictive bias. The same test score carries different predictive meaning depending on which group's regression line applies, and the cutoff does not account for it.
 
 At gap = 0.38 (the scenario shown in @fig-pred-bias and @fig-pred-bias-interactive1) a meaningful number of Group B applicants who would have achieved the success threshold are rejected because the combined model systematically underestimates their expected performance at that score. The cutoff acts on the score, but the score’s meaning is distorted by the biased prediction model.
 
@@ -949,11 +949,11 @@ A statement like "no items were flagged for DIF" does not answer most of these q
 
 ## A Note on IRT-Based DIF
 
-The methods covered in this chapter (MH and logistic regression) are *classical* DIF methods. They use the total test score as a proxy for the underlying ability or trait. This proxy is imperfect: the total score is computed from all items, including any that may be biased, which can contaminate the matching variable and attenuate DIF estimates.
+The methods covered in this chapter (MH and logistic regression) are *classical* DIF methods. They use the total test score as a proxy for the underlying ability or trait. This proxy is imperfect because the total score is computed from all items, including any that may be biased, which can contaminate the matching variable and attenuate DIF estimates.
 
 Item Response Theory (IRT) offers a more principled approach. IRT models the relationship between examinees' latent trait levels and their item responses directly, producing ability estimates that can be based on non-flagged items only. IRT-based DIF methods condition on these estimated ability parameters rather than on the total score, removing much of the circularity that plagues classical approaches.
 
-The conceptual question is identical: do examinees from different groups who have the same latent trait level respond differently to this item? What changes is the precision and cleanliness of the ability estimate used to answer it.
+The conceptual question is still whether examinees from different groups who have the same latent trait level respond differently to this item. What changes is the precision and cleanliness of the ability estimate used to answer it.
 
 IRT-based DIF is not covered in this chapter. It builds on @sec-irt, which introduces IRT as a measurement framework.
 
@@ -967,7 +967,7 @@ IRT-based DIF is not covered in this chapter. It builds on @sec-irt, which intro
 
 ## Summary
 
-This chapter has addressed the question of whether scores mean the same thing across groups: at the item level, at the factor level, and at the level of score use.
+This chapter has addressed the question of whether scores mean the same thing across groups, at the item level, at the factor level, and at the level of score use.
 
 The key points:
 

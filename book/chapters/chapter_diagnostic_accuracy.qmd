@@ -240,7 +240,7 @@ cov_stats <- compute_dx_stats(cov_tab$tp, cov_tab$fp, cov_tab$fn, cov_tab$tn,
 
 ## Why This Matters
 
-The previous chapter asked whether a test measures the same construct in the same way across groups. This chapter asks a different but equally consequential question: when a test produces a number and a clinician uses that number to make a decision, how often does the decision turn out to be right?
+The previous chapter asked whether a test measures the same construct in the same way across groups. This chapter asks a different but equally consequential question. When a test produces a number and a clinician uses that number to make a decision, how often does the decision turn out to be right?
 
 The question sounds simple. It is not. A test can be reliable, structurally sound, and free of differential item functioning, and still classify individuals poorly. It can correlate strongly with related constructs and still fail to distinguish cases from non-cases. The properties that psychometrics has historically emphasized (internal consistency, factor structure, criterion correlations) are necessary but not sufficient for evaluating how well a test actually classifies people.
 
@@ -262,7 +262,7 @@ All analyses draw on a single simulated dataset with two scenarios developed in 
 
 **Example 1: A COVID-19 rapid antigen test.** We simulate 1,000 individuals tested at three different prevalence levels, low (5%), moderate (30%), and high (60%), to demonstrate how dramatically base rate affects the meaning of test results. Most readers have personal experience with a test like this, which makes the concepts concrete before applying them to psychological measures.
 
-**Example 2: A PHQ-9 analog depression screener.** We simulate a continuous-score depression screener anchored to the PHQ-9 accuracy parameters of @kroenkePHQ9_2001: sensitivity approximately .88 and specificity approximately .88 at the standard cutoff of 10, AUC approximately .95. The sample is 500 individuals from an outpatient referral population with a 25% base rate of major depression. This example carries the chapter through its full arc, from 2×2 tables through ROC curves, AUC, likelihood ratios, and cut-score selection.
+**Example 2: A PHQ-9 analog depression screener.** We simulate a continuous-score depression screener anchored to the PHQ-9 accuracy parameters of @kroenkePHQ9_2001, with sensitivity of approximately .88 and specificity of approximately .88 at the standard cutoff of 10, and an AUC of approximately .95. The sample is 500 individuals from an outpatient referral population with a 25% base rate of major depression. This example carries the chapter through its full arc, from 2×2 tables through ROC curves, AUC, likelihood ratios, and cut-score selection.
 
 ------------------------------------------------------------------------
 
@@ -270,7 +270,7 @@ All analyses draw on a single simulated dataset with two scenarios developed in 
 
 Every categorical decision based on a continuous score produces four possible outcomes. This is true whether the test is a COVID antigen swab, a depression screener, a reading fluency probe, or a neuropsychological battery. The structure is identical across domains.
 
-The four outcomes are organized in a **confusion matrix**: a 2×2 table crossing true status (condition present or absent) with test result (positive or negative). @tbl-confusion-matrix presents the structure. @tbl-covid-2x2 shows it populated with simulated COVID data at 30% prevalence.
+The four outcomes are organized in a **confusion matrix**, a 2×2 table crossing true status (condition present or absent) with test result (positive or negative). @tbl-confusion-matrix presents the structure. @tbl-covid-2x2 shows it populated with simulated COVID data at 30% prevalence.
 
 ```{r tbl-confusion-matrix, echo=FALSE}
 #| tbl-cap: "The confusion matrix. Every classification decision maps onto one of these four cells."
@@ -402,9 +402,9 @@ grid.arrange(plots_list[[1]], plots_list[[2]], plots_list[[3]], ncol = 1)
 
 The four regions in each panel of @fig-overlapping-distributions map directly onto the confusion matrix cells. True positives (TP) are depressed individuals who score above the cutoff; the test correctly identifies them. False negatives (FN) are depressed individuals who score below the cutoff; the test misses them. False positives (FP) are non-depressed individuals who score above the cutoff; the test incorrectly flags them. True negatives (TN) are non-depressed individuals who score below the cutoff; the test correctly clears them.
 
-The three panels illustrate the fundamental trade-off. A lenient cutoff (score 7) catches nearly all depressed individuals (the FN region is small) but generates many false positives. A strict cutoff (score 13) nearly eliminates false positives (the FP region is small) but misses a substantial proportion of depressed individuals. The standard cutoff (score 10) balances both. Which balance is appropriate depends on context: on what matters more in a given setting, and for whom. We return to this in @sec-cutscore-selection.
+The three panels illustrate the fundamental trade-off. A lenient cutoff (score 7) catches nearly all depressed individuals (the FN region is small) but generates many false positives. A strict cutoff (score 13) nearly eliminates false positives (the FP region is small) but misses a substantial proportion of depressed individuals. The standard cutoff (score 10) balances both. Which balance is appropriate depends on what matters more in a given setting, and for whom. We return to this in @sec-cutscore-selection.
 
-The existence of this trade-off is also the reason ROC analysis exists, previewed in @sec-roc: rather than evaluating a test at a single, arguably arbitrary cutoff, we can map the full sensitivity–specificity trade-off space across all possible thresholds simultaneously and summarize discriminative ability with a single cutoff-independent index.
+The existence of this trade-off is also the reason ROC analysis exists (previewed in @sec-roc). Rather than evaluating a test at a single, arguably arbitrary cutoff, we can map the full sensitivity–specificity trade-off space across all possible thresholds simultaneously and summarize discriminative ability with a single cutoff-independent index.
 
 ------------------------------------------------------------------------
 
@@ -413,11 +413,11 @@ The existence of this trade-off is also the reason ROC analysis exists, previewe
 Two statistics partition the confusion matrix by true status. They ask how the test performs separately within the group that truly has the condition and the group that truly does not.
 
 ::: callout-note
-**Sensitivity** (true positive rate) is the proportion of individuals who truly have the condition who test positive. It is a conditional probability: *given that the person has the condition*, what is the probability of a positive test result?
+**Sensitivity** (true positive rate) is the proportion of individuals who truly have the condition who test positive. It is a conditional probability, the probability of a positive test result *given that the person has the condition*.
 
 $$\text{Sensitivity} = P(\text{Test}+ \mid \text{Condition}+) = \frac{TP}{TP + FN}$$
 
-**Specificity** (true negative rate) is the proportion of individuals who truly do not have the condition who test negative. It is also a conditional probability: *given that the person does not have the condition*, what is the probability of a negative test result?
+**Specificity** (true negative rate) is the proportion of individuals who truly do not have the condition who test negative. It is also a conditional probability, the probability of a negative test result *given that the person does not have the condition*.
 
 $$\text{Specificity} = P(\text{Test}- \mid \text{Condition}-) = \frac{TN}{TN + FP}$$
 
@@ -426,13 +426,13 @@ Both probabilities are conditioned on **known true status**. They describe the t
 
 Sensitivity and specificity describe the test itself, not the population. They do not depend on how prevalent the condition is. A test with sensitivity .88 at a cutoff of 10 has that sensitivity whether it is used in a community sample or a specialty clinic.
 
-A useful clinical mnemonic is **SnNOut / SpPIn** [@sackettSnNOut1991]: a highly **Se**nsitive test means a **N**egative result rules **Out** the condition; a highly **Sp**ecific test means a **P**ositive result rules **In** the condition. The COVID antigen test illustrates SpPIn: specificity is .99, so a positive result strongly rules in infection. Sensitivity is .86, so a negative result does not fully rule out infection, a known limitation that motivated "test again tomorrow if symptomatic" guidance.
+A useful clinical mnemonic is **SnNOut / SpPIn** [@sackettSnNOut1991]. A highly **Se**nsitive test means a **N**egative result rules **Out** the condition; a highly **Sp**ecific test means a **P**ositive result rules **In** the condition. The COVID antigen test illustrates SpPIn. Its specificity is .99, so a positive result strongly rules in infection. Sensitivity is .86, so a negative result does not fully rule out infection, a known limitation that motivated "test again tomorrow if symptomatic" guidance.
 
 ### Test Performance vs. Decision Performance
 
-It is worth being explicit about a distinction that is often elided in clinical training. Sensitivity and specificity describe **test performance**: how the instrument behaves when applied to people whose true status is already known. But in practice, the clinician does not know true status. She has a test result and needs to work backward to a probability estimate for this person. That is a different conditional probability, requiring different statistics.
+It is worth being explicit about a distinction that is often elided in clinical training. Sensitivity and specificity describe **test performance**, or how the instrument behaves when applied to people whose true status is already known. But in practice, the clinician does not know true status. She has a test result and needs to work backward to a probability estimate for this person. That is a different conditional probability, requiring different statistics.
 
-This is not a subtle distinction. It is the difference between asking "what fraction of sick people does this test catch?" and asking "this person just tested positive: what is the probability they are actually sick?" The first question is about the test. The second is about the clinical decision. Sensitivity and specificity answer the first. Predictive values, developed in @sec-ppv-npv, answer the second.
+This is not a subtle distinction. It is the difference between asking "what fraction of sick people does this test catch?" and asking "this person just tested positive, so what is the probability they are actually sick?" The first question is about the test. The second is about the clinical decision. Sensitivity and specificity answer the first. Predictive values, developed in @sec-ppv-npv, answer the second.
 
 @tbl-sens-spec-both presents sensitivity, specificity, and related statistics for both running examples at their standard cutoffs, including 95% confidence intervals for sensitivity and specificity.
 
@@ -527,10 +527,10 @@ cat("Specificity:", round(specificity, 3), "\n")
 
 ## Predictive Values and Base Rates {#sec-ppv-npv}
 
-Sensitivity and specificity describe the test from the perspective of known disease status: they are probabilities conditioned on what is true. In practice, the clinician starts from the opposite direction: she has a test result and needs to know what it implies about disease status. Predictive values answer that question. They are probabilities conditioned on what the test says, not on what is true.
+Sensitivity and specificity describe the test from the perspective of known disease status. They are probabilities conditioned on what is true. In practice, the clinician starts from the opposite direction. She has a test result and needs to know what it implies about disease status. Predictive values answer that question. They are probabilities conditioned on what the test says, not on what is true.
 
 ::: callout-note
-**Positive predictive value (PPV)** is the probability that a person who tests positive actually has the condition. It is a conditional probability *in the direction of clinical inference*: given the test result, what is the probability of the disease?
+**Positive predictive value (PPV)** is the probability that a person who tests positive actually has the condition. It is a conditional probability *in the direction of clinical inference*, the probability of the disease given the test result.
 
 $$PPV = P(\text{Condition}+ \mid \text{Test}+) = \frac{TP}{TP + FP}$$
 
@@ -538,7 +538,7 @@ $$PPV = P(\text{Condition}+ \mid \text{Test}+) = \frac{TP}{TP + FP}$$
 
 $$NPV = P(\text{Condition}- \mid \text{Test}-) = \frac{TN}{TN + FN}$$
 
-Both are conditioned on the **observed test result**. They describe decision performance: how much information the test result provides to someone who does not yet know the true status.
+Both are conditioned on the **observed test result**. They describe decision performance, or how much information the test result provides to someone who does not yet know the true status.
 :::
 
 The critical property of PPV and NPV, and the one most frequently ignored in test manuals, is that they are not fixed properties of the test. They depend on sensitivity, specificity, *and the base rate of the condition in the population being tested*. The same test, with the same sensitivity and specificity, will have dramatically different PPV and NPV depending on how common the condition is. Bayes' theorem makes this explicit:
@@ -547,7 +547,7 @@ $$PPV = \frac{\text{Se} \times \text{prevalence}}{\text{Se} \times \text{prevale
 
 $$NPV = \frac{\text{Sp} \times (1 - \text{prevalence})}{(1 - \text{Se}) \times \text{prevalence} + \text{Sp} \times (1 - \text{prevalence})}$$
 
-Notice the asymmetry in these formulas: PPV is the ratio of true positives to all positives (true and false), while NPV is the ratio of true negatives to all negatives. When prevalence is low, most of the positives are false positives. The denominator of PPV is large relative to the numerator, so PPV falls sharply. NPV, by contrast, draws its numerator from the large non-diseased majority, so it stays high even at low prevalence. This is why, in @fig-ppv-by-prevalence below, PPV rises steeply and NPV declines only gradually across the prevalence range.
+Notice the asymmetry in these formulas. PPV is the ratio of true positives to all positives (true and false), while NPV is the ratio of true negatives to all negatives. When prevalence is low, most of the positives are false positives. The denominator of PPV is large relative to the numerator, so PPV falls sharply. NPV, by contrast, draws its numerator from the large non-diseased majority, so it stays high even at low prevalence. This is why, in @fig-ppv-by-prevalence below, PPV rises steeply and NPV declines only gradually across the prevalence range.
 
 @tbl-base-rate holds sensitivity and specificity constant and varies only the prevalence.
 
@@ -589,7 +589,7 @@ The base rate problem has a different texture depending on the setting, and it i
 
 In **clinical outpatient practice**, referral processes act as a pre-screening mechanism. Patients arrive at a specialty clinic precisely because someone already suspected the condition; base rates of 20--50% are common. In this context, PPV is reasonably high even for tests with modest specificity.
 
-In **school psychology**, the relevant question is often whether to invoke a costly, consequential process: a special education evaluation, a tier-3 intervention, a behavior support plan. In a general education classroom, the base rate of any specific diagnosable condition is likely under 10%. A universal screener applied to 500 students where only 8% truly have reading difficulties will generate a large number of false positives even with 90% specificity, because 92% of the students do not have the condition and 10% of them (about 46 students) will test positive anyway. @vanderheydenUniversalScreening2013 grounds her threshold-based model in exactly this mathematics: the base rate of the setting determines how much a positive screen actually tells you, and MTSS decisions made on positive universal screens without prevalence adjustment are systematically over-inclusive at Tier 2.
+In **school psychology**, the relevant question is often whether to invoke a costly, consequential process, such as a special education evaluation, a tier-3 intervention, or a behavior support plan. In a general education classroom, the base rate of any specific diagnosable condition is likely under 10%. A universal screener applied to 500 students where only 8% truly have reading difficulties will generate a large number of false positives even with 90% specificity, because 92% of the students do not have the condition and 10% of them (about 46 students) will test positive anyway. @vanderheydenUniversalScreening2013 grounds her threshold-based model in exactly this mathematics. The base rate of the setting determines how much a positive screen actually tells you, and MTSS decisions made on positive universal screens without prevalence adjustment are systematically over-inclusive at Tier 2.
 
 In **public health screening**, where the goal is to detect rare but serious conditions in large unselected populations, the base rate problem is most acute. Programs that screen for rare diseases can generate thousands of false positives for every true positive, causing substantial harm through unnecessary follow-up, anxiety, and resource consumption. This is why population screening programs require much more demanding evidence thresholds than clinical tests, and why they generally require confirmatory testing after a positive screen.
 
@@ -656,7 +656,7 @@ In the community range (shaded band, 2--10%), PPV falls below 40%. A positive sc
 
 ## Likelihood Ratios {#sec-likelihood-ratios}
 
-Predictive values answer the right clinical question but have a practical limitation: they are specific to the prevalence of the setting where they were calculated. A PPV computed in a specialty clinic cannot be applied directly in a school or primary care context.
+Predictive values answer the right clinical question but have a practical limitation. They are specific to the prevalence of the setting where they were calculated. A PPV computed in a specialty clinic cannot be applied directly in a school or primary care context.
 
 Likelihood ratios solve this problem. They express the diagnostic weight of a test result in a form that is independent of prevalence and can be combined with any base rate to compute a post-test probability.
 
@@ -676,7 +676,7 @@ The likelihood ratio does not update probabilities directly; it updates *odds*. 
 
 $$\text{Post-test odds} = \text{Pre-test odds} \times LR$$
 
-This is a simple multiplication, which is why LRs are practical. The pre-test probability (the prevalence, or the clinician's prior estimate) is converted to odds, multiplied by LR+ (for a positive result) or LR− (for a negative result), and then converted back to a probability. The multiplication property is also why LRs are setting-independent: the LR is a ratio of two conditional probabilities within the same sample, and this ratio does not change when the sample's prevalence changes.
+This is a simple multiplication, which is why LRs are practical. The pre-test probability (the prevalence, or the clinician's prior estimate) is converted to odds, multiplied by LR+ (for a positive result) or LR− (for a negative result), and then converted back to a probability. The multiplication property is also why LRs are setting-independent. The LR is a ratio of two conditional probabilities within the same sample, and this ratio does not change when the sample's prevalence changes.
 
 Interpretation benchmarks are summarized in @tbl-lr-benchmarks.
 
@@ -700,13 +700,13 @@ tribble(
   column_spec(1, bold = TRUE)
 ```
 
-For the PHQ-9 analog at cutoff 10: LR+ = `r round(phq_stats$lrp, 1)` (useful-to-good range) and LR− = `r round(phq_stats$lrn, 3)` (a negative screen substantially reduces the probability of a missed case). For the COVID test: LR+ = `r round(cov_stats$lrp, 1)` (excellent; near-perfect specificity means a positive result is very strong evidence of infection) and LR− = `r round(cov_stats$lrn, 3)` (modest; a negative result does not rule out infection decisively, consistent with the test's lower sensitivity).
+For the PHQ-9 analog at cutoff 10, LR+ = `r round(phq_stats$lrp, 1)` (useful-to-good range) and LR− = `r round(phq_stats$lrn, 3)` (a negative screen substantially reduces the probability of a missed case). For the COVID test, LR+ = `r round(cov_stats$lrp, 1)` (excellent; near-perfect specificity means a positive result is very strong evidence of infection) and LR− = `r round(cov_stats$lrn, 3)` (modest; a negative result does not rule out infection decisively, consistent with the test's lower sensitivity).
 
 ### The Fagan Nomogram: A Worked Example
 
-The Fagan nomogram [@faganNomogramBayes1975] implements the odds-multiplication graphically: draw a line from the pre-test probability through the likelihood ratio and read off the post-test probability on the right axis.
+The Fagan nomogram [@faganNomogramBayes1975] implements the odds-multiplication graphically. Draw a line from the pre-test probability through the likelihood ratio and read off the post-test probability on the right axis.
 
-Here is the arithmetic done both ways for the same scenario: a clinician seeing a patient in an outpatient depression clinic (pre-test probability = 25%) who scores 14 on the PHQ-9 analog (positive screen):
+Here is the arithmetic done both ways for a clinician seeing a patient in an outpatient depression clinic (pre-test probability = 25%) who scores 14 on the PHQ-9 analog (positive screen):
 
 **Formula approach:**
 
@@ -750,7 +750,7 @@ nomogrammer(
                                     margin = margin(t = 6)))
 ```
 
-Comparing the two nomograms makes the base rate argument visual in a way that tables cannot. The lines are identical (LR+ and LR− do not change), but the post-test probabilities differ dramatically because the starting points differ. A positive screen in the outpatient sample (@fig-nomogram-outpatient) produces approximately 71% post-test probability. The same screen in the community sample (@fig-nomogram-community) produces only 28%. This is the argument @vanderheydenUniversalScreening2013 makes about universal screening in schools: the same screener that performs well in a referred sample may generate a large proportion of false positives universally, because the base rate is much lower.
+Comparing the two nomograms makes the base rate argument visual in a way that tables cannot. The lines are identical (LR+ and LR− do not change), but the post-test probabilities differ dramatically because the starting points differ. A positive screen in the outpatient sample (@fig-nomogram-outpatient) produces approximately 71% post-test probability. The same screen in the community sample (@fig-nomogram-community) produces only 28%. This is the argument @vanderheydenUniversalScreening2013 makes about universal screening in schools. The same screener that performs well in a referred sample may generate a large proportion of false positives universally, because the base rate is much lower.
 
 ### Running This in R
 
@@ -785,13 +785,13 @@ The `epiR` package provides `epi.tests()` for a full suite of diagnostic statist
 
 ## ROC Curves and AUC {#sec-roc}
 
-Sensitivity, specificity, PPV, NPV, and likelihood ratios all describe a test at a single cutoff. But as @fig-overlapping-distributions showed, the choice of cutoff is consequential: different thresholds produce different operating characteristics, and the "right" cutoff depends on context. ROC analysis addresses this by evaluating discriminative performance across *all* possible cutoffs simultaneously, producing a summary index that is independent of any particular threshold.
+Sensitivity, specificity, PPV, NPV, and likelihood ratios all describe a test at a single cutoff. But as @fig-overlapping-distributions showed, the choice of cutoff is consequential because different thresholds produce different operating characteristics, and the "right" cutoff depends on context. ROC analysis addresses this by evaluating discriminative performance across *all* possible cutoffs simultaneously, producing a summary index that is independent of any particular threshold.
 
 ### Constructing the ROC Curve
 
 An ROC curve is a plot of **sensitivity** (true positive rate; y-axis) against **1 − specificity** (false positive rate; x-axis) computed at every possible cutoff of the test score. As the cutoff decreases from most stringent to most lenient, both rates increase. The shape of the curve reflects how well the test separates the two score distributions.
 
-A test with perfect discrimination rises vertically from (0, 0) to (0, 1) before moving horizontally to (1, 1): all true positives are identified before any false positives accumulate. A test no better than chance produces a diagonal from (0, 0) to (1, 1). Real tests fall between these extremes.
+A test with perfect discrimination rises vertically from (0, 0) to (0, 1) before moving horizontally to (1, 1), because all true positives are identified before any false positives accumulate. A test no better than chance produces a diagonal from (0, 0) to (1, 1). Real tests fall between these extremes.
 
 Each point on the curve corresponds to one row in the cutoff table we saw in @tbl-cutoff-table. The ROC curve is that table, drawn as a path.
 
@@ -805,7 +805,7 @@ The **Area Under the Curve (AUC)** summarizes the ROC curve as a single number. 
 AUC is equivalent to the Wilcoxon--Mann--Whitney U statistic. It is not affected by base rate or choice of cutoff, which makes it the preferred metric for comparing the overall discriminative ability of competing tests.
 :::
 
-Interpretation benchmarks: AUC ≥ .90 = excellent; .80--.89 = good; .70--.79 = acceptable; below .70 = poor.
+As interpretation benchmarks, an AUC of .90 or higher is excellent, .80--.89 is good, .70--.79 is acceptable, and below .70 is poor.
 
 ```{r roc-analysis, echo=FALSE}
 roc_phq <- roc(
@@ -894,9 +894,9 @@ The `pROC` package [@robinPROC2011] also supports bootstrap confidence intervals
 
 ## Calibration {#sec-calibration}
 
-AUC measures *discrimination*: whether the test can rank-order individuals correctly by condition status. A closely related but distinct property is *calibration*: whether the test's predicted probabilities actually match the observed rates of the outcome.
+AUC measures *discrimination*, or whether the test can rank-order individuals correctly by condition status. A closely related but distinct property is *calibration*, or whether the test's predicted probabilities actually match the observed rates of the outcome.
 
-A test is well-calibrated if, among all individuals assigned a 50% probability of having the condition, approximately 50% actually have it, and so on across the full probability range. Discrimination and calibration can diverge. A test with excellent AUC can be badly miscalibrated: it may correctly separate cases from non-cases in rank order while systematically overestimating or underestimating absolute probabilities. A well-calibrated test, conversely, may have modest AUC but provide reliable probability estimates.
+A test is well-calibrated if, among all individuals assigned a 50% probability of having the condition, approximately 50% actually have it, and so on across the full probability range. Discrimination and calibration can diverge. A test with excellent AUC can be badly miscalibrated. It may correctly separate cases from non-cases in rank order while systematically overestimating or underestimating absolute probabilities. A well-calibrated test, conversely, may have modest AUC but provide reliable probability estimates.
 
 For clinical and school psychology applications, calibration matters most when the test's output is used as an input to a Bayesian update, as in the nomogram workflow above. If the probability estimates fed into that process are systematically wrong, the post-test probabilities will be wrong too.
 
@@ -936,7 +936,7 @@ ggplot(cal_df, aes(x = mean_pred, y = obs_rate)) +
   theme(panel.grid.minor = element_blank())
 ```
 
-The calibration plot in @fig-calibration is close to the diagonal, as expected for simulated data generated directly from a logistic-style process. In practice, calibration plots for psychological screeners frequently show systematic departures: overconfidence (the curve is too steep, overestimating probability at high scores and underestimating at low scores) or underconfidence (the curve is too flat). These patterns matter when using likelihood ratios clinically: if the test is miscalibrated, the Bayesian updates will be proportionally off.
+The calibration plot in @fig-calibration is close to the diagonal, as expected for simulated data generated directly from a logistic-style process. In practice, calibration plots for psychological screeners frequently show systematic departures, either overconfidence (the curve is too steep, overestimating probability at high scores and underestimating at low scores) or underconfidence (the curve is too flat). These patterns matter when using likelihood ratios clinically, because if the test is miscalibrated, the Bayesian updates will be proportionally off.
 
 Formal calibration statistics include the Hosmer--Lemeshow test (which tests goodness-of-fit across deciles, though it is sensitive to sample size) and the Brier score (mean squared error of predicted probabilities, where lower is better). For a complete diagnostic accuracy evaluation, calibration evidence should accompany discrimination evidence.
 
@@ -1024,7 +1024,7 @@ This threshold framework is not commonly applied in published psychological test
 
 The optimal cutoff may not be optimal for all subgroups. If the score distributions for "condition present" and "condition absent" differ in location or spread across demographic groups, the same cutoff will produce different sensitivity and specificity for each group. This is the diagnostic accuracy analog of the measurement non-equivalence discussed in @sec-bias-fairness.
 
-@chouldechovaFairPrediction2017 formalized this: when base rates differ across groups, it is mathematically impossible to simultaneously equalize false positive rates, false negative rates, and calibration. Any single cutoff will produce differential error rates across groups with different prevalence. This does not mean the problem is unsolvable, but it clarifies what the problem is: not a statistical glitch, but a substantive choice about which groups bear which types of classification error, with equity implications that extend beyond the psychometric.
+@chouldechovaFairPrediction2017 formalized this by showing that when base rates differ across groups, it is mathematically impossible to simultaneously equalize false positive rates, false negative rates, and calibration. Any single cutoff will produce differential error rates across groups with different prevalence. This does not mean the problem is unsolvable, but it clarifies that the problem is not a statistical glitch. It is a substantive choice about which groups bear which types of classification error, with equity implications that extend beyond the psychometric.
 
 ------------------------------------------------------------------------
 
@@ -1052,15 +1052,15 @@ Several persistent misunderstandings about diagnostic accuracy statistics appear
 
 Most test manuals do not report the information covered in this chapter. The absence is not neutral. It means practitioners cannot determine, from published evidence, whether the instrument they are using classifies individuals well in their setting, at their base rate, for their population.
 
-What typically appears in test manuals: reliability coefficients, factor structure, correlations with related measures, and normative data. What is rarely present: sensitivity and specificity at multiple cutoffs with confidence intervals, PPV and NPV at multiple prevalence levels, AUC with confidence intervals, likelihood ratios, calibration evidence, a description of the criterion standard, and guidance on adjusting predictive values for the practitioner's specific setting.
+Test manuals typically report reliability coefficients, factor structure, correlations with related measures, and normative data. They rarely report sensitivity and specificity at multiple cutoffs with confidence intervals, PPV and NPV at multiple prevalence levels, AUC with confidence intervals, likelihood ratios, calibration evidence, a description of the criterion standard, or guidance on adjusting predictive values for the practitioner's specific setting.
 
 @mcfallTreatSDT1999 identified this gap more than two decades ago. @youngstromROC2014 demonstrated that the tools are accessible and directly applicable to the instruments psychologists use. @youngstromEBAVoyage2017 noted that evidence-based medicine principles remain underutilized in psychological assessment. A statement that "the test correctly classified X% of cases" does not answer the questions this chapter equips you to ask. It answers one of them, and as this chapter has argued, it is the least informative one.
 
 ### STARD 2015
 
-For researchers who conduct or read diagnostic accuracy studies, the **Standards for Reporting of Diagnostic Accuracy Studies (STARD 2015)** [@bossuytSTARD2015] provides a 30-item checklist specifying what complete reporting requires: recruitment procedures, reference standard description, sensitivity and specificity with confidence intervals, a table of operating characteristics across cutoffs, and a participant flow diagram. The elaboration paper [@cohenSTARD2016] provides rationale and examples for each item.
+For researchers who conduct or read diagnostic accuracy studies, the **Standards for Reporting of Diagnostic Accuracy Studies (STARD 2015)** [@bossuytSTARD2015] provides a 30-item checklist specifying what complete reporting requires, including recruitment procedures, reference standard description, sensitivity and specificity with confidence intervals, a table of operating characteristics across cutoffs, and a participant flow diagram. The elaboration paper [@cohenSTARD2016] provides rationale and examples for each item.
 
-@streinerSTARDing2016 evaluated STARD's applicability to psychological assessment research and identified several adaptations needed for behavioral science: the difficulty of identifying a clear biological reference standard for psychological constructs, the central role of rater training and interrater reliability, and the different structure of diagnostic classification in the DSM tradition compared to laboratory medicine. These adaptations matter when evaluating published diagnostic accuracy evidence in psychology journals.
+@streinerSTARDing2016 evaluated STARD's applicability to psychological assessment research and identified several adaptations needed for behavioral science, related to the difficulty of identifying a clear biological reference standard for psychological constructs, the central role of rater training and interrater reliability, and the different structure of diagnostic classification in the DSM tradition compared to laboratory medicine. These adaptations matter when evaluating published diagnostic accuracy evidence in psychology journals.
 
 For the Test Review assignment, the questions this chapter equips you to ask include the following. Was a reference standard identified, and is it defensible? Were sensitivity and specificity reported at the primary cutoff with confidence intervals? Were they reported across multiple cutoffs? Was AUC reported with a confidence interval? Were PPV and NPV reported with the prevalence value specified? Were likelihood ratios reported? Was calibration evaluated? Were results stratified by demographic group? Was the study sample appropriate for the population with whom the test will be used?
 
@@ -1076,7 +1076,7 @@ For the Test Review assignment, the questions this chapter equips you to ask inc
 
 This chapter addressed whether psychological assessment instruments actually classify people correctly, a question distinct from, and not answered by, reliability coefficients, factor structure, or correlational validity evidence.
 
-Sensitivity and specificity are conditional on true status: they describe how the test behaves in people who are known to have or not have the condition. They are properties of the test, not the population, and do not change with prevalence. Predictive values are conditional on test result: they describe how much information a test result provides to someone who does not yet know true status, and they depend critically on the base rate of the condition in the setting where the test is used. This distinction between test performance and decision performance is the conceptual core of the chapter.
+Sensitivity and specificity are conditional on true status. They describe how the test behaves in people who are known to have or not have the condition. They are properties of the test, not the population, and do not change with prevalence. Predictive values are conditional on test result. They describe how much information a test result provides to someone who does not yet know true status, and they depend critically on the base rate of the condition in the setting where the test is used. This distinction between test performance and decision performance is the conceptual core of the chapter.
 
 Overall accuracy is dominated by the base rate of the most common outcome and is almost always a misleading summary. Likelihood ratios generalize across settings by expressing diagnostic weight on the odds scale, where Bayesian updating is a simple multiplication. The Fagan nomogram makes this update graphical. ROC analysis and AUC provide a cutoff-independent summary of discriminative ability. Calibration addresses whether predicted probabilities match observed outcomes, a distinct property from discrimination that matters whenever probabilities are used as inputs to clinical decisions.
 

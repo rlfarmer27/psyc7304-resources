@@ -23,7 +23,7 @@ The last two chapters asked how precise her score is. We found that measurement 
 
 Read [Validity](https://isaactpetersen.github.io/Principles-Psychological-Assessment/validity.html) in Petersen's *Principles of Psychological Assessment*, from the overview through "Treatment Utility of Assessment," and then "Putting It All Together" and "Validity Is a Process, Not an Outcome." You can skip the R code. The section on multitrait-multimethod models in CFA will make more sense after @sec-cfa-part2.
 
-Petersen explains the kinds of evidence thoroughly. This chapter is about putting that evidence to work: how to build an argument for one interpretation and one use of a score.
+Petersen explains the kinds of evidence thoroughly. This chapter is about putting that evidence to work by building an argument for one interpretation and one use of a score.
 :::
 
 ## From Kinds of Validity to an Argument {#sec-validity-evidence}
@@ -64,7 +64,7 @@ These are common steps and not a checklist [@kaneValidatingInterpretationsUses20
 
 Extrapolation and explanation are the easiest to mix up. Extrapolation says *how* Maya would do with reading outside the test. Explanation says *why*. A school that only wants to know which students will struggle with their textbooks could stop at extrapolation. It needs evidence that scores go along with success in class, and it does not need a theory of comprehension. Our school cannot stop there. Its service treats comprehension problems, so it matters whether a low score comes from trouble understanding, trouble reading the words, or trouble paying attention. Whenever the interpretation relies on a theory, the explanation step is required. (Kane calls it a theory-based inference.)
 
-Kane compares the steps to the spans of a bridge: if one span is out, you cannot get across, however strong the others are [-@kaneArgumentbasedApproachValidation2013, p. 452]. This is why high reliability cannot make up for weak evidence somewhere else. Reliability supports one span.
+Kane compares the steps to the spans of a bridge. If one span is out, you cannot get across, however strong the others are [-@kaneArgumentbasedApproachValidation2013, p. 452]. This is why high reliability cannot make up for weak evidence somewhere else. Reliability supports one span.
 
 ## Maya's Argument, Step by Step {#sec-maya-argument}
 
@@ -80,7 +80,7 @@ For each step, ask two questions. What evidence would support it? What finding w
 
 : Maya's argument, with evidence for and against each step. {#tbl-maya-argument .striped tbl-colwidths="[14,33,30,23]"}
 
-The finding in the explanation row is a real one. Keenan and Betjemann [-@keenanComprehendingGrayOral2006] asked people to answer the comprehension questions from a widely used reading test *without* reading the passages. Most of the questions could be answered at better than chance. If you can answer a question from general knowledge, a correct answer is weak evidence that you understood the passage. @sec-beyond-true-score described a related problem: five tests of reading comprehension correlated only .31 to .70 with one another, and two of them depended heavily on decoding [@keenanReadingComprehensionTests2008].
+The finding in the explanation row is a real one. Keenan and Betjemann [-@keenanComprehendingGrayOral2006] asked people to answer the comprehension questions from a widely used reading test *without* reading the passages. Most of the questions could be answered at better than chance. If you can answer a question from general knowledge, a correct answer is weak evidence that you understood the passage. @sec-beyond-true-score described a related problem, in which five tests of reading comprehension correlated only .31 to .70 with one another, and two of them depended heavily on decoding [@keenanReadingComprehensionTests2008].
 
 So where does this leave Maya? The generalization step looks strong, with a reliability of .95, although a 72 is too close to 70 to settle anything by itself. The explanation step is the one to worry about, and a more reliable version of the same test would not fix it. Before the school decides, it should find out how this test handles decoding and background knowledge, and it should look at something other than the test. A different kind of comprehension task, a measure of word reading, and a conversation with her teacher would all help more than giving the same test again.
 
@@ -88,11 +88,11 @@ So where does this leave Maya? The generalization step looks strong, with a reli
 
 Suppose every step up to the decision holds. The scores reflect comprehension, and they do so precisely. The school could still be wrong to use them this way. If the intervention does not work, giving it to the right students helps no one.
 
-The decision step is judged by its consequences. Kane points to three kinds: whether the decision achieves its goals, whether it harms some groups more than others, and what it does to the larger system, such as what teachers stop teaching [-@kaneArgumentbasedApproachValidation2013, pp. 455--456]. A decision can have some bad consequences and still be worth making. It cannot be defended by showing only that the scores are accurate. Kane's example is a very accurate test for a disease that no one can treat. We would not use it for screening [-@kaneValidatingInterpretationsUses2013, p. 47].
+The decision step is judged by its consequences. Kane asks whether the decision achieves its goals, whether it harms some groups more than others, and what it does to the larger system, such as what teachers stop teaching [-@kaneArgumentbasedApproachValidation2013, pp. 455--456]. A decision can have some bad consequences and still be worth making. It cannot be defended by showing only that the scores are accurate. Kane's example is a very accurate test for a disease that no one can treat. We would not use it for screening [-@kaneValidatingInterpretationsUses2013, p. 47].
 
 It works in the other direction too. If a school misuses a test, that does not prove the scores mean something other than what we thought. But a bad consequence is a reason to look again. If one group of students is turned away far more often than another, the problem may be in the decision rule, or it may be in the test. @sec-bias-fairness shows how to tell.
 
-Not everyone agrees that consequences belong under the heading of validity. For Borsboom and colleagues [-@borsboomConceptValidity2004], a test is valid if the attribute exists and causes the scores, and the wisdom of using it is a separate matter (see @sec-constructs). Nobody in this debate says that consequences can be ignored. The disagreement is about what to call them. Kane's worry is a practical one: if we "validate" only the meaning of the scores, people will take that as approval for whatever they want to do with them [-@kaneValidityEvaluationClaims2016, pp. 310--311]. I think he is right, and it is why this course asks you for a use as well as an interpretation.
+Not everyone agrees that consequences belong under the heading of validity. For Borsboom and colleagues [-@borsboomConceptValidity2004], a test is valid if the attribute exists and causes the scores, and the wisdom of using it is a separate matter (see @sec-constructs). Nobody in this debate says that consequences can be ignored. The disagreement is about what to call them. Kane's worry is a practical one. If we "validate" only the meaning of the scores, people will take that as approval for whatever they want to do with them [-@kaneValidityEvaluationClaims2016, pp. 310--311]. I think that concern is a fair one, because once scores have been called valid, the label can overshadow poor consequences. It is also consistent with Messick [-@messickValidityPsychologicalAssessment1995, p. 741], who called the older view of validity incomplete in part because it left out the social consequences of using scores. The meaning of a score and the consequences of using it have to be considered in tandem, which is why this course asks you for a use as well as an interpretation.
 
 ## The Evidence That Gets Skipped {#sec-skipped-evidence}
 
@@ -143,7 +143,7 @@ Start with one sentence that names the score, the people, the interpretation, an
 |:--------------------------|:--------------------------|
 | "The test is a valid measure of anxiety." | There is no population and no use. Nothing in it could be checked. |
 | "Scores show anxiety in college students." | This is better. We can look for evidence about anxiety in college students, but we do not know what anyone will do with the scores. |
-| "Total scores show how severe a college student's anxiety symptoms have been in the past two weeks, and a counseling center will use them to decide who is offered an appointment within 48 hours." | Each part can be checked: severity, two weeks, college students, the total score, and the decision about who goes first. |
+| "Total scores show how severe a college student's anxiety symptoms have been in the past two weeks, and a counseling center will use them to decide who is offered an appointment within 48 hours." | Severity, two weeks, college students, the total score, and the decision about who goes first can each be checked. |
 
 : Three versions of the same argument, from least to most useful. {#tbl-iua-versions .striped tbl-colwidths="[50,50]"}
 

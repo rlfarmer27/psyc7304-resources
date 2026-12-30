@@ -362,7 +362,7 @@ div.csl-indent {
 </header>
 
 
-<p>The weekly assignments ask what results mean. They do not ask for output or code, and you may run the analyses in any program that can do them. R is strongly encouraged: it is free, it can run everything in this course, and the code is written for you below.</p>
+<p>The weekly assignments ask what results mean. They do not ask for output or code, and you may run the analyses in any program that can do them. R is strongly encouraged because it is free, it can run everything in this course, and the code is written for you below.</p>
 <section id="sec-choosing-software" class="level2" data-number="A.1">
 <h2 data-number="A.1" class="anchored" data-anchor-id="sec-choosing-software"><span class="header-section-number">A.1</span> Choosing a Program</h2>
 <p><a href="#tbl-software-coverage" class="quarto-xref">Table&nbsp;<span>A.1</span></a> shows which programs can run each assignment. jamovi and JASP are free and work from menus, so they are good backups when another program falls short.</p>
@@ -507,13 +507,12 @@ Table&nbsp;A.1: Which programs can run each weekly assignment. Menus and modules
 </div>
 <p>R, jamovi, JASP, and FACTOR are free. The first three are also open source, which means that anyone can look at how they work.</p>
 <p><strong>R</strong> is code-based, and it is the default tool in this course. I encourage you to try it, but you do not need to use R or learn to code to be successful here. <a href="#sec-what-is-r" class="quarto-xref"><span>Section A.3</span></a> says more about it.</p>
-<p><strong>jamovi</strong> will look familiar if you have used SPSS. It is a statistical spreadsheet with drop-down menus: you enter or open your data and choose the analyses you want. It runs on R behind the scenes and can show you the R code for each analysis, so it is also a good first step if you think you might learn R later. Free modules add more analyses. You can download it at <a href="https://www.jamovi.org/">jamovi.org</a>, and the textbook <a href="https://www.learnstatswithjamovi.com/">Learning Statistics with jamovi</a> is free too.</p>
+<p><strong>jamovi</strong> will look familiar if you have used SPSS. It is a statistical spreadsheet with drop-down menus. You enter or open your data and choose the analyses you want. It runs on R behind the scenes and can show you the R code for each analysis, so it is also a good first step if you think you might learn R later. Free modules add more analyses. You can download it at <a href="https://www.jamovi.org/">jamovi.org</a>, and the textbook <a href="https://www.learnstatswithjamovi.com/">Learning Statistics with jamovi</a> is free too.</p>
 <p><strong>JASP</strong> is cut from the same cloth. It is free, works from menus, and covers most of the same ground. It also offers Bayesian versions of many common analyses, and it can run a few of our assignments, such as the intraclass correlation and measurement invariance, without an add-on module. You can download it at <a href="https://jasp-stats.org/">jasp-stats.org</a>.</p>
-<p><strong>FACTOR</strong> was developed at Rovira i Virgili University to do one thing well: exploratory factor analysis (EFA). It brings together advanced options that are hard to find in any other single program. If your goal is to publish an EFA of a new measure, I strongly recommend learning it. See the <a href="https://psico.fcep.urv.cat/utilitats/factor/Description.html">description</a> and the <a href="https://psico.fcep.urv.cat/utilitats/factor/Download.html">download page</a>.</p>
+<p><strong>FACTOR</strong> was developed at Rovira i Virgili University to do one thing well, which is exploratory factor analysis (EFA). It brings together advanced options that are hard to find in any other single program. If your goal is to publish an EFA of a new measure, I strongly recommend learning it. See the <a href="https://psico.fcep.urv.cat/utilitats/factor/Description.html">description</a> and the <a href="https://psico.fcep.urv.cat/utilitats/factor/Download.html">download page</a>.</p>
 <p><strong>SPSS</strong> is allowed, but I do not recommend it for this course. It is widely used and well trusted, including in our department. It is not well suited to psychometric work, though. Some analyses take finicky syntax, and confirmatory factor analysis requires Amos, a separate program. It is also expensive, so researchers without a license cannot rerun your analysis.</p>
 <p><strong>Mplus</strong> is an excellent program for latent variable models, but it is expensive too. There is a student price and a free demo. The demo allows only six dependent variables, which is too few for the 15-item measure in Weeklies 5 to 7.</p>
 <p>SAS, Python, MATLAB, MedCalc, and other programs can also run many of these analyses. You are welcome to use them, but I do not know them well enough to help if you get stuck.</p>
-<p>Whichever program you choose, three habits prevent most problems:</p>
 <p>Regardless of the software you choose, three habits prevent most problems:</p>
 <ol type="1">
 <li><strong>Match the settings, not the menu names.</strong> Each assignment lists the settings that matter, such as the type of rotation or the form of the intraclass correlation. Defaults differ across programs.</li>
@@ -537,10 +536,10 @@ Table&nbsp;A.1: Which programs can run each weekly assignment. Menus and modules
 </section>
 <section id="sec-what-is-r" class="level2" data-number="A.3">
 <h2 data-number="A.3" class="anchored" data-anchor-id="sec-what-is-r"><span class="header-section-number">A.3</span> What Is R?</h2>
-<p>You will hear four names this semester: R, R packages, RStudio or Positron, and Quarto. They work together, but they do different jobs.</p>
+<p>The four names you will hear this semester are R, R packages, RStudio or Positron, and Quarto. They work together, but they do different jobs.</p>
 <p><strong>R</strong> is a free, open-source programming language developed for statistical analysis and data visualization. The version you download comes with a set of statistical and graphing tools that are powerful on their own. If you want to know more, see <a href="https://www.r-project.org/about.html">What is R?</a> on the R Project website. You can download R from the <a href="https://cran.r-project.org/">Comprehensive R Archive Network</a>, or CRAN.</p>
 <p><strong>Packages</strong> are extensions that other people have written and shared. Each one adds tools for a particular job. In this course, for example, we use <em>psych</em> for reliability and factor analysis, <em>lavaan</em> for confirmatory factor analysis, and the <em>tidyverse</em> for organizing and graphing data. You install a package once on a computer. After that, you load it with <code>library()</code> each time you start a new R session.</p>
-<p><strong>RStudio</strong> and <strong>Positron</strong> are programs for working in R. R does the calculations, and the editor gives you one place to write code, look at your data and graphs, and keep track of your files. You need only one of them, and both have free versions: <a href="https://docs.posit.co/ide/user/download.html">RStudio</a> or <a href="https://positron.posit.co/download.html">Positron</a>. Both come from the same company. RStudio has been around longer, so most tutorials use it. Install R first, because neither one does the statistics by itself.</p>
+<p><strong>RStudio</strong> and <strong>Positron</strong> are programs for working in R. R does the calculations, and the editor gives you one place to write code, look at your data and graphs, and keep track of your files. You need only one of them, either <a href="https://docs.posit.co/ide/user/download.html">RStudio</a> or <a href="https://positron.posit.co/download.html">Positron</a>, and both have free versions. Both come from the same company. RStudio has been around longer, so most tutorials use it. Install R first, because neither one does the statistics by itself.</p>
 <p><strong>Quarto</strong> lets you keep your writing, your R code, and your results in one file, and then turns that file into a finished document. You can work in plain text or in a visual editor that looks more like a word processor. It can produce reports, formatted journal articles, slides, websites, and books. This resource was made with it. You do not need it for the weekly assignments, but it is a good way to keep your work organized, and the basic syntax is easy to learn. You can get started with <a href="https://quarto.org/docs/authoring/markdown-basics.html">Markdown Basics</a> on the Quarto site..</p>
 </section>
 <section id="sec-r-setup" class="level2" data-number="A.4">
@@ -1288,7 +1287,7 @@ Obels, P., Lakens, D., Coles, N. A., Gottfried, J., &amp; Green, S. A. (2020). A
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb13" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Software Guide {#sec-software-guide}</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>The weekly assignments ask what results mean. They do not ask for output or code, and you may run the analyses in any program that can do them. R is strongly encouraged: it is free, it can run everything in this course, and the code is written for you below.</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>The weekly assignments ask what results mean. They do not ask for output or code, and you may run the analyses in any program that can do them. R is strongly encouraged because it is free, it can run everything in this course, and the code is written for you below.</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Choosing a Program {#sec-choosing-software}</span></span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
@@ -1323,11 +1322,11 @@ Obels, P., Lakens, D., Coles, N. A., Gottfried, J., &amp; Green, S. A. (2020). A
 <span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>**R** is code-based, and it is the default tool in this course. I encourage you to try it, but you do not need to use R or learn to code to be successful here. @sec-what-is-r says more about it.</span>
 <span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>**jamovi** will look familiar if you have used SPSS. It is a statistical spreadsheet with drop-down menus: you enter or open your data and choose the analyses you want. It runs on R behind the scenes and can show you the R code for each analysis, so it is also a good first step if you think you might learn R later. Free modules add more analyses. You can download it at <span class="co">[</span><span class="ot">jamovi.org</span><span class="co">](https://www.jamovi.org/)</span>, and the textbook <span class="co">[</span><span class="ot">Learning Statistics with jamovi</span><span class="co">](https://www.learnstatswithjamovi.com/)</span> is free too.</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>**jamovi** will look familiar if you have used SPSS. It is a statistical spreadsheet with drop-down menus. You enter or open your data and choose the analyses you want. It runs on R behind the scenes and can show you the R code for each analysis, so it is also a good first step if you think you might learn R later. Free modules add more analyses. You can download it at <span class="co">[</span><span class="ot">jamovi.org</span><span class="co">](https://www.jamovi.org/)</span>, and the textbook <span class="co">[</span><span class="ot">Learning Statistics with jamovi</span><span class="co">](https://www.learnstatswithjamovi.com/)</span> is free too.</span>
 <span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>**JASP** is cut from the same cloth. It is free, works from menus, and covers most of the same ground. It also offers Bayesian versions of many common analyses, and it can run a few of our assignments, such as the intraclass correlation and measurement invariance, without an add-on module. You can download it at <span class="co">[</span><span class="ot">jasp-stats.org</span><span class="co">](https://jasp-stats.org/)</span>.</span>
 <span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>**FACTOR** was developed at Rovira i Virgili University to do one thing well: exploratory factor analysis (EFA). It brings together advanced options that are hard to find in any other single program. If your goal is to publish an EFA of a new measure, I strongly recommend learning it. See the <span class="co">[</span><span class="ot">description</span><span class="co">](https://psico.fcep.urv.cat/utilitats/factor/Description.html)</span> and the <span class="co">[</span><span class="ot">download page</span><span class="co">](https://psico.fcep.urv.cat/utilitats/factor/Download.html)</span>.</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>**FACTOR** was developed at Rovira i Virgili University to do one thing well, which is exploratory factor analysis (EFA). It brings together advanced options that are hard to find in any other single program. If your goal is to publish an EFA of a new measure, I strongly recommend learning it. See the <span class="co">[</span><span class="ot">description</span><span class="co">](https://psico.fcep.urv.cat/utilitats/factor/Description.html)</span> and the <span class="co">[</span><span class="ot">download page</span><span class="co">](https://psico.fcep.urv.cat/utilitats/factor/Download.html)</span>.</span>
 <span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>**SPSS** is allowed, but I do not recommend it for this course. It is widely used and well trusted, including in our department. It is not well suited to psychometric work, though. Some analyses take finicky syntax, and confirmatory factor analysis requires Amos, a separate program. It is also expensive, so researchers without a license cannot rerun your analysis.</span>
 <span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a></span>
@@ -1335,283 +1334,281 @@ Obels, P., Lakens, D., Coles, N. A., Gottfried, J., &amp; Green, S. A. (2020). A
 <span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>SAS, Python, MATLAB, MedCalc, and other programs can also run many of these analyses. You are welcome to use them, but I do not know them well enough to help if you get stuck.</span>
 <span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>Whichever program you choose, three habits prevent most problems:</span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>Regardless of the software you choose, three habits prevent most problems:</span>
 <span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a>Regardless of the software you choose, three habits prevent most problems:</span>
-<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Match the settings, not the menu names.** Each assignment lists the settings that matter, such as the type of rotation or the form of the intraclass correlation. Defaults differ across programs.</span>
-<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Check the import.** Confirm the number of rows, and make sure items came in as numbers. In jamovi, JASP, and SPSS, set items to continuous (scale) unless the assignment says otherwise.</span>
-<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Expect small differences.** Programs use slightly different formulas and stopping rules. A difference in the second or third decimal is normal. A larger one usually means a setting is different.</span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Match the settings, not the menu names.** Each assignment lists the settings that matter, such as the type of rotation or the form of the intraclass correlation. Defaults differ across programs.</span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Check the import.** Confirm the number of rows, and make sure items came in as numbers. In jamovi, JASP, and SPSS, set items to continuous (scale) unless the assignment says otherwise.</span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Expect small differences.** Programs use slightly different formulas and stopping rules. A difference in the second or third decimal is normal. A larger one usually means a setting is different.</span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why I Recommend Open-Source Software {#sec-open-source}</span></span>
 <span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why I Recommend Open-Source Software {#sec-open-source}</span></span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a>Cost is the easy argument. I want you to have access to the tools you need to be successful. But open-source software also makes research more transparent and easier to reproduce, and those matter more to the science.</span>
 <span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>Cost is the easy argument. I want you to have access to the tools you need to be successful. But open-source software also makes research more transparent and easier to reproduce, and those matter more to the science.</span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>**Transparency** means that other people can see what you did. A statistical program makes many small decisions for you such as which formula to use, what to do with missing values, when to stop looking for a better solution. In an open-source program, the code behind those decisions is public. Suppose two programs give you different values of omega. Several different coefficients go by that name, and with open code someone can find out which one each program computed. With a proprietary program, you have to rely on what the company chooses to document. Most of us will never read the code, but it helps that other people can, and that they can report mistakes where everyone will see them. Plus, if you notice the discrepancy, the option exists for you to dig into that code and figure it out; I'd rather have the option and never use it than to have to trust a software publisher.</span>
 <span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>**Transparency** means that other people can see what you did. A statistical program makes many small decisions for you such as which formula to use, what to do with missing values, when to stop looking for a better solution. In an open-source program, the code behind those decisions is public. Suppose two programs give you different values of omega. Several different coefficients go by that name, and with open code someone can find out which one each program computed. With a proprietary program, you have to rely on what the company chooses to document. Most of us will never read the code, but it helps that other people can, and that they can report mistakes where everyone will see them. Plus, if you notice the discrepancy, the option exists for you to dig into that code and figure it out; I'd rather have the option and never use it than to have to trust a software publisher.</span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>**Reproducibility** means that someone else can take your data, follow your steps, and get the same results <span class="co">[</span><span class="ot">@nasemReproducibilityReplicability2019</span><span class="co">]</span>. (*Replication* is a different test that asks whether a new study, with new data, reaches the same conclusion.) Open-source software helps because anyone can install it. That includes a reviewer, a colleague at a university without a license, and you, years from now, after your own license has run out. If you work in R, your script is also a full record of your steps, so repeating the analysis means running the script again. An SPSS syntax file is a record too, and anyone can open it and read it. But only someone with a license can run it, so fewer people can check that it gives the same results.</span>
 <span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>**Reproducibility** means that someone else can take your data, follow your steps, and get the same results <span class="co">[</span><span class="ot">@nasemReproducibilityReplicability2019</span><span class="co">]</span>. (*Replication* is a different test that asks whether a new study, with new data, reaches the same conclusion.) Open-source software helps because anyone can install it. That includes a reviewer, a colleague at a university without a license, and you, years from now, after your own license has run out. If you work in R, your script is also a full record of your steps, so repeating the analysis means running the script again. An SPSS syntax file is a record too, and anyone can open it and read it. But only someone with a license can run it, so fewer people can check that it gives the same results.</span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>Reproducing an analysis is harder than it sounds. Obels et al. <span class="co">[</span><span class="ot">-@obelsAnalysisOpenData2020</span><span class="co">]</span> looked at 62 psychology articles whose plans had been reviewed before the data were collected. Authors of 36 of them shared both their data and their code, and the team could reproduce the main results of only 21.</span>
 <span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a>Reproducing an analysis is harder than it sounds. Obels et al. <span class="co">[</span><span class="ot">-@obelsAnalysisOpenData2020</span><span class="co">]</span> looked at 62 psychology articles whose plans had been reviewed before the data were collected. Authors of 36 of them shared both their data and their code, and the team could reproduce the main results of only 21.</span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a>So open-source software makes good habits easier, but it does not replace them. If you click through menus in jamovi and save nothing, you have no better record than if you had done the same thing in SPSS. A careful SPSS user who saves the syntax can be more transparent than a careless R user. Whatever you use:</span>
 <span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a>So open-source software makes good habits easier, but it does not replace them. If you click through menus in jamovi and save nothing, you have no better record than if you had done the same thing in SPSS. A careful SPSS user who saves the syntax can be more transparent than a careless R user. Whatever you use:</span>
-<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Save your steps.** Keep the R script, the SPSS syntax, or the jamovi or JASP file, which stores the data, the settings, and the results together.</span>
-<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Write down the versions** of the program and any packages. Updates can change results. In R, <span class="in">`sessionInfo()`</span> lists them for you.</span>
-<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep the original data untouched,** and make changes in a copy (@sec-data-management).</span>
-<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Share what you can** when you publish, including the data if you are allowed to, and the code or settings either way.</span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Save your steps.** Keep the R script, the SPSS syntax, or the jamovi or JASP file, which stores the data, the settings, and the results together.</span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Write down the versions** of the program and any packages. Updates can change results. In R, <span class="in">`sessionInfo()`</span> lists them for you.</span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep the original data untouched,** and make changes in a copy (@sec-data-management).</span>
+<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Share what you can** when you publish, including the data if you are allowed to, and the code or settings either way.</span>
+<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a><span class="fu">## What Is R? {#sec-what-is-r}</span></span>
 <span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## What Is R? {#sec-what-is-r}</span></span>
+<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a>The four names you will hear this semester are R, R packages, RStudio or Positron, and Quarto. They work together, but they do different jobs.</span>
 <span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>You will hear four names this semester: R, R packages, RStudio or Positron, and Quarto. They work together, but they do different jobs.</span>
+<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>**R** is a free, open-source programming language developed for statistical analysis and data visualization. The version you download comes with a set of statistical and graphing tools that are powerful on their own. If you want to know more, see <span class="co">[</span><span class="ot">What is R?</span><span class="co">](https://www.r-project.org/about.html)</span> on the R Project website. You can download R from the <span class="co">[</span><span class="ot">Comprehensive R Archive Network</span><span class="co">](https://cran.r-project.org/)</span>, or CRAN.</span>
 <span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a>**R** is a free, open-source programming language developed for statistical analysis and data visualization. The version you download comes with a set of statistical and graphing tools that are powerful on their own. If you want to know more, see <span class="co">[</span><span class="ot">What is R?</span><span class="co">](https://www.r-project.org/about.html)</span> on the R Project website. You can download R from the <span class="co">[</span><span class="ot">Comprehensive R Archive Network</span><span class="co">](https://cran.r-project.org/)</span>, or CRAN.</span>
+<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a>**Packages** are extensions that other people have written and shared. Each one adds tools for a particular job. In this course, for example, we use *psych* for reliability and factor analysis, *lavaan* for confirmatory factor analysis, and the *tidyverse* for organizing and graphing data. You install a package once on a computer. After that, you load it with <span class="in">`library()`</span> each time you start a new R session.</span>
 <span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a>**Packages** are extensions that other people have written and shared. Each one adds tools for a particular job. In this course, for example, we use *psych* for reliability and factor analysis, *lavaan* for confirmatory factor analysis, and the *tidyverse* for organizing and graphing data. You install a package once on a computer. After that, you load it with <span class="in">`library()`</span> each time you start a new R session.</span>
+<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a>**RStudio** and **Positron** are programs for working in R. R does the calculations, and the editor gives you one place to write code, look at your data and graphs, and keep track of your files. You need only one of them, either <span class="co">[</span><span class="ot">RStudio</span><span class="co">](https://docs.posit.co/ide/user/download.html)</span> or <span class="co">[</span><span class="ot">Positron</span><span class="co">](https://positron.posit.co/download.html)</span>, and both have free versions. Both come from the same company. RStudio has been around longer, so most tutorials use it. Install R first, because neither one does the statistics by itself.</span>
 <span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a>**RStudio** and **Positron** are programs for working in R. R does the calculations, and the editor gives you one place to write code, look at your data and graphs, and keep track of your files. You need only one of them, and both have free versions: <span class="co">[</span><span class="ot">RStudio</span><span class="co">](https://docs.posit.co/ide/user/download.html)</span> or <span class="co">[</span><span class="ot">Positron</span><span class="co">](https://positron.posit.co/download.html)</span>. Both come from the same company. RStudio has been around longer, so most tutorials use it. Install R first, because neither one does the statistics by itself.</span>
+<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a>**Quarto** lets you keep your writing, your R code, and your results in one file, and then turns that file into a finished document. You can work in plain text or in a visual editor that looks more like a word processor. It can produce reports, formatted journal articles, slides, websites, and books. This resource was made with it. You do not need it for the weekly assignments, but it is a good way to keep your work organized, and the basic syntax is easy to learn. You can get started with <span class="co">[</span><span class="ot">Markdown Basics</span><span class="co">](https://quarto.org/docs/authoring/markdown-basics.html)</span> on the Quarto site..</span>
 <span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a>**Quarto** lets you keep your writing, your R code, and your results in one file, and then turns that file into a finished document. You can work in plain text or in a visual editor that looks more like a word processor. It can produce reports, formatted journal articles, slides, websites, and books. This resource was made with it. You do not need it for the weekly assignments, but it is a good way to keep your work organized, and the basic syntax is easy to learn. You can get started with <span class="co">[</span><span class="ot">Markdown Basics</span><span class="co">](https://quarto.org/docs/authoring/markdown-basics.html)</span> on the Quarto site..</span>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Setting Up R {#sec-r-setup}</span></span>
 <span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Setting Up R {#sec-r-setup}</span></span>
-<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Install R and an editor (Positron or RStudio).</span>
-<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Create a folder for the course with a <span class="in">`data/`</span> folder inside it, and open the course folder as a project.</span>
-<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Save each week's data file in <span class="in">`data/`</span>.</span>
-<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Install the packages once.</span>
-<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-install, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"psych"</span>, <span class="st">"GPArotation"</span>, <span class="st">"lme4"</span>, <span class="st">"lavaan"</span>, <span class="st">"mirt"</span>, <span class="st">"pROC"</span>))</span>
-<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Install R and an editor (Positron or RStudio).</span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Create a folder for the course with a <span class="in">`data/`</span> folder inside it, and open the course folder as a project.</span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Save each week's data file in <span class="in">`data/`</span>.</span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Install the packages once.</span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-install, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"psych"</span>, <span class="st">"GPArotation"</span>, <span class="st">"lme4"</span>, <span class="st">"lavaan"</span>, <span class="st">"mirt"</span>, <span class="st">"pROC"</span>))</span>
+<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>Load the tidyverse at the top of each script.</span>
 <span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a>Load the tidyverse at the top of each script.</span>
-<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-load, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-load, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a><span class="fu">### Watch someone set it up {#sec-r-videos}</span></span>
 <span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a><span class="fu">### Watch someone set it up {#sec-r-videos}</span></span>
+<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a>If R is new to you, watch Andy Field's <span class="co">[</span><span class="ot">R and RStudio tutorials</span><span class="co">](https://www.youtube.com/watch?v=ZvPFKfNHBNQ&amp;list=PLEzw67WWDg83weG3idsgy4wuOIJAashA2)</span> on YouTube before you write any code. He shows how he sets up his folders and organizes his work. These videos were essential for me when I was starting out, and the habits he teaches will save you trouble all semester.</span>
 <span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>If R is new to you, watch Andy Field's <span class="co">[</span><span class="ot">R and RStudio tutorials</span><span class="co">](https://www.youtube.com/watch?v=ZvPFKfNHBNQ&amp;list=PLEzw67WWDg83weG3idsgy4wuOIJAashA2)</span> on YouTube before you write any code. He shows how he sets up his folders and organizes his work. These videos were essential for me when I was starting out, and the habits he teaches will save you trouble all semester.</span>
-<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Start with** the videos on installing R and RStudio and on the desktop workflow.</span>
-<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**When you start writing scripts,** watch the ones on working with code.</span>
-<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**If you want to try Quarto,** described below, watch the ones on installing it and working with Quarto files.</span>
+<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Start with** the videos on installing R and RStudio and on the desktop workflow.</span>
+<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**When you start writing scripts,** watch the ones on working with code.</span>
+<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**If you want to try Quarto,** described below, watch the ones on installing it and working with Quarto files.</span>
+<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a>He works in RStudio. If you chose Positron, the menus will look different, but the way he sets up folders and projects still applies.</span>
 <span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a>He works in RStudio. If you chose Positron, the menus will look different, but the way he sets up folders and projects still applies.</span>
+<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## R Code for the Weekly Assignments {#sec-weekly-code}</span></span>
 <span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## R Code for the Weekly Assignments {#sec-weekly-code}</span></span>
+<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a>The code runs the analysis. The interpretation is yours.</span>
 <span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a>The code runs the analysis. The interpretation is yours.</span>
+<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weeklies 1 and 2: Descriptive Statistics and Norms</span></span>
 <span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weeklies 1 and 2: Descriptive Statistics and Norms</span></span>
+<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">anxiety_screener.csv</span><span class="co">](../data/anxiety_screener.csv)</span></span>
 <span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">anxiety_screener.csv</span><span class="co">](../data/anxiety_screener.csv)</span></span>
-<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-1-2, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a>screener <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/anxiety_screener.csv"</span>)</span>
-<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a><span class="co"># Weekly 1</span></span>
-<span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(screener, setting)</span>
-<span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a><span class="fu">summarise</span>(screener, <span class="at">n =</span> <span class="fu">n</span>(), <span class="at">M =</span> <span class="fu">mean</span>(anx1), <span class="at">SD =</span> <span class="fu">sd</span>(anx1))</span>
-<span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a><span class="fu">cov</span>(screener<span class="sc">$</span>anx1, screener<span class="sc">$</span>anx2)</span>
-<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(screener<span class="sc">$</span>anx1, screener<span class="sc">$</span>anx2)</span>
-<span id="cb13-130"><a href="#cb13-130" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(screener<span class="sc">$</span>anx1, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">3.5</span>, <span class="dv">1</span>))</span>
-<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-132"><a href="#cb13-132" aria-hidden="true" tabindex="-1"></a><span class="co"># Weekly 2: total score, then results for each setting</span></span>
-<span id="cb13-133"><a href="#cb13-133" aria-hidden="true" tabindex="-1"></a>screener <span class="ot">&lt;-</span> <span class="fu">mutate</span>(screener, <span class="at">total =</span> <span class="fu">rowSums</span>(<span class="fu">across</span>(anx1<span class="sc">:</span>anx6)))</span>
-<span id="cb13-134"><a href="#cb13-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-135"><a href="#cb13-135" aria-hidden="true" tabindex="-1"></a>screener <span class="sc">|&gt;</span></span>
-<span id="cb13-136"><a href="#cb13-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(setting) <span class="sc">|&gt;</span></span>
-<span id="cb13-137"><a href="#cb13-137" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">M =</span> <span class="fu">mean</span>(total), <span class="at">SD =</span> <span class="fu">sd</span>(total))</span>
-<span id="cb13-138"><a href="#cb13-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a>screener <span class="sc">|&gt;</span></span>
-<span id="cb13-140"><a href="#cb13-140" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(setting, total) <span class="sc">|&gt;</span></span>
-<span id="cb13-141"><a href="#cb13-141" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(setting) <span class="sc">|&gt;</span></span>
-<span id="cb13-142"><a href="#cb13-142" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cumulative_percent =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">cumsum</span>(n) <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb13-143"><a href="#cb13-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="cn">Inf</span>)</span>
-<span id="cb13-144"><a href="#cb13-144" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-1-2, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a>screener <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/anxiety_screener.csv"</span>)</span>
+<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a><span class="co"># Weekly 1</span></span>
+<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(screener, setting)</span>
+<span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a><span class="fu">summarise</span>(screener, <span class="at">n =</span> <span class="fu">n</span>(), <span class="at">M =</span> <span class="fu">mean</span>(anx1), <span class="at">SD =</span> <span class="fu">sd</span>(anx1))</span>
+<span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a><span class="fu">cov</span>(screener<span class="sc">$</span>anx1, screener<span class="sc">$</span>anx2)</span>
+<span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(screener<span class="sc">$</span>anx1, screener<span class="sc">$</span>anx2)</span>
+<span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(screener<span class="sc">$</span>anx1, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">3.5</span>, <span class="dv">1</span>))</span>
+<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-130"><a href="#cb13-130" aria-hidden="true" tabindex="-1"></a><span class="co"># Weekly 2: total score, then results for each setting</span></span>
+<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a>screener <span class="ot">&lt;-</span> <span class="fu">mutate</span>(screener, <span class="at">total =</span> <span class="fu">rowSums</span>(<span class="fu">across</span>(anx1<span class="sc">:</span>anx6)))</span>
+<span id="cb13-132"><a href="#cb13-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-133"><a href="#cb13-133" aria-hidden="true" tabindex="-1"></a>screener <span class="sc">|&gt;</span></span>
+<span id="cb13-134"><a href="#cb13-134" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(setting) <span class="sc">|&gt;</span></span>
+<span id="cb13-135"><a href="#cb13-135" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">M =</span> <span class="fu">mean</span>(total), <span class="at">SD =</span> <span class="fu">sd</span>(total))</span>
+<span id="cb13-136"><a href="#cb13-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-137"><a href="#cb13-137" aria-hidden="true" tabindex="-1"></a>screener <span class="sc">|&gt;</span></span>
+<span id="cb13-138"><a href="#cb13-138" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(setting, total) <span class="sc">|&gt;</span></span>
+<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(setting) <span class="sc">|&gt;</span></span>
+<span id="cb13-140"><a href="#cb13-140" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cumulative_percent =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">cumsum</span>(n) <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb13-141"><a href="#cb13-141" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="cn">Inf</span>)</span>
+<span id="cb13-142"><a href="#cb13-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-143"><a href="#cb13-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-144"><a href="#cb13-144" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 3: Classical Test Theory</span></span>
 <span id="cb13-145"><a href="#cb13-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-146"><a href="#cb13-146" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 3: Classical Test Theory</span></span>
+<span id="cb13-146"><a href="#cb13-146" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">curmudgeon_testretest.csv</span><span class="co">](../data/curmudgeon_testretest.csv)</span></span>
 <span id="cb13-147"><a href="#cb13-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-148"><a href="#cb13-148" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">curmudgeon_testretest.csv</span><span class="co">](../data/curmudgeon_testretest.csv)</span></span>
-<span id="cb13-149"><a href="#cb13-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-150"><a href="#cb13-150" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-3, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-151"><a href="#cb13-151" aria-hidden="true" tabindex="-1"></a>retest <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_testretest.csv"</span>)</span>
+<span id="cb13-148"><a href="#cb13-148" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-3, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-149"><a href="#cb13-149" aria-hidden="true" tabindex="-1"></a>retest <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_testretest.csv"</span>)</span>
+<span id="cb13-150"><a href="#cb13-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-151"><a href="#cb13-151" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">describe</span>(<span class="fu">select</span>(retest, Total_Time1, Total_Time2))</span>
 <span id="cb13-152"><a href="#cb13-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-153"><a href="#cb13-153" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">describe</span>(<span class="fu">select</span>(retest, Total_Time1, Total_Time2))</span>
-<span id="cb13-154"><a href="#cb13-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-155"><a href="#cb13-155" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(retest<span class="sc">$</span>Total_Time1, retest<span class="sc">$</span>Total_Time2)</span>
-<span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-153"><a href="#cb13-153" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(retest<span class="sc">$</span>Total_Time1, retest<span class="sc">$</span>Total_Time2)</span>
+<span id="cb13-154"><a href="#cb13-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-155"><a href="#cb13-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 4: Reliability in Practice</span></span>
 <span id="cb13-157"><a href="#cb13-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 4: Reliability in Practice</span></span>
+<span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">curmudgeon_internal_consistency.csv</span><span class="co">](../data/curmudgeon_internal_consistency.csv)</span>, <span class="co">[</span><span class="ot">curmudgeon_interrater.csv</span><span class="co">](../data/curmudgeon_interrater.csv)</span>, and <span class="co">[</span><span class="ot">curmudgeon_testretest.csv</span><span class="co">](../data/curmudgeon_testretest.csv)</span> from Weekly 3</span>
 <span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-160"><a href="#cb13-160" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">curmudgeon_internal_consistency.csv</span><span class="co">](../data/curmudgeon_internal_consistency.csv)</span>, <span class="co">[</span><span class="ot">curmudgeon_interrater.csv</span><span class="co">](../data/curmudgeon_interrater.csv)</span>, and <span class="co">[</span><span class="ot">curmudgeon_testretest.csv</span><span class="co">](../data/curmudgeon_testretest.csv)</span> from Weekly 3</span>
-<span id="cb13-161"><a href="#cb13-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-162"><a href="#cb13-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-4, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-163"><a href="#cb13-163" aria-hidden="true" tabindex="-1"></a>items <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_internal_consistency.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(C1<span class="sc">:</span>C9) <span class="sc">|&gt;</span></span>
-<span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">C7 =</span> <span class="dv">6</span> <span class="sc">-</span> C7)       <span class="co"># reverse-score once</span></span>
-<span id="cb13-166"><a href="#cb13-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">alpha</span>(items)         <span class="co"># r.drop is the item-rest correlation</span></span>
-<span id="cb13-168"><a href="#cb13-168" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">omega</span>(items, <span class="at">nfactors =</span> <span class="dv">1</span>)   <span class="co"># read "Omega Total"</span></span>
+<span id="cb13-160"><a href="#cb13-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-4, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-161"><a href="#cb13-161" aria-hidden="true" tabindex="-1"></a>items <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_internal_consistency.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-162"><a href="#cb13-162" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(C1<span class="sc">:</span>C9) <span class="sc">|&gt;</span></span>
+<span id="cb13-163"><a href="#cb13-163" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">C7 =</span> <span class="dv">6</span> <span class="sc">-</span> C7)       <span class="co"># reverse-score once</span></span>
+<span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">alpha</span>(items)         <span class="co"># r.drop is the item-rest correlation</span></span>
+<span id="cb13-166"><a href="#cb13-166" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">omega</span>(items, <span class="at">nfactors =</span> <span class="dv">1</span>)   <span class="co"># read "Omega Total"</span></span>
+<span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-168"><a href="#cb13-168" aria-hidden="true" tabindex="-1"></a>ratings <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_interrater.csv"</span>)</span>
 <span id="cb13-169"><a href="#cb13-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-170"><a href="#cb13-170" aria-hidden="true" tabindex="-1"></a>ratings <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_interrater.csv"</span>)</span>
-<span id="cb13-171"><a href="#cb13-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-172"><a href="#cb13-172" aria-hidden="true" tabindex="-1"></a><span class="co"># Use the ICC2 row: two-way random effects, absolute agreement, single rater</span></span>
-<span id="cb13-173"><a href="#cb13-173" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">ICC</span>(<span class="fu">select</span>(ratings, Grumbling_Rater1, Grumbling_Rater2))</span>
-<span id="cb13-174"><a href="#cb13-174" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">ICC</span>(<span class="fu">select</span>(ratings, Sigh_Rater1, Sigh_Rater2))</span>
-<span id="cb13-175"><a href="#cb13-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-176"><a href="#cb13-176" aria-hidden="true" tabindex="-1"></a>status <span class="ot">&lt;-</span> <span class="fu">table</span>(ratings<span class="sc">$</span>CurmudgeonStatus_Rater1, ratings<span class="sc">$</span>CurmudgeonStatus_Rater2)</span>
-<span id="cb13-177"><a href="#cb13-177" aria-hidden="true" tabindex="-1"></a>status</span>
-<span id="cb13-178"><a href="#cb13-178" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">diag</span>(status)) <span class="sc">/</span> <span class="fu">sum</span>(status)     <span class="co"># percent agreement</span></span>
-<span id="cb13-179"><a href="#cb13-179" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">cohen.kappa</span>(status)</span>
-<span id="cb13-180"><a href="#cb13-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-181"><a href="#cb13-181" aria-hidden="true" tabindex="-1"></a><span class="co"># Pat: uses the Weekly 3 file</span></span>
-<span id="cb13-182"><a href="#cb13-182" aria-hidden="true" tabindex="-1"></a>retest <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_testretest.csv"</span>)</span>
-<span id="cb13-183"><a href="#cb13-183" aria-hidden="true" tabindex="-1"></a>r   <span class="ot">&lt;-</span> <span class="fu">cor</span>(retest<span class="sc">$</span>Total_Time1, retest<span class="sc">$</span>Total_Time2)</span>
-<span id="cb13-184"><a href="#cb13-184" aria-hidden="true" tabindex="-1"></a>sem <span class="ot">&lt;-</span> <span class="fu">sd</span>(retest<span class="sc">$</span>Total_Time1) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> r)</span>
-<span id="cb13-185"><a href="#cb13-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-186"><a href="#cb13-186" aria-hidden="true" tabindex="-1"></a>sem                                 <span class="co"># standard error of measurement</span></span>
-<span id="cb13-187"><a href="#cb13-187" aria-hidden="true" tabindex="-1"></a><span class="dv">30</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.96</span>, <span class="fl">1.96</span>) <span class="sc">*</span> sem           <span class="co"># 95% interval around a score of 30</span></span>
-<span id="cb13-188"><a href="#cb13-188" aria-hidden="true" tabindex="-1"></a>sem <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">2</span>)                       <span class="co"># standard error of a difference</span></span>
-<span id="cb13-189"><a href="#cb13-189" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-170"><a href="#cb13-170" aria-hidden="true" tabindex="-1"></a><span class="co"># Use the ICC2 row: two-way random effects, absolute agreement, single rater</span></span>
+<span id="cb13-171"><a href="#cb13-171" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">ICC</span>(<span class="fu">select</span>(ratings, Grumbling_Rater1, Grumbling_Rater2))</span>
+<span id="cb13-172"><a href="#cb13-172" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">ICC</span>(<span class="fu">select</span>(ratings, Sigh_Rater1, Sigh_Rater2))</span>
+<span id="cb13-173"><a href="#cb13-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-174"><a href="#cb13-174" aria-hidden="true" tabindex="-1"></a>status <span class="ot">&lt;-</span> <span class="fu">table</span>(ratings<span class="sc">$</span>CurmudgeonStatus_Rater1, ratings<span class="sc">$</span>CurmudgeonStatus_Rater2)</span>
+<span id="cb13-175"><a href="#cb13-175" aria-hidden="true" tabindex="-1"></a>status</span>
+<span id="cb13-176"><a href="#cb13-176" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">diag</span>(status)) <span class="sc">/</span> <span class="fu">sum</span>(status)     <span class="co"># percent agreement</span></span>
+<span id="cb13-177"><a href="#cb13-177" aria-hidden="true" tabindex="-1"></a>psych<span class="sc">::</span><span class="fu">cohen.kappa</span>(status)</span>
+<span id="cb13-178"><a href="#cb13-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-179"><a href="#cb13-179" aria-hidden="true" tabindex="-1"></a><span class="co"># Pat: uses the Weekly 3 file</span></span>
+<span id="cb13-180"><a href="#cb13-180" aria-hidden="true" tabindex="-1"></a>retest <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/curmudgeon_testretest.csv"</span>)</span>
+<span id="cb13-181"><a href="#cb13-181" aria-hidden="true" tabindex="-1"></a>r   <span class="ot">&lt;-</span> <span class="fu">cor</span>(retest<span class="sc">$</span>Total_Time1, retest<span class="sc">$</span>Total_Time2)</span>
+<span id="cb13-182"><a href="#cb13-182" aria-hidden="true" tabindex="-1"></a>sem <span class="ot">&lt;-</span> <span class="fu">sd</span>(retest<span class="sc">$</span>Total_Time1) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> r)</span>
+<span id="cb13-183"><a href="#cb13-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-184"><a href="#cb13-184" aria-hidden="true" tabindex="-1"></a>sem                                 <span class="co"># standard error of measurement</span></span>
+<span id="cb13-185"><a href="#cb13-185" aria-hidden="true" tabindex="-1"></a><span class="dv">30</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.96</span>, <span class="fl">1.96</span>) <span class="sc">*</span> sem           <span class="co"># 95% interval around a score of 30</span></span>
+<span id="cb13-186"><a href="#cb13-186" aria-hidden="true" tabindex="-1"></a>sem <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">2</span>)                       <span class="co"># standard error of a difference</span></span>
+<span id="cb13-187"><a href="#cb13-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-188"><a href="#cb13-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-189"><a href="#cb13-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 5: Exploratory Factor Analysis</span></span>
 <span id="cb13-190"><a href="#cb13-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-191"><a href="#cb13-191" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 5: Exploratory Factor Analysis</span></span>
+<span id="cb13-191"><a href="#cb13-191" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">academic_stress_efa.csv</span><span class="co">](../data/academic_stress_efa.csv)</span></span>
 <span id="cb13-192"><a href="#cb13-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-193"><a href="#cb13-193" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">academic_stress_efa.csv</span><span class="co">](../data/academic_stress_efa.csv)</span></span>
-<span id="cb13-194"><a href="#cb13-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-195"><a href="#cb13-195" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-5, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-196"><a href="#cb13-196" aria-hidden="true" tabindex="-1"></a>stress <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/academic_stress_efa.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(item1<span class="sc">:</span>item15)</span>
+<span id="cb13-193"><a href="#cb13-193" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-5, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-194"><a href="#cb13-194" aria-hidden="true" tabindex="-1"></a>stress <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/academic_stress_efa.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(item1<span class="sc">:</span>item15)</span>
+<span id="cb13-195"><a href="#cb13-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-196"><a href="#cb13-196" aria-hidden="true" tabindex="-1"></a><span class="fu">eigen</span>(<span class="fu">cor</span>(stress))<span class="sc">$</span>values</span>
 <span id="cb13-197"><a href="#cb13-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-198"><a href="#cb13-198" aria-hidden="true" tabindex="-1"></a><span class="fu">eigen</span>(<span class="fu">cor</span>(stress))<span class="sc">$</span>values</span>
-<span id="cb13-199"><a href="#cb13-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-200"><a href="#cb13-200" aria-hidden="true" tabindex="-1"></a>efa <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">fa</span>(stress, <span class="at">nfactors =</span> <span class="dv">3</span>, <span class="at">fm =</span> <span class="st">"ml"</span>, <span class="at">rotate =</span> <span class="st">"oblimin"</span>)</span>
-<span id="cb13-201"><a href="#cb13-201" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(efa<span class="sc">$</span>loadings, <span class="at">cutoff =</span> <span class="dv">0</span>)     <span class="co"># pattern matrix</span></span>
-<span id="cb13-202"><a href="#cb13-202" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(efa<span class="sc">$</span>communality, <span class="dv">2</span>)</span>
-<span id="cb13-203"><a href="#cb13-203" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(efa<span class="sc">$</span>Phi, <span class="dv">2</span>)                   <span class="co"># factor correlations</span></span>
-<span id="cb13-204"><a href="#cb13-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-205"><a href="#cb13-205" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">principal</span>(stress, <span class="at">nfactors =</span> <span class="dv">3</span>, <span class="at">rotate =</span> <span class="st">"oblimin"</span>)</span>
-<span id="cb13-206"><a href="#cb13-206" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(pca<span class="sc">$</span>loadings, <span class="at">cutoff =</span> <span class="dv">0</span>)</span>
-<span id="cb13-207"><a href="#cb13-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-198"><a href="#cb13-198" aria-hidden="true" tabindex="-1"></a>efa <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">fa</span>(stress, <span class="at">nfactors =</span> <span class="dv">3</span>, <span class="at">fm =</span> <span class="st">"ml"</span>, <span class="at">rotate =</span> <span class="st">"oblimin"</span>)</span>
+<span id="cb13-199"><a href="#cb13-199" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(efa<span class="sc">$</span>loadings, <span class="at">cutoff =</span> <span class="dv">0</span>)     <span class="co"># pattern matrix</span></span>
+<span id="cb13-200"><a href="#cb13-200" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(efa<span class="sc">$</span>communality, <span class="dv">2</span>)</span>
+<span id="cb13-201"><a href="#cb13-201" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(efa<span class="sc">$</span>Phi, <span class="dv">2</span>)                   <span class="co"># factor correlations</span></span>
+<span id="cb13-202"><a href="#cb13-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-203"><a href="#cb13-203" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">principal</span>(stress, <span class="at">nfactors =</span> <span class="dv">3</span>, <span class="at">rotate =</span> <span class="st">"oblimin"</span>)</span>
+<span id="cb13-204"><a href="#cb13-204" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(pca<span class="sc">$</span>loadings, <span class="at">cutoff =</span> <span class="dv">0</span>)</span>
+<span id="cb13-205"><a href="#cb13-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-206"><a href="#cb13-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-207"><a href="#cb13-207" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weeklies 6 and 7: Confirmatory Factor Analysis and Invariance</span></span>
 <span id="cb13-208"><a href="#cb13-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-209"><a href="#cb13-209" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weeklies 6 and 7: Confirmatory Factor Analysis and Invariance</span></span>
+<span id="cb13-209"><a href="#cb13-209" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">academic_stress_cfa.csv</span><span class="co">](../data/academic_stress_cfa.csv)</span></span>
 <span id="cb13-210"><a href="#cb13-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-211"><a href="#cb13-211" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">academic_stress_cfa.csv</span><span class="co">](../data/academic_stress_cfa.csv)</span></span>
-<span id="cb13-212"><a href="#cb13-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-213"><a href="#cb13-213" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-6, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-214"><a href="#cb13-214" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
-<span id="cb13-215"><a href="#cb13-215" aria-hidden="true" tabindex="-1"></a>stress2 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/academic_stress_cfa.csv"</span>)</span>
-<span id="cb13-216"><a href="#cb13-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-217"><a href="#cb13-217" aria-hidden="true" tabindex="-1"></a>three_factor <span class="ot">&lt;-</span> <span class="st">'</span></span>
-<span id="cb13-218"><a href="#cb13-218" aria-hidden="true" tabindex="-1"></a><span class="st">  cognitive  =~ item1  + item2  + item3  + item4  + item5</span></span>
-<span id="cb13-219"><a href="#cb13-219" aria-hidden="true" tabindex="-1"></a><span class="st">  affective  =~ item6  + item7  + item8  + item9  + item10</span></span>
-<span id="cb13-220"><a href="#cb13-220" aria-hidden="true" tabindex="-1"></a><span class="st">  behavioral =~ item11 + item12 + item13 + item14 + item15</span></span>
-<span id="cb13-221"><a href="#cb13-221" aria-hidden="true" tabindex="-1"></a><span class="st">'</span></span>
-<span id="cb13-222"><a href="#cb13-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-223"><a href="#cb13-223" aria-hidden="true" tabindex="-1"></a><span class="co"># std.lv = TRUE fixes each factor variance to 1</span></span>
-<span id="cb13-224"><a href="#cb13-224" aria-hidden="true" tabindex="-1"></a>fit_b <span class="ot">&lt;-</span> <span class="fu">cfa</span>(three_factor, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-225"><a href="#cb13-225" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_b, <span class="at">standardized =</span> <span class="cn">TRUE</span>, <span class="at">rsquare =</span> <span class="cn">TRUE</span>)   <span class="co"># use the Std.all column</span></span>
-<span id="cb13-226"><a href="#cb13-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-211"><a href="#cb13-211" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-6, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-212"><a href="#cb13-212" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
+<span id="cb13-213"><a href="#cb13-213" aria-hidden="true" tabindex="-1"></a>stress2 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/academic_stress_cfa.csv"</span>)</span>
+<span id="cb13-214"><a href="#cb13-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-215"><a href="#cb13-215" aria-hidden="true" tabindex="-1"></a>three_factor <span class="ot">&lt;-</span> <span class="st">'</span></span>
+<span id="cb13-216"><a href="#cb13-216" aria-hidden="true" tabindex="-1"></a><span class="st">  cognitive  =~ item1  + item2  + item3  + item4  + item5</span></span>
+<span id="cb13-217"><a href="#cb13-217" aria-hidden="true" tabindex="-1"></a><span class="st">  affective  =~ item6  + item7  + item8  + item9  + item10</span></span>
+<span id="cb13-218"><a href="#cb13-218" aria-hidden="true" tabindex="-1"></a><span class="st">  behavioral =~ item11 + item12 + item13 + item14 + item15</span></span>
+<span id="cb13-219"><a href="#cb13-219" aria-hidden="true" tabindex="-1"></a><span class="st">'</span></span>
+<span id="cb13-220"><a href="#cb13-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-221"><a href="#cb13-221" aria-hidden="true" tabindex="-1"></a><span class="co"># std.lv = TRUE fixes each factor variance to 1</span></span>
+<span id="cb13-222"><a href="#cb13-222" aria-hidden="true" tabindex="-1"></a>fit_b <span class="ot">&lt;-</span> <span class="fu">cfa</span>(three_factor, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-223"><a href="#cb13-223" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_b, <span class="at">standardized =</span> <span class="cn">TRUE</span>, <span class="at">rsquare =</span> <span class="cn">TRUE</span>)   <span class="co"># use the Std.all column</span></span>
+<span id="cb13-224"><a href="#cb13-224" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-225"><a href="#cb13-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-226"><a href="#cb13-226" aria-hidden="true" tabindex="-1"></a>For Weekly 7, replace the two question marks in Model C with the items you choose.</span>
 <span id="cb13-227"><a href="#cb13-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-228"><a href="#cb13-228" aria-hidden="true" tabindex="-1"></a>For Weekly 7, replace the two question marks in Model C with the items you choose.</span>
-<span id="cb13-229"><a href="#cb13-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-230"><a href="#cb13-230" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-7, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-231"><a href="#cb13-231" aria-hidden="true" tabindex="-1"></a>fit_indices <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"chisq"</span>, <span class="st">"df"</span>, <span class="st">"pvalue"</span>, <span class="st">"cfi"</span>, <span class="st">"rmsea"</span>, <span class="st">"srmr"</span>)</span>
-<span id="cb13-232"><a href="#cb13-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-233"><a href="#cb13-233" aria-hidden="true" tabindex="-1"></a>one_factor <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"stress =~"</span>, <span class="fu">paste0</span>(<span class="st">"item"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">collapse =</span> <span class="st">" + "</span>))</span>
-<span id="cb13-234"><a href="#cb13-234" aria-hidden="true" tabindex="-1"></a>fit_a <span class="ot">&lt;-</span> <span class="fu">cfa</span>(one_factor, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-235"><a href="#cb13-235" aria-hidden="true" tabindex="-1"></a><span class="fu">fitMeasures</span>(fit_a, fit_indices)</span>
-<span id="cb13-236"><a href="#cb13-236" aria-hidden="true" tabindex="-1"></a><span class="fu">fitMeasures</span>(fit_b, fit_indices)</span>
+<span id="cb13-228"><a href="#cb13-228" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-7, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-229"><a href="#cb13-229" aria-hidden="true" tabindex="-1"></a>fit_indices <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"chisq"</span>, <span class="st">"df"</span>, <span class="st">"pvalue"</span>, <span class="st">"cfi"</span>, <span class="st">"rmsea"</span>, <span class="st">"srmr"</span>)</span>
+<span id="cb13-230"><a href="#cb13-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-231"><a href="#cb13-231" aria-hidden="true" tabindex="-1"></a>one_factor <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"stress =~"</span>, <span class="fu">paste0</span>(<span class="st">"item"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">collapse =</span> <span class="st">" + "</span>))</span>
+<span id="cb13-232"><a href="#cb13-232" aria-hidden="true" tabindex="-1"></a>fit_a <span class="ot">&lt;-</span> <span class="fu">cfa</span>(one_factor, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-233"><a href="#cb13-233" aria-hidden="true" tabindex="-1"></a><span class="fu">fitMeasures</span>(fit_a, fit_indices)</span>
+<span id="cb13-234"><a href="#cb13-234" aria-hidden="true" tabindex="-1"></a><span class="fu">fitMeasures</span>(fit_b, fit_indices)</span>
+<span id="cb13-235"><a href="#cb13-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-236"><a href="#cb13-236" aria-hidden="true" tabindex="-1"></a><span class="fu">modindices</span>(fit_b, <span class="at">sort. =</span> <span class="cn">TRUE</span>, <span class="at">maximum.number =</span> <span class="dv">5</span>)</span>
 <span id="cb13-237"><a href="#cb13-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-238"><a href="#cb13-238" aria-hidden="true" tabindex="-1"></a><span class="fu">modindices</span>(fit_b, <span class="at">sort. =</span> <span class="cn">TRUE</span>, <span class="at">maximum.number =</span> <span class="dv">5</span>)</span>
-<span id="cb13-239"><a href="#cb13-239" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-240"><a href="#cb13-240" aria-hidden="true" tabindex="-1"></a>model_c <span class="ot">&lt;-</span> <span class="fu">paste</span>(three_factor, <span class="st">"item? ~~ item?"</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb13-241"><a href="#cb13-241" aria-hidden="true" tabindex="-1"></a>fit_c <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-242"><a href="#cb13-242" aria-hidden="true" tabindex="-1"></a><span class="fu">fitMeasures</span>(fit_c, fit_indices)</span>
-<span id="cb13-243"><a href="#cb13-243" aria-hidden="true" tabindex="-1"></a><span class="fu">standardizedSolution</span>(fit_c)</span>
-<span id="cb13-244"><a href="#cb13-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-245"><a href="#cb13-245" aria-hidden="true" tabindex="-1"></a><span class="co"># Invariance across level</span></span>
-<span id="cb13-246"><a href="#cb13-246" aria-hidden="true" tabindex="-1"></a>configural <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>, <span class="at">group =</span> <span class="st">"level"</span>)</span>
-<span id="cb13-247"><a href="#cb13-247" aria-hidden="true" tabindex="-1"></a>metric     <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>, <span class="at">group =</span> <span class="st">"level"</span>,</span>
-<span id="cb13-248"><a href="#cb13-248" aria-hidden="true" tabindex="-1"></a>                  <span class="at">group.equal =</span> <span class="st">"loadings"</span>)</span>
-<span id="cb13-249"><a href="#cb13-249" aria-hidden="true" tabindex="-1"></a>scalar     <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>, <span class="at">group =</span> <span class="st">"level"</span>,</span>
-<span id="cb13-250"><a href="#cb13-250" aria-hidden="true" tabindex="-1"></a>                  <span class="at">group.equal =</span> <span class="fu">c</span>(<span class="st">"loadings"</span>, <span class="st">"intercepts"</span>))</span>
-<span id="cb13-251"><a href="#cb13-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-252"><a href="#cb13-252" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">configural =</span> configural, <span class="at">metric =</span> metric, <span class="at">scalar =</span> scalar),</span>
-<span id="cb13-253"><a href="#cb13-253" aria-hidden="true" tabindex="-1"></a>       fitMeasures, <span class="at">fit.measures =</span> fit_indices)</span>
-<span id="cb13-254"><a href="#cb13-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-255"><a href="#cb13-255" aria-hidden="true" tabindex="-1"></a><span class="co"># Item intercepts for each group in the metric model</span></span>
-<span id="cb13-256"><a href="#cb13-256" aria-hidden="true" tabindex="-1"></a><span class="fu">parameterEstimates</span>(metric) <span class="sc">|&gt;</span></span>
-<span id="cb13-257"><a href="#cb13-257" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(op <span class="sc">==</span> <span class="st">"~1"</span>, <span class="fu">str_detect</span>(lhs, <span class="st">"item"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb13-258"><a href="#cb13-258" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(lhs, group, est) <span class="sc">|&gt;</span></span>
-<span id="cb13-259"><a href="#cb13-259" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> group, <span class="at">values_from =</span> est)</span>
-<span id="cb13-260"><a href="#cb13-260" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-238"><a href="#cb13-238" aria-hidden="true" tabindex="-1"></a>model_c <span class="ot">&lt;-</span> <span class="fu">paste</span>(three_factor, <span class="st">"item? ~~ item?"</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-239"><a href="#cb13-239" aria-hidden="true" tabindex="-1"></a>fit_c <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-240"><a href="#cb13-240" aria-hidden="true" tabindex="-1"></a><span class="fu">fitMeasures</span>(fit_c, fit_indices)</span>
+<span id="cb13-241"><a href="#cb13-241" aria-hidden="true" tabindex="-1"></a><span class="fu">standardizedSolution</span>(fit_c)</span>
+<span id="cb13-242"><a href="#cb13-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-243"><a href="#cb13-243" aria-hidden="true" tabindex="-1"></a><span class="co"># Invariance across level</span></span>
+<span id="cb13-244"><a href="#cb13-244" aria-hidden="true" tabindex="-1"></a>configural <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>, <span class="at">group =</span> <span class="st">"level"</span>)</span>
+<span id="cb13-245"><a href="#cb13-245" aria-hidden="true" tabindex="-1"></a>metric     <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>, <span class="at">group =</span> <span class="st">"level"</span>,</span>
+<span id="cb13-246"><a href="#cb13-246" aria-hidden="true" tabindex="-1"></a>                  <span class="at">group.equal =</span> <span class="st">"loadings"</span>)</span>
+<span id="cb13-247"><a href="#cb13-247" aria-hidden="true" tabindex="-1"></a>scalar     <span class="ot">&lt;-</span> <span class="fu">cfa</span>(model_c, <span class="at">data =</span> stress2, <span class="at">std.lv =</span> <span class="cn">TRUE</span>, <span class="at">group =</span> <span class="st">"level"</span>,</span>
+<span id="cb13-248"><a href="#cb13-248" aria-hidden="true" tabindex="-1"></a>                  <span class="at">group.equal =</span> <span class="fu">c</span>(<span class="st">"loadings"</span>, <span class="st">"intercepts"</span>))</span>
+<span id="cb13-249"><a href="#cb13-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-250"><a href="#cb13-250" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">configural =</span> configural, <span class="at">metric =</span> metric, <span class="at">scalar =</span> scalar),</span>
+<span id="cb13-251"><a href="#cb13-251" aria-hidden="true" tabindex="-1"></a>       fitMeasures, <span class="at">fit.measures =</span> fit_indices)</span>
+<span id="cb13-252"><a href="#cb13-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-253"><a href="#cb13-253" aria-hidden="true" tabindex="-1"></a><span class="co"># Item intercepts for each group in the metric model</span></span>
+<span id="cb13-254"><a href="#cb13-254" aria-hidden="true" tabindex="-1"></a><span class="fu">parameterEstimates</span>(metric) <span class="sc">|&gt;</span></span>
+<span id="cb13-255"><a href="#cb13-255" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(op <span class="sc">==</span> <span class="st">"~1"</span>, <span class="fu">str_detect</span>(lhs, <span class="st">"item"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb13-256"><a href="#cb13-256" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(lhs, group, est) <span class="sc">|&gt;</span></span>
+<span id="cb13-257"><a href="#cb13-257" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> group, <span class="at">values_from =</span> est)</span>
+<span id="cb13-258"><a href="#cb13-258" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-259"><a href="#cb13-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-260"><a href="#cb13-260" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 8: Item Analysis</span></span>
 <span id="cb13-261"><a href="#cb13-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-262"><a href="#cb13-262" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 8: Item Analysis</span></span>
+<span id="cb13-262"><a href="#cb13-262" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">methods_quiz.csv</span><span class="co">](../data/methods_quiz.csv)</span></span>
 <span id="cb13-263"><a href="#cb13-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-264"><a href="#cb13-264" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">methods_quiz.csv</span><span class="co">](../data/methods_quiz.csv)</span></span>
-<span id="cb13-265"><a href="#cb13-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-266"><a href="#cb13-266" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-8, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-267"><a href="#cb13-267" aria-hidden="true" tabindex="-1"></a>quiz_file <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/methods_quiz.csv"</span>)</span>
-<span id="cb13-268"><a href="#cb13-268" aria-hidden="true" tabindex="-1"></a>quiz      <span class="ot">&lt;-</span> <span class="fu">select</span>(quiz_file, q1<span class="sc">:</span>q12)</span>
+<span id="cb13-264"><a href="#cb13-264" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-8, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-265"><a href="#cb13-265" aria-hidden="true" tabindex="-1"></a>quiz_file <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/methods_quiz.csv"</span>)</span>
+<span id="cb13-266"><a href="#cb13-266" aria-hidden="true" tabindex="-1"></a>quiz      <span class="ot">&lt;-</span> <span class="fu">select</span>(quiz_file, q1<span class="sc">:</span>q12)</span>
+<span id="cb13-267"><a href="#cb13-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-268"><a href="#cb13-268" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(quiz), <span class="dv">2</span>)            <span class="co"># proportion correct</span></span>
 <span id="cb13-269"><a href="#cb13-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-270"><a href="#cb13-270" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(quiz), <span class="dv">2</span>)            <span class="co"># proportion correct</span></span>
-<span id="cb13-271"><a href="#cb13-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-272"><a href="#cb13-272" aria-hidden="true" tabindex="-1"></a>item_stats <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">alpha</span>(quiz)</span>
-<span id="cb13-273"><a href="#cb13-273" aria-hidden="true" tabindex="-1"></a>item_stats<span class="sc">$</span>total<span class="sc">$</span>raw_alpha</span>
-<span id="cb13-274"><a href="#cb13-274" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(item_stats<span class="sc">$</span>item.stats[, <span class="st">"r.drop"</span>, <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="dv">2</span>)   <span class="co"># item-rest correlations</span></span>
-<span id="cb13-275"><a href="#cb13-275" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-270"><a href="#cb13-270" aria-hidden="true" tabindex="-1"></a>item_stats <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">alpha</span>(quiz)</span>
+<span id="cb13-271"><a href="#cb13-271" aria-hidden="true" tabindex="-1"></a>item_stats<span class="sc">$</span>total<span class="sc">$</span>raw_alpha</span>
+<span id="cb13-272"><a href="#cb13-272" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(item_stats<span class="sc">$</span>item.stats[, <span class="st">"r.drop"</span>, <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="dv">2</span>)   <span class="co"># item-rest correlations</span></span>
+<span id="cb13-273"><a href="#cb13-273" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-274"><a href="#cb13-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-275"><a href="#cb13-275" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 9: Item Response Theory (Optional)</span></span>
 <span id="cb13-276"><a href="#cb13-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-277"><a href="#cb13-277" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 9: Item Response Theory (Optional)</span></span>
+<span id="cb13-277"><a href="#cb13-277" aria-hidden="true" tabindex="-1"></a>The results are printed in the assignment. To produce them yourself, first correct the scoring of q9 with the answer you identified in Weekly 8.</span>
 <span id="cb13-278"><a href="#cb13-278" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-279"><a href="#cb13-279" aria-hidden="true" tabindex="-1"></a>The results are printed in the assignment. To produce them yourself, first correct the scoring of q9 with the answer you identified in Weekly 8.</span>
-<span id="cb13-280"><a href="#cb13-280" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-281"><a href="#cb13-281" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-9, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-282"><a href="#cb13-282" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mirt)</span>
-<span id="cb13-283"><a href="#cb13-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-284"><a href="#cb13-284" aria-hidden="true" tabindex="-1"></a>correct_q9 <span class="ot">&lt;-</span> <span class="st">"?"</span>                   <span class="co"># your answer from Weekly 8</span></span>
-<span id="cb13-285"><a href="#cb13-285" aria-hidden="true" tabindex="-1"></a>quiz <span class="ot">&lt;-</span> <span class="fu">mutate</span>(quiz, <span class="at">q9 =</span> <span class="fu">as.integer</span>(quiz_file<span class="sc">$</span>q9_choice <span class="sc">==</span> correct_q9))</span>
-<span id="cb13-286"><a href="#cb13-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-287"><a href="#cb13-287" aria-hidden="true" tabindex="-1"></a>irt <span class="ot">&lt;-</span> <span class="fu">mirt</span>(quiz, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PL"</span>)</span>
-<span id="cb13-288"><a href="#cb13-288" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(irt, <span class="at">IRTpars =</span> <span class="cn">TRUE</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items   <span class="co"># a and b</span></span>
-<span id="cb13-289"><a href="#cb13-289" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(irt, <span class="at">type =</span> <span class="st">"trace"</span>, <span class="at">which.items =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">10</span>), <span class="at">facet_items =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb13-290"><a href="#cb13-290" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(irt, <span class="at">type =</span> <span class="st">"SE"</span>)</span>
-<span id="cb13-291"><a href="#cb13-291" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-279"><a href="#cb13-279" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-9, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-280"><a href="#cb13-280" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mirt)</span>
+<span id="cb13-281"><a href="#cb13-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-282"><a href="#cb13-282" aria-hidden="true" tabindex="-1"></a>correct_q9 <span class="ot">&lt;-</span> <span class="st">"?"</span>                   <span class="co"># your answer from Weekly 8</span></span>
+<span id="cb13-283"><a href="#cb13-283" aria-hidden="true" tabindex="-1"></a>quiz <span class="ot">&lt;-</span> <span class="fu">mutate</span>(quiz, <span class="at">q9 =</span> <span class="fu">as.integer</span>(quiz_file<span class="sc">$</span>q9_choice <span class="sc">==</span> correct_q9))</span>
+<span id="cb13-284"><a href="#cb13-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-285"><a href="#cb13-285" aria-hidden="true" tabindex="-1"></a>irt <span class="ot">&lt;-</span> <span class="fu">mirt</span>(quiz, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PL"</span>)</span>
+<span id="cb13-286"><a href="#cb13-286" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(irt, <span class="at">IRTpars =</span> <span class="cn">TRUE</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items   <span class="co"># a and b</span></span>
+<span id="cb13-287"><a href="#cb13-287" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(irt, <span class="at">type =</span> <span class="st">"trace"</span>, <span class="at">which.items =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">10</span>), <span class="at">facet_items =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-288"><a href="#cb13-288" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(irt, <span class="at">type =</span> <span class="st">"SE"</span>)</span>
+<span id="cb13-289"><a href="#cb13-289" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-290"><a href="#cb13-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-291"><a href="#cb13-291" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 10: Differential Item Functioning</span></span>
 <span id="cb13-292"><a href="#cb13-292" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-293"><a href="#cb13-293" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 10: Differential Item Functioning</span></span>
+<span id="cb13-293"><a href="#cb13-293" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">reading_dif.csv</span><span class="co">](../data/reading_dif.csv)</span></span>
 <span id="cb13-294"><a href="#cb13-294" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-295"><a href="#cb13-295" aria-hidden="true" tabindex="-1"></a>Data: <span class="co">[</span><span class="ot">reading_dif.csv</span><span class="co">](../data/reading_dif.csv)</span></span>
-<span id="cb13-296"><a href="#cb13-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-297"><a href="#cb13-297" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-10, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-298"><a href="#cb13-298" aria-hidden="true" tabindex="-1"></a>reading <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/reading_dif.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-299"><a href="#cb13-299" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">rowSums</span>(<span class="fu">across</span>(item1<span class="sc">:</span>item12)))</span>
+<span id="cb13-295"><a href="#cb13-295" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-10, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-296"><a href="#cb13-296" aria-hidden="true" tabindex="-1"></a>reading <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/reading_dif.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-297"><a href="#cb13-297" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">rowSums</span>(<span class="fu">across</span>(item1<span class="sc">:</span>item12)))</span>
+<span id="cb13-298"><a href="#cb13-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-299"><a href="#cb13-299" aria-hidden="true" tabindex="-1"></a>reading <span class="sc">|&gt;</span> <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">M =</span> <span class="fu">mean</span>(total), <span class="at">SD =</span> <span class="fu">sd</span>(total))</span>
 <span id="cb13-300"><a href="#cb13-300" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-301"><a href="#cb13-301" aria-hidden="true" tabindex="-1"></a>reading <span class="sc">|&gt;</span> <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">M =</span> <span class="fu">mean</span>(total), <span class="at">SD =</span> <span class="fu">sd</span>(total))</span>
-<span id="cb13-302"><a href="#cb13-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-303"><a href="#cb13-303" aria-hidden="true" tabindex="-1"></a><span class="co"># One item at a time. Change item3 to the item you need.</span></span>
-<span id="cb13-304"><a href="#cb13-304" aria-hidden="true" tabindex="-1"></a>run1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(item3 <span class="sc">~</span> total <span class="sc">+</span> group, <span class="at">data =</span> reading, <span class="at">family =</span> binomial)</span>
-<span id="cb13-305"><a href="#cb13-305" aria-hidden="true" tabindex="-1"></a>run2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(item3 <span class="sc">~</span> total <span class="sc">*</span> group, <span class="at">data =</span> reading, <span class="at">family =</span> binomial)</span>
-<span id="cb13-306"><a href="#cb13-306" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-307"><a href="#cb13-307" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(run1)</span>
-<span id="cb13-308"><a href="#cb13-308" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(run1))      <span class="co"># odds ratios</span></span>
-<span id="cb13-309"><a href="#cb13-309" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(run2)        <span class="co"># look at total:group</span></span>
-<span id="cb13-310"><a href="#cb13-310" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-301"><a href="#cb13-301" aria-hidden="true" tabindex="-1"></a><span class="co"># One item at a time. Change item3 to the item you need.</span></span>
+<span id="cb13-302"><a href="#cb13-302" aria-hidden="true" tabindex="-1"></a>run1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(item3 <span class="sc">~</span> total <span class="sc">+</span> group, <span class="at">data =</span> reading, <span class="at">family =</span> binomial)</span>
+<span id="cb13-303"><a href="#cb13-303" aria-hidden="true" tabindex="-1"></a>run2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(item3 <span class="sc">~</span> total <span class="sc">*</span> group, <span class="at">data =</span> reading, <span class="at">family =</span> binomial)</span>
+<span id="cb13-304"><a href="#cb13-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-305"><a href="#cb13-305" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(run1)</span>
+<span id="cb13-306"><a href="#cb13-306" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(run1))      <span class="co"># odds ratios</span></span>
+<span id="cb13-307"><a href="#cb13-307" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(run2)        <span class="co"># look at total:group</span></span>
+<span id="cb13-308"><a href="#cb13-308" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-309"><a href="#cb13-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-310"><a href="#cb13-310" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 11: Diagnostic Accuracy</span></span>
 <span id="cb13-311"><a href="#cb13-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-312"><a href="#cb13-312" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weekly 11: Diagnostic Accuracy</span></span>
+<span id="cb13-312"><a href="#cb13-312" aria-hidden="true" tabindex="-1"></a>The data file is on Canvas. It comes from Youngstrom (2014).</span>
 <span id="cb13-313"><a href="#cb13-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-314"><a href="#cb13-314" aria-hidden="true" tabindex="-1"></a>The data file is on Canvas. It comes from Youngstrom (2014).</span>
-<span id="cb13-315"><a href="#cb13-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-316"><a href="#cb13-316" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-11, eval=FALSE, echo=TRUE}</span></span>
-<span id="cb13-317"><a href="#cb13-317" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pROC)</span>
-<span id="cb13-318"><a href="#cb13-318" aria-hidden="true" tabindex="-1"></a>mood <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mood_disorder.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-319"><a href="#cb13-319" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">positive =</span> <span class="fu">as.integer</span>(int_t <span class="sc">&gt;=</span> <span class="dv">68</span>))</span>
+<span id="cb13-314"><a href="#cb13-314" aria-hidden="true" tabindex="-1"></a><span class="in">```{r guide-weekly-11, eval=FALSE, echo=TRUE}</span></span>
+<span id="cb13-315"><a href="#cb13-315" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pROC)</span>
+<span id="cb13-316"><a href="#cb13-316" aria-hidden="true" tabindex="-1"></a>mood <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mood_disorder.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-317"><a href="#cb13-317" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">positive =</span> <span class="fu">as.integer</span>(int_t <span class="sc">&gt;=</span> <span class="dv">68</span>))</span>
+<span id="cb13-318"><a href="#cb13-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-319"><a href="#cb13-319" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">positive =</span> mood<span class="sc">$</span>positive, <span class="at">mood =</span> mood<span class="sc">$</span>mood)</span>
 <span id="cb13-320"><a href="#cb13-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-321"><a href="#cb13-321" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">positive =</span> mood<span class="sc">$</span>positive, <span class="at">mood =</span> mood<span class="sc">$</span>mood)</span>
-<span id="cb13-322"><a href="#cb13-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-323"><a href="#cb13-323" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(<span class="fu">roc</span>(mood<span class="sc">$</span>mood, mood<span class="sc">$</span>int_t,      <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">direction =</span> <span class="st">"&lt;"</span>))</span>
-<span id="cb13-324"><a href="#cb13-324" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(<span class="fu">roc</span>(mood<span class="sc">$</span>mood, mood<span class="sc">$</span>int_raw,    <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">direction =</span> <span class="st">"&lt;"</span>))</span>
-<span id="cb13-325"><a href="#cb13-325" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(<span class="fu">roc</span>(mood<span class="sc">$</span>mood, mood<span class="sc">$</span>affect_raw, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">direction =</span> <span class="st">"&lt;"</span>))</span>
-<span id="cb13-326"><a href="#cb13-326" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb13-321"><a href="#cb13-321" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(<span class="fu">roc</span>(mood<span class="sc">$</span>mood, mood<span class="sc">$</span>int_t,      <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">direction =</span> <span class="st">"&lt;"</span>))</span>
+<span id="cb13-322"><a href="#cb13-322" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(<span class="fu">roc</span>(mood<span class="sc">$</span>mood, mood<span class="sc">$</span>int_raw,    <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">direction =</span> <span class="st">"&lt;"</span>))</span>
+<span id="cb13-323"><a href="#cb13-323" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(<span class="fu">roc</span>(mood<span class="sc">$</span>mood, mood<span class="sc">$</span>affect_raw, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">direction =</span> <span class="st">"&lt;"</span>))</span>
+<span id="cb13-324"><a href="#cb13-324" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

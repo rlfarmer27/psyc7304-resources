@@ -59,7 +59,7 @@ Classical test theory, or CTT, gives a good answer to the first question. It is 
 
 Imagine that a student named Maya could take the same ability test thousands of times, with no memory of the earlier testings, no practice, and no fatigue. Her scores would not all be the same. She would guess well on one occasion and badly on another, misread a question, or get distracted by a noise in the hall. The scores would pile up around some central value.
 
-That central value is Maya's **true score**: the average, or *expected*, score a person would get over endless independent repetitions of a specified measurement procedure [@lordStatisticalTheoriesMental1968]. The difference between any one score and the true score is **error**:
+That central value is Maya's **true score**, which is the average, or *expected*, score a person would get over endless independent repetitions of a specified measurement procedure [@lordStatisticalTheoriesMental1968]. The difference between any one score and the true score is **error**:
 
 $$X = T + E$$
 
@@ -107,7 +107,7 @@ kable(ctt_claims) |>
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = TRUE)
 ```
 
-The first two rows show how narrow the claim is. CTT does claim something: a score has a stable part, the long-run average, and a part that varies around it. That commits us to treating any single score as one draw from many possible ones. But the equation alone cannot turn out to be wrong, because error is defined as whatever the true score leaves over.
+The first two rows show how narrow the claim is. CTT does claim that a score has a stable part, the long-run average, and a part that varies around it. That commits us to treating any single score as one draw from many possible ones. But the equation alone cannot turn out to be wrong, because error is defined as whatever the true score leaves over.
 
 CTT makes claims that data can contradict only when we add assumptions. Suppose we say that two forms of a test are **parallel**, meaning that each person has the same true score on both forms and the forms have equal error variances. Then the two forms should have the same mean and the same variance. If they do not, the assumption is wrong. If they do, it may still be wrong in ways that two forms cannot show.
 
@@ -166,7 +166,7 @@ The first three rows are *systematic error*, and only the last is *random error*
 
 ## What CTT Says About Reliability {#sec-reliability-variance}
 
-So far we have looked at one person. Reliability is a property of the scores of a group. People's observed scores differ for two reasons: they have different true scores, and each score contains some error. Because error is uncorrelated with true scores, the two sources add up:
+So far we have looked at one person. Reliability is a property of the scores of a group. People's observed scores differ because they have different true scores and because each score contains some error. Because error is uncorrelated with true scores, the two sources add up:
 
 $$\sigma^2_X = \sigma^2_T + \sigma^2_E$$
 
@@ -216,7 +216,7 @@ A reliability coefficient tells you how much of the difference among people's sc
 
 It does not say that the scores are accurate, or that they are about the attribute we care about. Anything the test gets wrong every time is part of the true score, so it counts toward reliability. Ana's math test could have a high coefficient and still understate her math.
 
-It also does not describe the test by itself. Reliability compares error with the differences among people, so the same amount of error gives a lower coefficient in a group whose members are much alike. "The test is reliable" leaves out what you need to know: for which scores, and in which group.
+It also does not describe the test by itself. Reliability compares error with the differences among people, so the same amount of error gives a lower coefficient in a group whose members are much alike. "The test is reliable" does not tell you for which scores or in which group.
 
 ### How it can be used
 
@@ -349,13 +349,13 @@ ggplot() +
   theme_void()
 ```
 
-The model on the right says that one variable is enough to account for the relationships among the tests. The tests are related because they share comprehension. Among people with the same level of comprehension, that relationship should disappear: a score on one test should tell you nothing more about a score on another. This is **local independence**, and it can turn out to be false. Two tests may still be related because both depend on decoding, or because they use the same item format. In a standard factor model, the claim implies a pattern in the correlations that we can check once there are enough tests. Two are not enough. Three is the bare minimum for estimating the model, but it takes four or more to test whether it fits. That is why the figure leaves room for Tests C and D. @sec-cfa-part1 explains the counting.
+The model on the right says that one variable is enough to account for the relationships among the tests. The tests are related because they share comprehension. Among people with the same level of comprehension, that relationship should disappear, so a score on one test should tell you nothing more about a score on another. This is **local independence**, and it can turn out to be false. Two tests may still be related because both depend on decoding, or because they use the same item format. In a standard factor model, the claim implies a pattern in the correlations that we can check once there are enough tests. Two are not enough. Three is the bare minimum for estimating the model, but it takes four or more to test whether it fits. That is why the figure leaves room for Tests C and D. @sec-cfa-part1 explains the counting.
 
-Be careful with the word *account*. The model says that one variable is enough to reproduce the correlations. It does not say what that variable is or how it leads to better scores. That takes a theory of comprehension: how vocabulary, background knowledge, and inference work together when someone reads.
+Be careful with the word *account*. The model says that one variable is enough to reproduce the correlations. It does not say what that variable is or how it leads to better scores. That takes a theory of comprehension that explains how vocabulary, background knowledge, and inference work together when someone reads.
 
 ### How the two fit together
 
-CTT and latent variable models are compatible, with some added assumptions. Suppose the model on the right holds, and comprehension stays stable across the testings that define the true score. Then each test's true score has two parts: one it shares with the other tests, and one that belongs to that test alone. Add random error, and the variance in scores has three parts. @tbl-same-reliability shows two invented tests with the same reliability.
+CTT and latent variable models are compatible, with some added assumptions. Suppose the model on the right holds, and comprehension stays stable across the testings that define the true score. Then each test's true score has one part that it shares with the other tests and one part that belongs to that test alone. Add random error, and the variance in scores has three parts. @tbl-same-reliability shows two invented tests with the same reliability.
 
 ```{r tbl-same-reliability}
 #| tbl-cap: "Two invented tests with the same reliability. The three parts are assumed to be uncorrelated."
@@ -391,7 +391,7 @@ Finally, latent variables in these models usually have no units of their own. Th
 Two tests of reading comprehension each have a reliability of .90. Their scores correlate .72.
 
 1. If we correct for random error, the correlation between their true scores is about .80. Does that show that the two tests measure the same thing? Explain.
-2. Give two different explanations for why the scores are related: one about what readers can do, and one about how the tests are built or given.
+2. Give two different explanations for why the scores are related, one about what readers can do and one about how the tests are built or given.
 3. Describe a study that would help you choose between them.
 :::
 
@@ -403,7 +403,7 @@ Two tests of reading comprehension each have a reliability of .90. Their scores 
 
 ## Summary
 
-Classical test theory makes a narrow claim: an observed score is a true score plus error, and the true score is the average a person would get over endless repetitions of a specified procedure. Whatever the procedure gets wrong in the same way every time is part of the true score.
+Classical test theory makes the narrow claim that an observed score is a true score plus error, and that the true score is the average a person would get over endless repetitions of a specified procedure. Whatever the procedure gets wrong in the same way every time is part of the true score.
 
 The theory is most useful when the question is how much a score would vary. Reliability answers by comparing error with the differences among people. The standard error of measurement answers in score points, which is what you need when you interpret one person's score or work near a cutoff. It is still an average from a group, so ask whether it fits the person in front of you.
 

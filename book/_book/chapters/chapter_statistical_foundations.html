@@ -585,7 +585,7 @@ Figure&nbsp;2.2: Variance as an average area, for five clients who attended 1, 3
 </div>
 </div>
 <p>Scores far from the mean count for much more than scores near it. The clients who attended 1 and 9 sessions are twice as far from the mean as the clients who attended 3 and 7, and their squares are four times as large. This is why one or two extreme scores can have a big effect on a variance.</p>
-<p>A variance is also hard to picture, because it is in squared units. No one attends 8 squared sessions. The <strong>standard deviation</strong> is the square root of the variance, which puts it back in the units we started with. In the figure, it is the side of the average square: √8, or 2.83 sessions. A standard deviation tells you roughly how far people tend to be from the mean. It is the unit that z-scores count in (<a href="#sec-scores" class="quarto-xref"><span>Section 2.2</span></a>).</p>
+<p>A variance is also hard to picture, because it is in squared units. No one attends 8 squared sessions. The <strong>standard deviation</strong> is the square root of the variance, which puts it back in the units we started with. In the figure, it is the side of the average square, which is √8, or 2.83 sessions. A standard deviation tells you roughly how far people tend to be from the mean. It is the unit that z-scores count in (<a href="#sec-scores" class="quarto-xref"><span>Section 2.2</span></a>).</p>
 <div class="more-to-know callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -708,7 +708,7 @@ Figure&nbsp;2.3: Covariance as an average signed area, for five clients. The row
 <section id="sec-variance-of-total" class="level3">
 <h3 class="anchored" data-anchor-id="sec-variance-of-total">Why the variance of a total matters</h3>
 <p>Most of the scores you will interpret are totals. When two people have different totals on an anxiety screener, we want to say that they differ in anxiety, and not just that they answered some questions differently. Looking at where the variance of the total comes from is a first step toward deciding whether we can.</p>
-<p>Totals differ from person to person for two reasons: each item varies on its own, and the items vary together. We can separate the two, because the variance of a sum is the two variances plus twice the covariance:</p>
+<p>Totals differ from person to person because each item varies on its own and because the items vary together. We can separate the two, because the variance of a sum is the two variances plus twice the covariance:</p>
 <p><span class="math display">\[\text{var}(X + Y) = \text{var}(X) + \text{var}(Y) + 2\,\text{cov}(X, Y)\]</span></p>
 <p>When the two quizzes followed the same pattern, their covariance was 1, so the variance of the total was 1 + 1 + 2(1) = 4.</p>
 <p>The same rule works for the six screener items. Their own variances add up to 4.8, and twice the covariances of every pair adds 8.1, for a total of 12.9. So about 63% of the variance in the total is there because people who report one symptom tend to report the others too.</p>
@@ -760,7 +760,7 @@ Figure&nbsp;2.5: Restriction of range. Among all applicants the test predicts pe
 <p>How well the GRE predicts success is still debated. One study concluded that GRE scores do not help predict who finishes a physics PhD <span class="citation" data-cites="millerTypicalPhysicsPhD2019">(<a href="../references.html#ref-millerTypicalPhysicsPhD2019" role="doc-biblioref">Miller et al., 2019</a>)</span>. A critic replied that the analysis had several errors, including restricted range and predictors that were highly correlated with each other <span class="citation" data-cites="weissmanGREScoresHelp2020">(<a href="../references.html#ref-weissmanGREScoresHelp2020" role="doc-biblioref">Weissman, 2020</a>)</span>. <a href="https://statmodeling.stat.columbia.edu/2020/12/14/debate-involving-a-bad-analysis-of-gre-scores/">This blog post</a> follows the debate.</p>
 <p>Adjusted correlations are estimates, and they depend on assumptions about people whose grades we never see. Still, when someone says that a test barely predicts success in graduate school, ask who was in the sample. Studies of clients referred to a clinic can run into the same problem.</p>
 <p>Combining groups can push a correlation the other way. In the screener, the average correlation among the six items is 0.34 for everyone together, but 0.28 in the community group and 0.30 in the clinic group. People from the clinic tend to score higher on every item, so part of the overall correlation reflects the difference between the groups. When a sample mixes groups, as many clinical studies do, check the correlation within each group too.</p>
-<p>Correlation answers one question: how closely do two sets of scores follow a straight line? It does not tell you whether raters agree, how often a decision based on a score is right (<a href="chapter_diagnostic_accuracy.html" class="quarto-xref"><span>Chapter 12</span></a>), or whether a score predicts the same outcome for different groups (<a href="chapter_bias_fairness.html" class="quarto-xref"><span>Chapter 11</span></a>).</p>
+<p>Correlation tells you how closely two sets of scores follow a straight line. It does not tell you whether raters agree, how often a decision based on a score is right (<a href="chapter_diagnostic_accuracy.html" class="quarto-xref"><span>Chapter 12</span></a>), or whether a score predicts the same outcome for different groups (<a href="chapter_bias_fairness.html" class="quarto-xref"><span>Chapter 11</span></a>).</p>
 </section>
 </section>
 <section id="reading-a-correlation-matrix" class="level2" data-number="2.5">
@@ -1033,7 +1033,7 @@ Table&nbsp;2.6: Two data errors and their effects on the simulated anxiety scree
 </figure>
 </div>
 </div>
-<p>The software gives no warning in either case. In practice the “file” may be one client’s test protocol, and the same advice applies: check the scoring before you interpret the score.</p>
+<p>The software gives no warning in either case. In practice the “file” may be one client’s test protocol, and the same advice applies. Check the scoring before you interpret the score.</p>
 </section>
 <section id="will-it-still-make-sense-in-two-years" class="level3">
 <h3 class="anchored" data-anchor-id="will-it-still-make-sense-in-two-years">Will it still make sense in two years?</h3>
@@ -2081,7 +2081,7 @@ Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., et al. (2016). The <span>F
 <span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a>Scores far from the mean count for much more than scores near it. The clients who attended 1 and 9 sessions are twice as far from the mean as the clients who attended 3 and 7, and their squares are four times as large. This is why one or two extreme scores can have a big effect on a variance.</span>
 <span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>A variance is also hard to picture, because it is in squared units. No one attends 8 squared sessions. The **standard deviation** is the square root of the variance, which puts it back in the units we started with. In the figure, it is the side of the average square: √8, or 2.83 sessions. A standard deviation tells you roughly how far people tend to be from the mean. It is the unit that z-scores count in (@sec-scores).</span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>A variance is also hard to picture, because it is in squared units. No one attends 8 squared sessions. The **standard deviation** is the square root of the variance, which puts it back in the units we started with. In the figure, it is the side of the average square, which is √8, or 2.83 sessions. A standard deviation tells you roughly how far people tend to be from the mean. It is the unit that z-scores count in (@sec-scores).</span>
 <span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>::: {.callout-note .more-to-know icon=false}</span>
 <span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why does my software say 10?</span></span>
@@ -2179,7 +2179,7 @@ Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., et al. (2016). The <span>F
 <span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a>Most of the scores you will interpret are totals. When two people have different totals on an anxiety screener, we want to say that they differ in anxiety, and not just that they answered some questions differently. Looking at where the variance of the total comes from is a first step toward deciding whether we can.</span>
 <span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a>Totals differ from person to person for two reasons: each item varies on its own, and the items vary together. We can separate the two, because the variance of a sum is the two variances plus twice the covariance:</span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a>Totals differ from person to person because each item varies on its own and because the items vary together. We can separate the two, because the variance of a sum is the two variances plus twice the covariance:</span>
 <span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a>$$\text{var}(X + Y) = \text{var}(X) + \text{var}(Y) + 2\,\text{cov}(X, Y)$$</span>
 <span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a></span>
@@ -2280,7 +2280,7 @@ Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., et al. (2016). The <span>F
 <span id="cb2-392"><a href="#cb2-392" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-393"><a href="#cb2-393" aria-hidden="true" tabindex="-1"></a>Combining groups can push a correlation the other way. In the screener, the average correlation among the six items is <span class="in">`r sprintf("%.2f", avg_item_r(screener))`</span> for everyone together, but <span class="in">`r sprintf("%.2f", avg_item_r(filter(screener, setting == "community")))`</span> in the community group and <span class="in">`r sprintf("%.2f", avg_item_r(filter(screener, setting == "clinic")))`</span> in the clinic group. People from the clinic tend to score higher on every item, so part of the overall correlation reflects the difference between the groups. When a sample mixes groups, as many clinical studies do, check the correlation within each group too.</span>
 <span id="cb2-394"><a href="#cb2-394" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a>Correlation answers one question: how closely do two sets of scores follow a straight line? It does not tell you whether raters agree, how often a decision based on a score is right (@sec-diagnostic-accuracy), or whether a score predicts the same outcome for different groups (@sec-bias-fairness).</span>
+<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a>Correlation tells you how closely two sets of scores follow a straight line. It does not tell you whether raters agree, how often a decision based on a score is right (@sec-diagnostic-accuracy), or whether a score predicts the same outcome for different groups (@sec-bias-fairness).</span>
 <span id="cb2-396"><a href="#cb2-396" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-397"><a href="#cb2-397" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading a Correlation Matrix</span></span>
 <span id="cb2-398"><a href="#cb2-398" aria-hidden="true" tabindex="-1"></a></span>
@@ -2548,7 +2548,7 @@ Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., et al. (2016). The <span>F
 <span id="cb2-660"><a href="#cb2-660" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"condensed"</span>), <span class="at">full_width =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb2-661"><a href="#cb2-661" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb2-662"><a href="#cb2-662" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-663"><a href="#cb2-663" aria-hidden="true" tabindex="-1"></a>The software gives no warning in either case. In practice the "file" may be one client's test protocol, and the same advice applies: check the scoring before you interpret the score.</span>
+<span id="cb2-663"><a href="#cb2-663" aria-hidden="true" tabindex="-1"></a>The software gives no warning in either case. In practice the "file" may be one client's test protocol, and the same advice applies. Check the scoring before you interpret the score.</span>
 <span id="cb2-664"><a href="#cb2-664" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-665"><a href="#cb2-665" aria-hidden="true" tabindex="-1"></a><span class="fu">### Will it still make sense in two years?</span></span>
 <span id="cb2-666"><a href="#cb2-666" aria-hidden="true" tabindex="-1"></a></span>

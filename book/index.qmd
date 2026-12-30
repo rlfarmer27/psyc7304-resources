@@ -4,7 +4,7 @@ This is a supplementary resource for PSYC 7304/8304: Measurement Theory and Psyc
 
 ## What This Resource Is
 
-Each chapter walks through the logic of a major topic in psychometrics, with R-based worked examples using simulated datasets. The emphasis is on interpretation: understanding what analyses mean, what they assume, and what they cannot tell you. Where full R code is provided, it can be expanded by clicking the code block. Students who want to replicate analyses can do so; students who want to follow the conceptual argument without running code can read the output as presented. The weekly assignments can be done in any program that runs the analysis. @sec-software-guide compares the options and has R code for each one.
+Each chapter walks through the logic of a major topic in psychometrics, with R-based worked examples using simulated datasets. The emphasis is on interpreting results, including what analyses mean, what they assume, and what they cannot tell you. Where full R code is provided, it can be expanded by clicking the code block. Students who want to replicate analyses can do so; students who want to follow the conceptual argument without running code can read the output as presented. The weekly assignments can be done in any program that runs the analysis. @sec-software-guide compares the options and has R code for each one.
 
 ## What This Resource Is Not
 
