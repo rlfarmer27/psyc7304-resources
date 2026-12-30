@@ -51,6 +51,8 @@ The assumptions these different approaches make are critical. If everyone scores
 
 Reliability also depends on how much people differ. Suppose a questionnaire has an error variance of 25 in two settings. In a specialty clinic, where everyone has serious symptoms, the total variance is 100, so reliability is `r nz(1 - 25/100)`. In a mixed community sample the total variance is 400, so reliability is `r nz(1 - 25/400)`. The scores contain the same amount of error in both places. The coefficient differs because it compares that error with the differences among people. "The test is reliable" therefore does not tell you for which scores or in which group. This is why it's critical for us to understand how a test (and really, the score you obtain from the test) will be used.
 
+Look at the distribution of scores before you trust any of these coefficients. When a symptom checklist is given to a whole school, most students score near the bottom, and a handful of high scorers can drive the result.
+
 ## One Kind of Score, Three Coefficients {#sec-which-coefficient}
 
 Consider supervisors' ratings of job performance. When we look at how well the items 'hang together', their reliability is about .86 (all estimates are averaged across studies); this is about consistency across items. When we look at how replicable they are from one time point to another, they're about .81; this is about stability over time. When we ask how well two (or more) supervisors' ratings of the same employee agree, they're about .52; this is about inter-rater agreement [@salgadoCorrectionsCriterionReliability2016]. The three averages come from different sets of studies, but each one is a reliability coefficient. If you read only the first, you would think these ratings contain little error. If you are about to be rated by a new supervisor, the third tells you more.
@@ -103,6 +105,8 @@ Here $r_{XX'}$ is the reliability of the test as it is now, and $r_{\text{new}}$
 ### What alpha assumes
 
 Alpha equals the reliability of a total score when three things hold: (a) the items share one dimension, (b) each item reflects that dimension to the same degree, and (c) the items' errors are unrelated. If some items reflect the dimension more strongly than others, alpha comes out too low, often by very little. If two items overlap for another reason, such as nearly identical wording, and we count that overlap as error, alpha can come out too high. A very high alpha is therefore worth a second look, because asking the same question six ways will produce a very high estimate that may not be especially useful.
+
+Alpha is also a poor choice for timed tests that many people do not finish. Items they never reached are all scored as wrong, which makes the items look more consistent than they are. Use a retest or an alternate form instead.
 
 Alpha does not show that the items measure one thing [@sijtsmaPartIIUse2021]. @fig-same-alpha shows two scales with eight items each.
 
@@ -211,6 +215,16 @@ tribble(
 
 The group averages barely moved, but some of the individual children did. About one child in six had a Fluid Reasoning score that differed by more than 15 points, a full standard deviation. This was a clinical sample and a long interval, so some of that may be real change. Either way, a single index score from two or three years ago is weak evidence about where a child stands today. This is worth noting when you want to make a decision that should last 3 or more years, like most educational classifications (the three-year reevaluation is common). Additionally, Watkins et al. (2022) found that when scores were combined to obtain profiles of high and low scores, the stability was even worse. This goes back to Kane's [-@kaneArgumentbasedApproachValidation2013] argument that how a score is to be used should drive how we evaluate it.
 
+```{r retest-ci}
+# 95% confidence interval for a correlation (Fisher's z)
+ci_r <- function(r, n) tanh(atanh(r) + c(-1.96, 1.96) / sqrt(n - 3))
+ci_fr <- ci_r(.69, 225)   # Fluid Reasoning
+ci_wm <- ci_r(.74, 225)   # Working Memory
+ci_50 <- ci_r(.69, 50)    # the same correlation in a small sample
+```
+
+These correlations are estimates too. With 225 children, a 95% confidence interval for the Fluid Reasoning correlation runs from about `r nz(ci_fr[1])` to `r nz(ci_fr[2])`, and the one for Working Memory from about `r nz(ci_wm[1])` to `r nz(ci_wm[2])`. Both include .70, so we cannot be sure which side of that benchmark either one falls on. With only 50 children, the interval around .69 would run from about `r nz(ci_50[1])` to `r nz(ci_50[2])`. The same is true of alpha, omega, and the other coefficients in this chapter. When one study reports .78 and another reports .83, look at the sample sizes before you conclude that they differ.
+
 ### Practice
 
 Taking a test can raise the next score. Across 50 studies of cognitive ability tests, retesting raised scores by an average of about a quarter of a standard deviation [@hausknechtRetestingSelectionMetaanalysis2007], or about 4 points on an IQ scale. If everyone gains the same amount, the correlation does not change at all, which is another reason to compare the means. Before you call a small gain an improvement, find out whether the person has taken the test before.
@@ -291,6 +305,10 @@ With the rare condition, each reviewer flagged 14 files, but they flagged the sa
 
 Real values can be sobering. In the DSM-5 field trials, two clinicians interviewed each patient separately. Kappa was .67 for posttraumatic stress disorder in adults and .61 for ADHD in children, but only .28 for major depressive disorder in adults [@regierDSM5FieldTrials2013]. Because the interviews took place on separate occasions, those values include differences between occasions as well as between clinicians.
 
+### When raters are not interchangeable {#sec-informants}
+
+Some raters are not meant to agree. Reports from parents, teachers, and children about the same child's mental health correlate only about .28 on average [@delosreyesValidityMultiInformantApproach2015]. Part of that is error, but children behave differently at home and at school, and each person sees only part of the day. Averaging their ratings, as we did with the supervisors, could hide what you most need to know. Before you call a disagreement error, ask whether the raters saw the same behavior in the same setting.
+
 ::: {.callout-note icon=false}
 ## Good enough? Agreement between raters
 
@@ -303,6 +321,8 @@ The ranges depend on which statistic you have [@hunsleyDevelopingCriteria2018, B
 | Excellent | .85 or higher | .90 or higher |
 
 By these ranges, the DSM-5 kappas for posttraumatic stress disorder (.67) and ADHD (.61) are adequate, and the one for major depressive disorder (.28) falls well short.
+
+The last column puts two different statistics together. A Pearson correlation ignores a gap between raters, just as an ICC for consistency does, so a high one does not show that the raters gave the same scores.
 
 Labels differ from one source to the next. Koo and Li [-@kooGuidelineSelectingReporting2016], whose labels you will use in Weekly 4, call an ICC of .76 good. Here it is only adequate. Report the number, and say whose label you are using.
 :::
@@ -402,7 +422,7 @@ The coefficient you put into the formula decides what counts as error. One from 
 
 ### An interval around the score {#sec-score-interval}
 
-Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student in @sec-ctt-latent-variables who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70. By the way, this means *you* can calculate a confidence interval for any score you use, even when the publisher or scoring software doesn't produce one for you. All you need is the SEM, or the standard deviation and the reliability. You should try it with MMPI scores sometime. You'll be ... surprised.
+Nothing so far has assumed anything about the shape of the errors. The usual interval does. It assumes that errors are roughly normal and that the SEM describes this person's scores reasonably well. If so, a 95% interval goes 1.96 SEMs in each direction from the observed score. For the student in @sec-ctt-latent-variables who scored 72, that is `r f1(int_obs[1])` to `r f1(int_obs[2])`. The cutoff of 70 is well inside it, so the score alone does not settle whether her true score is above or below 70. By the way, this means *you* can calculate a confidence interval for any score you use, even when the publisher or scoring software doesn't produce one for you. All you need is the SEM, or the standard deviation and the reliability. The standard deviation and the reliability have to come from the same group, though. In @sec-estimating-reliability, the clinic had a standard deviation of 10 and a reliability of .75, and the community sample had 20 and .94. Each pair gives an SEM of about 5. Mix the community's standard deviation with the clinic's reliability and you get 10, or twice the error that is really there. You should try calculating an interval with MMPI scores sometime. You'll be ... surprised.
 
 ::: {.callout-note}
 ## Why do we assume that errors are normal?
@@ -533,17 +553,17 @@ So the evidence does not show that she changed. It also does not show that she s
 
 Passing the rule answers one question only, which is whether the score moved by more than error would ordinarily explain. It does not say that the change matters in the client's life, or that treatment caused it. People often start treatment when their symptoms are at their worst, and extreme scores tend to be followed by less extreme ones whether or not anything was done.
 
-The choice of coefficient matters as well. A test-retest correlation ignores any shift that is the same for everyone, so check whether the means changed. There are several ways to calculate reliable change, and Blampied [-@blampiedReliableChangeReliable2022] reviews them.
+The choice of coefficient matters as well. A test-retest correlation ignores any shift that is the same for everyone, so check whether the means changed. Practice effects can also interfere, because some of a gain may come only from having taken the test before. Good studies of change account for this. Doing it for one person takes detailed knowledge of how large practice effects are for this scale, with people like this one, over this length of time. If you do not have that, say that practice may explain part of the change. There are several ways to calculate reliable change, and Blampied [-@blampiedReliableChangeReliable2022] reviews them.
 
 ## Are These Two Scores Different? {#sec-difference-scores}
 
 Psychologists often compare two scores from the same testing, such as verbal comprehension and fluid reasoning, to look for a strength or a weakness. The gap between them is a **difference score**. It has its own reliability, which is usually lower than the reliability of either score.
 
-People who do well on one cognitive test tend to do well on others, so the two scores share a lot of true-score variance. Subtracting one from the other removes the part they share. The errors are unrelated, so they do not cancel. You are left with less true-score variance and the error from both scores. If the two scores are on the same scale, the reliability of the difference is:
+People who do well on one cognitive test tend to do well on others, so the two scores share a lot of true-score variance. Subtracting one from the other removes the part they share. The errors are unrelated, so they do not cancel. You are left with less true-score variance and the error from both scores. If the two scores have the same standard deviation, the reliability of the difference is:
 
 $$r_{D} = \frac{\frac{r_{XX'} + r_{YY'}}{2} - r_{XY}}{1 - r_{XY}}$$
 
-Isn't that fun? Here $r_{XX'}$ and $r_{YY'}$ are the two reliabilities, and $r_{XY}$ is the correlation between the scores. So we're effectively taking the average of the reliabilities and removing the correlation as the first step.  @tbl-difference-reliability shows what happens when both scores have a reliability of .90.
+Isn't that fun? Here $r_{XX'}$ and $r_{YY'}$ are the two reliabilities, and $r_{XY}$ is the correlation between the scores. So we're effectively taking the average of the reliabilities and removing the correlation as the first step. If the two scores are on different scales, such as a T score and an IQ score, convert them to the same scale before you compare them. @tbl-difference-reliability shows what happens when both scores have a reliability of .90.
 
 | Correlation between the two scores | Reliability of the difference |
 |:------------------:|:------------------:|
@@ -594,7 +614,7 @@ Turned around, the formula estimates what the correlation would be without rando
 
 $$\hat{r}_{\text{true}} = \frac{r_{\text{observed}}}{\sqrt{r_{XX'} \, r_{YY'}}}$$
 
-Whether to use this **correction for attenuation** depends on your question. If you want to know how strongly two sets of true scores are related, or whether two studies disagree only because one used a less reliable measure, it helps. If you want to know how well a score will predict something for the applicant in front of you, it gives the wrong answer, because you will be deciding with the score you have, error included. A meta-analysis of intelligence and school grades found an average correlation of .44, which became .54 after correction for error in the intelligence tests and for restricted range [@rothIntelligenceSchoolGrades2015]. Rather than reporting only the attenuation-corrected correlation, it is better to report both and to make clear what was being adjusted by the calculation [@aeraStandardsEducationalPsychological2014, Standard 1.21].
+Whether to use this **correction for attenuation** depends on your question. If you want to know how strongly two sets of true scores are related, or whether two studies disagree only because one used a less reliable measure, it helps. If you want to know how well a score will predict something for the applicant in front of you, it gives the wrong answer, because you will be deciding with the score you have, error included. Which reliability to put in the formula also depends on your purpose, because it decides which error you are removing. Alpha or omega removes error that comes from the particular items, and a test-retest correlation removes error that comes from the particular day. Choose the one that fits what you want the correlation to be free of, and say which one you used. A meta-analysis of intelligence and school grades found an average correlation of .44, which became .54 after correction for error in the intelligence tests and for restricted range [@rothIntelligenceSchoolGrades2015]. Rather than reporting only the attenuation-corrected correlation, it is better to report both and to make clear what was being adjusted by the calculation [@aeraStandardsEducationalPsychological2014, Standard 1.21].
 
 The corrected value is a correlation between true scores. Reading it as a relationship between *attributes*, such as intelligence and learning, takes a separate argument that each set of true scores can be interpreted that way [@borsboomTrueScoresLatent2002]. A corrected value above 1.00 is a sign of trouble, such as a small sample, a reliability estimate that is too low, or errors that were related after all.
 
@@ -696,9 +716,22 @@ tibble(
 
 **What does a wrong decision cost, and can it be undone?** A screener that sends a few extra students for a second look can tolerate more error than a score that decides who qualifies for a service. @sec-qmp-test-evaluation returns to this idea of evidence that is "good enough" for a purpose.
 
-We can use the best case in @sec-decision-consistency to set a minimum for a particular decision. Suppose half of the people we test have the disorder, and we could accept no more than 5 wrong decisions in every 100. Even in the best case, the scores would need a reliability of about `r nz(qnorm(.95)^2 / (1 + qnorm(.95)^2))`. If they fall short of that, nothing else about the test can make up for it. If they pass, we have only cleared the first hurdle, because real groups overlap. The minimum also changes with the decision and with how common the disorder is, which @sec-diagnostic-accuracy takes up. No single number works for every test or every setting.
+We can use the best case in @sec-decision-consistency to set a minimum for a particular decision. Suppose half of the people we test have the disorder, and we could accept no more than 5 wrong decisions in every 100. Even in the best case, the scores would need a reliability of about `r nz(qnorm(.95)^2 / (1 + qnorm(.95)^2))` among the people being tested. Under those conditions, scores that fall short of that cannot be accurate enough, even if the true scores separate the two groups perfectly. If they pass, we have only cleared the first hurdle, because real groups overlap. The minimum also changes with the decision and with how common the disorder is, which @sec-diagnostic-accuracy takes up. No single number works for every test or every setting.
 
-So a score with a reliability of .65 is not useless. It can help compare large groups, or serve as one source among several. It should not decide anything important about one person by itself. If a test has no reliability evidence for the way you plan to use it, do not interpret the score that way.
+So a score with a reliability of .65 is not useless. It can help compare large groups, or serve as one source among several. It should not decide anything important about one person by itself. Experiments show the same thing. A task can produce the same effect in study after study and still do a poor job of telling people apart, because nearly everyone shows the effect to about the same degree [@hedgeReliabilityParadoxWhy2018]. If a test has no reliability evidence for the way you plan to use it, do not interpret the score that way.
+
+::: {.callout-note}
+## Reading a reliability claim
+
+Articles often say something like, "The questionnaire demonstrated good reliability (α = .87)." Before you rely on that, find out:
+
+- which score it describes
+- whether it comes from this sample or an earlier study, and how many people were in it
+- what kind of error it leaves out
+- how wide an interval it gives, and whether that is narrow enough for your purpose
+
+A more useful version would be, "In this sample of 240 adults, omega for the eight-item total was .87. We did not examine consistency over time."
+:::
 
 One caution before we go on. Everything in this chapter is about consistency, and a test can be very consistent about the wrong thing. Whether the scores mean what we say they mean is the subject of @sec-validity.
 
