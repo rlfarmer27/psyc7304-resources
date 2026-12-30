@@ -253,7 +253,7 @@ Choose absolute agreement when the score itself matters, such as when it will be
 
 The second choice is whether you want the reliability of *one rater* or of an *average* of several. Averaging helps, for the same reason that adding items does. If one supervisor's ratings have a reliability of .52, the average of two should have a reliability of about `r nz(spearman_brown(.52, 2))`, and the average of four about `r nz(spearman_brown(.52, 4))`. Report the version that matches the scores you will use. If two people score 20% of the files as a check and one person scores the rest, the scores in use are single ratings, so the single-rater ICC is the right one.
 
-Your program may also ask whether the model is one-way or two-way, and whether raters are random or fixed. Use two-way when the same raters judged everyone, and one-way when different people had different raters. The choice between random and fixed raters does not change the number. It changes the claim: random raters stand in for others like them, and fixed raters are the only ones you care about [@kooGuidelineSelectingReporting2016].
+Your program may also ask whether the model is one-way or two-way, and whether raters are random or fixed. Use two-way when the same raters judged everyone, and one-way when different people had different raters. The choice between random and fixed raters does not change the number. It changes the claim: random raters stand in for others like them, and fixed raters are the only ones you want to draw conclusions about [@kooGuidelineSelectingReporting2016].
 
 ### When the ratings are categories {#sec-kappa}
 
@@ -287,7 +287,7 @@ tibble(
   kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
 ```
 
-With the rare condition, each reviewer flagged 14 files, but they flagged the same file only 4 times. Nearly all of their agreement is about files that neither would have flagged. Kappa picks this up, and percent agreement hides it. Some authors see this sensitivity as a flaw in kappa and prefer other indices. I agree with those who see it as correct: when almost everyone is a "no," there is little to tell apart, and reviewers have to do well on the few who remain [@vachGwetsAC1Not2023]. Report kappa, percent agreement, and the table of counts, so that readers can see how common each category was.
+With the rare condition, each reviewer flagged 14 files, but they flagged the same file only 4 times. Nearly all of their agreement is about files that neither would have flagged. Kappa picks this up, and percent agreement hides it. Some authors see this sensitivity as a flaw in kappa and prefer other indices. I agree with those who see it as correct because when almost everyone is a "no," there is little to tell apart, and reviewers have to do well on the few who remain [@vachGwetsAC1Not2023]. Full transparency likely means reporting kappa, percent agreement, and the table of counts, so that readers can see how common each category was.
 
 Real values can be sobering. In the DSM-5 field trials, two clinicians interviewed each patient separately. Kappa was .67 for posttraumatic stress disorder in adults and .61 for ADHD in children, but only .28 for major depressive disorder in adults [@regierDSM5FieldTrials2013]. Because the interviews took place on separate occasions, those values include differences between occasions as well as between clinicians.
 
@@ -309,9 +309,21 @@ Labels differ from one source to the next. Koo and Li [-@kooGuidelineSelectingRe
 
 ## When Scores Depend on More Than One Thing {#sec-g-theory}
 
-Those kappas raise a question that none of the coefficients so far can answer: how much of the disagreement came from the clinicians, and how much from the day? **Generalizability theory**, or G theory, estimates several sources of error at the same time.
+Those kappas raise a question: how much of the disagreement came from the clinicians, and how much from the day? The coefficients we've discussed cannot answer it. The second interview had a different clinician *and* took place on a different day, so the two sources of error are mixed together in one number. **Generalizability theory**, or G theory, estimates several sources of error at the same time and provides us with a path forward. To pull the sources apart, you need a study in which each one varies separately, such as several raters who all score the same people on several occasions.
 
-Hill et al. [-@hillWhenRaterReliability2012] had nine raters score three mathematics lessons from each of eight teachers. One of the scores was for the richness of the mathematics. Only about 43% of the variance in single ratings reflected differences between teachers. Another 11% came from differences among a teacher's lessons, 6% from some raters being harsher than others, and 8% from raters who saw particular teachers differently. The remaining 33% could not be separated further.
+Hill et al. [-@hillWhenRaterReliability2012] did this with teachers. Nine raters each scored the same three mathematics lessons from each of eight teachers. One of the scores was for the richness of the mathematics. Scores differed from one rating to the next, and @tbl-g-sources shows where those differences came from.
+
+| Source | Share of variance | What it looks like |
+|:----------------|:----------:|:------------------------------------|
+| Teachers | 42.5% | Some teachers score higher than others, whoever is rating and whichever lesson they see. This is what we want to measure. |
+| Lessons | 10.5% | The same teacher scores higher on one lesson than on another. |
+| Raters | 6.2% | One rater gives lower scores to everyone. |
+| Teacher by rater | 7.8% | One rater is hard on a particular teacher, but not on the others. |
+| Everything else | 33.0% | Whatever is left over, including chance. |
+
+: Where differences in richness scores came from, for one rater scoring one lesson (Hill et al., 2012). {#tbl-g-sources .striped tbl-colwidths="[22,18,60]"}
+
+Less than half of the variance in a single rating reflects differences between teachers. Most of the rest is error, and now we can see what kind.
 
 ```{r d-study}
 # Percentages of variance, Hill et al. (2012), Table 1, average richness score
@@ -324,7 +336,21 @@ d_study <- expand_grid(raters = c(1, 2, 4), lessons = 1:20) |>
                         levels = c("4 raters", "2 raters", "1 rater")))
 ```
 
-The value of these percentages is that they let you compare designs before you pay for one, as in @fig-d-study.
+Knowing the kind of error tells you how to reduce it. Averaging over more lessons shrinks the error that comes from lessons, and averaging over more raters shrinks the error that comes from raters. Suppose you can afford twenty ratings per teacher. You could have one rater watch twenty lessons, or have four raters each watch the same five lessons. @tbl-g-designs compares them.
+
+| | 1 rater, 1 lesson | 1 rater, 20 lessons | 4 raters, 5 lessons |
+|:--------------------------|:---------:|:---------:|:---------:|
+| Teachers | 42.50 | 42.50 | 42.50 |
+| Error from lessons (10.5 ÷ lessons) | 10.50 | 0.53 | 2.10 |
+| Error from teacher by rater (7.8 ÷ raters) | 7.80 | 7.80 | 1.95 |
+| Everything else (33 ÷ total ratings) | 33.00 | 1.65 | 1.65 |
+| **Projected reliability** | **`r nz(g_rel(1, 1))`** | **`r nz(g_rel(1, 20))`** | **`r nz(g_rel(4, 5))`** |
+
+: Three ways to rate each teacher. {#tbl-g-designs .striped tbl-colwidths="[40,20,20,20]"}
+
+The last row is the same idea of reliability we have used all along: the variance we want, divided by that variance plus error. For four raters and five lessons, that is 42.5 ÷ (42.5 + 2.10 + 1.95 + 1.65) = `r nz(g_rel(4, 5))`.
+
+Look at the teacher-by-rater row. With one rater, that error stays at 7.80 no matter how many lessons the rater watches. If she is hard on one teacher, she is hard on that teacher in all twenty lessons. Only another rater can balance her out, which is why four raters do better with the same twenty ratings. @fig-d-study shows the same calculation for other designs.
 
 ```{r fig-d-study}
 #| fig-cap: "Projected reliability for ranking teachers on the richness of their mathematics lessons, by the number of raters and lessons. Calculated from the variance percentages in Hill et al. (2012). Values past three lessons are projections."
@@ -346,9 +372,11 @@ ggplot(d_study, aes(lessons, g, color = label, linetype = label)) +
   theme(legend.position = "bottom", legend.key.width = unit(1.4, "cm"))
 ```
 
-One rater watching one lesson gives `r nz(g_rel(1, 1))`. Suppose you can afford twenty ratings per teacher. If one rater watches twenty lessons, the projected reliability is `r nz(g_rel(1, 20))`. If four raters each watch the same five lessons, it is `r nz(g_rel(4, 5))`. More lessons cannot remove one rater's particular view of a teacher. The same reasoning applies whenever you plan classroom observations or behavior ratings, although the best mix will differ, because behavior that changes from day to day may call for more occasions.
+You may have noticed that the "Raters" row from @tbl-g-sources is missing from @tbl-g-designs. A rater who gives lower scores to *everyone* does not change who ranks highest, so for ranking teachers it is not error. This is the choice between consistency and agreement again. If the score itself matters, such as when it is compared with a cutoff, harshness counts as error too. The reliability then drops from `r nz(g_rel(1, 20))` to .72 for the single rater, and from `r nz(g_rel(4, 5))` to .85 for the four. Harshness also counts if different teachers have different raters, because then a teacher's rank depends partly on who did the rating.
 
-These values are for ranking teachers. If the score itself matters, harshness counts as error too, and the values are lower. That is the difference between consistency and agreement again. G theory can only show the sources of error that a study allowed to vary, and estimates from eight teachers are rough.
+The same reasoning applies whenever you plan classroom observations or behavior ratings, although the best mix will differ. Behavior that changes a great deal from day to day may call for more occasions rather than more raters.
+
+G theory has limits. It can only show the sources of error that a study allowed to vary. Estimates from eight teachers are also rough, and anything past the three lessons in the study is a projection.
 
 ::: {.callout-tip}
 ## Try it yourself
